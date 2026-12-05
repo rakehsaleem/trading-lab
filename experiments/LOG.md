@@ -24,3 +24,7 @@ One line per finished experiment (written by `experiments/run.py`), plus notes.
 - 2026-12-05T04:10 **E6c** done: E6c vs E0: Sharpe 0.56 (+0.22 [+0.13, +0.32]) -> helpful; AUC 0.491
 - 2026-12-05T04:10 **E6d** done: diagnostic saved
 - Note (ideas 4-6): E6a/E6b/E6c are "helpful" vs E0 by the pre-registered rule, but their AUC is about 0.50 and they are long 94-97% of the time: they beat E0 by drifting towards buy-and-hold (Sharpe 0.51-0.56 vs BH 0.52), not by predicting. They must be judged against BH in Phase C. E4a is the only model with real skill (AUC 0.626, Brier skill +2.2% for "drop > 2% in 5 days"), but using it as an on/off switch costs Sharpe (-0.13 vs BH) because it also sits out rebounds. E4c (regression) and E5 (matrix profile) add nothing; E6d: feature-importance rankings are stable year to year (0.84) but drift over decades (0.18 first vs last).
+- 2026-12-05T04:15 **B1** done: B1 vs BH: Sharpe 0.44 (-0.08 [-0.17, +0.02]) -> not helpful; B1 vs E0: Sharpe 0.44 (+0.11 [-0.02, +0.23]) -> promising; AUC 0.489
+- 2026-12-05T04:19 **B2** done: B2 vs BH: Sharpe 0.50 (-0.02 [-0.13, +0.10]) -> not helpful; B2 vs E0: Sharpe 0.50 (+0.17 [+0.03, +0.31]) -> helpful; AUC 0.494
+- 2026-12-05T04:19 **B3** done: B3 vs BH: Sharpe 0.44 (-0.08 [-0.23, +0.07]) -> not helpful; B3 vs BH_vt: Sharpe 0.44 (-0.12 [-0.22, -0.03]) -> not helpful
+- 2026-12-05T04:19 **C** FAILED: AttributeError: 'numpy.ndarray' object has no attribute 'to_numpy'
