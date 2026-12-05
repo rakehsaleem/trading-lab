@@ -28,3 +28,16 @@ evaluation:
   min_train_years: 5     # Walk-forward: history required before the first test year
   first_test_year: null  # null = earliest year with enough history
   trend_window: 200      # Trend baseline: long when close > 200-day moving average
+
+agent:                   # `trading-lab agent ...` (see docs/AGENT.md)
+  strategy: trend_voltarget  # long when close > trend_window-day average, sized to target_vol
+  trend_window: 200
+  target_vol: 0.15       # aim for ~15% annual volatility; position never above 100% of capital
+  vol_span: 20           # EWMA span (days) of the volatility forecast
+  capital: null          # dollars the agent may use; null = whole account equity (never borrows)
+  rebalance_band: 0.05   # skip trades smaller than 5% of capital
+  max_daily_loss: 0.03   # beyond this loss vs yesterday's close: no buys (sells still allowed)
+  max_drawdown: 0.25     # beyond this drop from the highest recorded equity: no buys
+  bars_history: 400      # daily bars downloaded per run
+  allow_live: false      # live trading also needs ALPACA_PAPER=false and --live
+  state_dir: state       # ledger.jsonl and the KILL file (git-ignored)

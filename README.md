@@ -9,6 +9,10 @@ sample, and predict from the latest completed bar.
 The emphasis is on **getting the evaluation right** (no look-ahead, no target leakage,
 training/serving parity) rather than on a profitable model. See [Current results](#current-results).
 
+**Trading agent:** `trading-lab agent` runs a validated strategy against an Alpaca account
+(paper trading by default, with a kill switch, risk limits and a run ledger). See
+[docs/AGENT.md](docs/AGENT.md).
+
 **How it runs:** see [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) for flow charts of the pipeline,
 the module map, the timing of a trading day and the walk-forward scheme.
 
@@ -90,6 +94,17 @@ Model test accuracy 0.596 vs always-up 0.601, ROC AUC 0.523. Probabilities are u
 
 The notebooks in `notebooks/` run the same steps with plots (equity curve, drawdown,
 confusion matrix, feature importance, walk-forward equity and calibration).
+
+### Trading agent
+
+```bash
+pip install -e ".[agent]"          # adds alpaca-py; put Alpaca paper keys in .env (see .env.example)
+trading-lab agent status           # account, position, open orders, recent runs
+trading-lab agent run --dry-run    # decide with real data and account, place nothing
+trading-lab agent run              # place at most one order on the paper account
+```
+
+Details, safety rules and daily scheduling: [docs/AGENT.md](docs/AGENT.md).
 
 ## How the pipeline avoids look-ahead
 
