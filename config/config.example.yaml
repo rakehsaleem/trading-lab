@@ -1,12 +1,12 @@
 # Example configuration.
-# Copy to config/config.yaml to override values. Every key below is read by the
-# notebooks through src/utils/config.py; keys missing from your file fall back
-# to the defaults in that module (which match the values here).
+# Copy to config/config.yaml to override values. Every key below is read by
+# src/trading_lab/config.py; keys missing from your file fall back to the
+# defaults in that module (which match the values here).
 
 trading:
   symbol: "SPY"          # Ticker fetched from Yahoo Finance
   timeframe: "D1"        # Daily bars
-  lookback_days: 5000    # Most recent bars kept when fetching
+  lookback_days: 10000   # Most recent bars kept when fetching (more than SPY has = all, since 1993)
 
 features:
   horizon_days: 5        # Target: is close[t + horizon] > close[t]?
@@ -16,8 +16,15 @@ model:
   learning_rate: 0.05
   train_ratio: 0.8       # Chronological split; an embargo of horizon_days is removed from the end of train
   random_state: 42
+  max_depth: 3           # Tree depth; XGBoost default 6 overfit (train 0.77 vs test 0.58 accuracy)
 
 backtest:
   initial_capital: 100.0
   commission_rate: 0.001 # 0.1% charged each time the position changes
   slippage: 0.0001       # 0.01% charged each time the position changes
+  execution: next_open   # next_open: signal at close t, fill at open t+1. close: fill at close t (optimistic)
+
+evaluation:
+  min_train_years: 5     # Walk-forward: history required before the first test year
+  first_test_year: null  # null = earliest year with enough history
+  trend_window: 200      # Trend baseline: long when close > 200-day moving average
