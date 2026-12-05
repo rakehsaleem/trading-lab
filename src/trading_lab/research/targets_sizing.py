@@ -10,7 +10,8 @@ from __future__ import annotations
 import numpy as np
 import pandas as pd
 
-TRADING_DAYS = 252
+# Sizing lives in the main package (shared with the paper agent); re-exported here.
+from ..sizing import TRADING_DAYS, ewma_vol_forecast, vol_target_weight  # noqa: F401
 
 
 def forward_log_return(close: pd.Series, horizon: int) -> pd.Series:
@@ -65,21 +66,3 @@ def target_triple_barrier(
 def target_vol_adjusted_return(close: pd.Series, horizon: int, daily_vol: pd.Series) -> pd.Series:
     """Forward log return divided by expected vol over the horizon (E4c regression target)."""
     return forward_log_return(close, horizon) / (daily_vol * np.sqrt(horizon))
-
-
-def ewma_vol_forecast(close: pd.Series, span: int = 20) -> pd.Series:
-    """Annualized EWMA volatility of daily log returns, using data up to t."""
-    r = np.log(close).diff()
-    return np.sqrt((r**2).ewm(span=span, min_periods=span).mean() * TRADING_DAYS)
-
-
-def vol_target_weight(
-    close: pd.Series, target_vol: float = 0.15, span: int = 20, cap: float = 1.0
-) -> pd.Series:
-    """
-    Position size that aims for ``target_vol`` annualized volatility (E1b).
-
-    ``weight_t = min(target_vol / forecast_vol_t, cap)``; 0 until a forecast exists.
-    """
-    forecast = ewma_vol_forecast(close, span)
-    return (target_vol / forecast).clip(upper=cap).fillna(0.0)

@@ -8,6 +8,7 @@ Command-line interface: ``trading-lab <command>``.
     trading-lab predict     predict from the latest completed bar
     trading-lab walkforward retrain yearly, test each following year, compare with baselines
     trading-lab run         features -> train -> backtest (add --fetch to download first)
+    trading-lab agent ...   paper/live trading agent: run, status, kill, resume
 
 Every command reads ``config/config.yaml`` (or the example) unless ``--config`` is given.
 """
@@ -20,6 +21,7 @@ import sys
 from pathlib import Path
 
 from . import data as data_mod
+from .agent.commands import add_agent_parser
 from .backtest import TRADING_DAYS_PER_YEAR, run_backtest
 from .config import Settings, load_config
 from .evaluation import walk_forward
@@ -258,13 +260,17 @@ def build_parser() -> argparse.ArgumentParser:
     p.add_argument("--raw-file", help="file in data/raw (default: newest)")
     p.add_argument("--save-csv", help="write the backtest frame to this CSV")
     p.set_defaults(func=cmd_run)
+
+    add_agent_parser(sub)
     return parser
 
 
 def main(argv: list[str] | None = None) -> int:
     args = build_parser().parse_args(argv)
-    settings = Settings(load_config(args.config))
     try:
+        if args.command == "agent":
+            return args.func(args)
+        settings = Settings(load_config(args.config))
         return args.func(settings, args)
     except (FileNotFoundError, ValueError, RuntimeError) as exc:
         print(f"error: {exc}", file=sys.stderr)
