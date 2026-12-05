@@ -1,33 +1,23 @@
-# Example Configuration File
-# Copy this to config.yaml and fill in your actual values
+# Example configuration.
+# Copy to config/config.yaml to override values. Every key below is read by the
+# notebooks through src/utils/config.py; keys missing from your file fall back
+# to the defaults in that module (which match the values here).
 
-# MetaTrader 5 Configuration
-mt5:
-  login: YOUR_MT5_LOGIN
-  password: YOUR_MT5_PASSWORD
-  server: YOUR_MT5_SERVER
-  path: /path/to/terminal64.exe  # Path to MT5 terminal executable
-
-# Trading Parameters
 trading:
-  symbol: "SPY"  # Stock index symbol
-  timeframe: "D1"  # Daily timeframe
-  lookback_days: 252  # Trading days for historical data
+  symbol: "SPY"          # Ticker fetched from Yahoo Finance
+  timeframe: "D1"        # Daily bars
+  lookback_days: 5000    # Most recent bars kept when fetching
 
-# Model Hyperparameters
+features:
+  horizon_days: 5        # Target: is close[t + horizon] > close[t]?
+
 model:
-  xgboost:
-    n_estimators: 100
-    max_depth: 6
-    learning_rate: 0.1
-  
-  lstm:
-    units: 50
-    epochs: 100
-    batch_size: 32
+  n_estimators: 100
+  learning_rate: 0.05
+  train_ratio: 0.8       # Chronological split; an embargo of horizon_days is removed from the end of train
+  random_state: 42
 
-# Backtesting Parameters
 backtest:
-  initial_capital: 100000
-  commission: 0.001  # 0.1% commission
-  slippage: 0.0001  # 0.01% slippage
+  initial_capital: 100.0
+  commission_rate: 0.001 # 0.1% charged each time the position changes
+  slippage: 0.0001       # 0.01% charged each time the position changes

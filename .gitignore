@@ -6,6 +6,7 @@ __pycache__/
 .Python
 env/
 venv/
+trade/
 ENV/
 build/
 develop-eggs/
@@ -28,10 +29,12 @@ wheels/
 *.ipynb_checkpoints
 
 # Data files (can be large)
-data/raw/*
-data/processed/*
-!data/raw/.gitkeep
-!data/processed/.gitkeep
+/data/raw/*
+/data/processed/*
+!/data/raw/.gitkeep
+!/data/processed/.gitkeep
+# Stray data folders created when code ran with the wrong working directory
+src/**/data/
 
 # Model files (can be large)
 models/*

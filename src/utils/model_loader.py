@@ -74,10 +74,8 @@ def load_trained_model(
             if not xgboost_available:
                 continue
             try:
-                model_booster = xgb.Booster()
-                model_booster.load_model(str(path))
                 xgb_classifier = xgb.XGBClassifier()
-                xgb_classifier._Booster = model_booster
+                xgb_classifier.load_model(str(path))
                 model = xgb_classifier
                 model_type = 'xgboost'
                 break
