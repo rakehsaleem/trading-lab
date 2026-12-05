@@ -60,3 +60,25 @@ def decide(bars: pd.DataFrame, cfg: AgentConfig) -> Decision:
         vol_weight=float(weight.iloc[-1]),
         target_weight=target,
     )
+
+
+def rule_weights(close: pd.Series, cfg: AgentConfig) -> pd.Series:
+    """Target weight on every day (the rule ``decide`` applies to the last bar)."""
+    return trend_signal(close, cfg.trend_window) * vol_target_weight(
+        close, cfg.target_vol, cfg.vol_span, cap=1.0
+    )
+
+
+def banded(weights: pd.Series, band: float) -> pd.Series:
+    """
+    Weights the agent actually holds when it skips changes smaller than ``band``.
+
+    A full exit is always taken, as in ``runner.plan_trade``. (The agent applies the band to
+    whole shares and dollars; in weight terms it is the same rule.)
+    """
+    out, cur = [], 0.0
+    for t in weights.to_numpy(float):
+        if (t == 0 and cur > 0) or abs(t - cur) >= band:
+            cur = t
+        out.append(cur)
+    return pd.Series(out, index=weights.index)
