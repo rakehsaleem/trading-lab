@@ -53,7 +53,7 @@ jobs:
           cache: pip
           cache-dependency-path: pyproject.toml
       - name: Install package
-        run: pip install -e ".[dev,research]"
+        run: pip install -e ".[dev,research,agent]"
       - name: Run tests (offline; no network calls)
         run: pytest -v
       - name: CLI smoke test
