@@ -4,6 +4,8 @@ How Trading Lab is put together: where data comes from, how the pipeline, the re
 and the trading agent fit together, and where look-ahead bias is blocked. The diagrams render
 on GitHub.
 
+![System architecture](assets/architecture.png)
+
 ## 1. System overview
 
 Three layers share one package. The **core pipeline** builds and evaluates a model on SPY.

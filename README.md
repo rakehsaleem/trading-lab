@@ -2,6 +2,19 @@
 
 [![CI](https://github.com/rakehsaleem/trading-lab/actions/workflows/ci.yml/badge.svg)](https://github.com/rakehsaleem/trading-lab/actions/workflows/ci.yml)
 [![License: PolyForm Noncommercial](https://img.shields.io/badge/license-PolyForm%20Noncommercial%201.0.0-blue.svg)](LICENSE)
+[![Python](https://img.shields.io/badge/python-3.10%20%7C%203.13-3776AB?logo=python&logoColor=white)](pyproject.toml)
+[![Tests](https://img.shields.io/badge/tests-112%20offline-brightgreen?logo=pytest&logoColor=white)](tests/)
+[![Code style: Ruff](https://img.shields.io/endpoint?url=https://raw.githubusercontent.com/astral-sh/ruff/main/assets/badge/v2.json)](https://github.com/astral-sh/ruff)
+[![pre-commit](https://img.shields.io/badge/pre--commit-enabled-FAB040?logo=pre-commit&logoColor=white)](.pre-commit-config.yaml)
+[![Platform](https://img.shields.io/badge/platform-Windows%20%7C%20Linux-informational)](.github/workflows/ci.yml)
+
+[![Broker: Alpaca](https://img.shields.io/badge/broker-Alpaca%20%28paper%29-FFD700)](https://alpaca.markets)
+[![Market: US equities](https://img.shields.io/badge/market-US%20equities%20%C2%B7%20SPY-0A66C2)](#key-findings)
+[![Data: free](https://img.shields.io/badge/data-Yahoo%20%C2%B7%20Alpaca%20%C2%B7%20SEC%20EDGAR-6E40C9)](docs/ARCHITECTURE.md)
+[![ML: XGBoost](https://img.shields.io/badge/ML-XGBoost%20%C2%B7%20scikit--learn-F7931E?logo=scikitlearn&logoColor=white)](src/trading_lab/model.py)
+[![Research: pre-registered](https://img.shields.io/badge/research-pre--registered-success)](experiments/README.md)
+[![Notifications: Telegram](https://img.shields.io/badge/alerts-Telegram-26A5E4?logo=telegram&logoColor=white)](docs/AGENT.md)
+[![Not financial advice](https://img.shields.io/badge/not-financial%20advice-red)](#trading-lab)
 
 **A test-driven quantitative research lab and paper-trading agent for US equities.**
 
@@ -36,34 +49,9 @@ result file. Details: [experiments/README.md](experiments/README.md).
 
 ## Architecture
 
-```mermaid
-flowchart LR
-    subgraph SRC["Data sources"]
-        YF[("Yahoo Finance<br/>daily bars")]
-        SPX[("S&P 500 membership<br/>history")]
-        ALP[("Alpaca<br/>minute bars")]
-        SEC[("SEC EDGAR<br/>filings")]
-    end
+![Trading Lab system architecture: data sources, the trading_lab package, pre-registered studies with an evidence gate, and the trading agent](docs/assets/architecture.png)
 
-    subgraph PKG["trading_lab package"]
-        CORE["Core pipeline<br/>features · model · backtest<br/>walk-forward"]
-        RES["Research toolkit<br/>portfolio engine · universe<br/>intraday · fundamentals<br/>bootstrap statistics"]
-        AGENT["Trading agent<br/>strategy · risk · orders<br/>ledger · report"]
-    end
-
-    STUDIES["experiments/<br/>pre-registered studies<br/>plans · results · reports"]
-    BROKER[("Alpaca account<br/>paper by default")]
-    TG(["Telegram"])
-
-    YF --> CORE
-    YF & SPX & ALP & SEC --> RES
-    CORE --> RES --> STUDIES
-    STUDIES -- "only rules that pass" --> AGENT
-    YF --> AGENT
-    AGENT <--> BROKER
-    AGENT --> TG
-```
-
+The image is generated from [docs/assets/architecture.html](docs/assets/architecture.html).
 More diagrams (module map, the agent's daily run, timing of a trading day, walk-forward
 folds, look-ahead guards) are in [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md).
 
