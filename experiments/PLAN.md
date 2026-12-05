@@ -82,6 +82,8 @@ against buy-and-hold** in Phase C:
 
 ## Status
 
+**Study complete (2026-12-05).** Conclusions: [REPORT.md](REPORT.md).
+
 - [x] Framework: research modules, runner, tests, data snapshot
 - [x] E0 baseline + BH + TR
 - [x] E1a / E1b / E1c volatility regime
@@ -90,6 +92,6 @@ against buy-and-hold** in Phase C:
 - [x] E4a / E4b / E4c alternative targets
 - [x] E5 matrix profile
 - [x] E6a / E6b / E6c / E6d models
-- [ ] Phase B: combination
-- [ ] Phase C: robustness
-- [ ] Final report (`experiments/REPORT.md`)
+- [x] Phase B: combination
+- [x] Phase C: robustness
+- [x] Final report (`experiments/REPORT.md`)
