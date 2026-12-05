@@ -4,3 +4,5 @@
 - 2026-12-05 08:55 S3: Sharpe 0.86, CAGR 11.4% (bias-adj 10.5% vs SPY 13.7%); vs EW +0.07 [-0.17, +0.34] -> skill possible; beats SPY no
 - 2026-12-05 08:55 S4: Sharpe 0.79, CAGR 11.4% (bias-adj 10.4% vs SPY 13.7%); vs EW +0.00 [-0.21, +0.23] -> skill possible; beats SPY no
 - 2026-12-05 08:55 S5: Sharpe 0.44, CAGR 6.7% (bias-adj 5.7% vs SPY 13.7%); vs EW -0.35 [-0.69, -0.02] -> skill none; beats SPY no
+- 2026-12-05 08:56 S6: Sharpe 0.58, CAGR 10.9% (bias-adj 10.0% vs SPY 13.7%); vs EW -0.21 [-0.33, -0.11] -> skill none; beats SPY no
+- 2026-12-05 08:57 C: robust = S1:False, S2:False, S3:False, S4:False, S5:False, S6:False

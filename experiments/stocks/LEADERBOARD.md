@@ -12,5 +12,6 @@ Test period 2010-01-04 to the last bar; 0.10% cost per traded value. Generated b
 | S3 | Low volatility 252d, top 50 | 0.86 | 11.4% | -36% | 10.5% | +0.07 [-0.17, +0.34] | -0.03 [-0.30, +0.28] | possible | no |
 | S4 | Momentum + low volatility rank, top 50 | 0.79 | 11.4% | -35% | 10.4% | +0.00 [-0.21, +0.23] | -0.09 [-0.30, +0.16] | possible | no |
 | S5 | Momentum with SPY 200-day trend filter | 0.44 | 6.7% | -31% | 5.7% | -0.35 [-0.69, -0.02] | -0.44 [-0.74, -0.14] | none | no |
+| S6 | XGBoost next-month rank model, top 50 | 0.58 | 10.9% | -49% | 10.0% | -0.21 [-0.33, -0.11] | -0.29 [-0.45, -0.14] | none | no |
 
 Estimated survivorship bias (EW minus RSP CAGR): +1.0% a year; subtracted day by day for the bias-adjusted columns.

@@ -102,9 +102,11 @@ phase is for.
 
 ## Status
 
-- [ ] Framework: universe, portfolio engine, tests, data snapshot
-- [ ] Benchmarks: SPY, RSP, EW and the bias estimate
-- [ ] S1-S5 rule-based strategies
-- [ ] S6 machine-learning ranker
-- [ ] Phase C robustness for any strategy that passes verdict 2
-- [ ] Report (`experiments/stocks/REPORT.md`)
+**Study complete (2026-12-05).** No strategy beat SPY. Conclusions: [REPORT.md](REPORT.md).
+
+- [x] Framework: universe, portfolio engine, tests, data snapshot
+- [x] Benchmarks: SPY, RSP, EW and the bias estimate
+- [x] S1-S5 rule-based strategies
+- [x] S6 machine-learning ranker
+- [x] Phase C robustness (run for all strategies; none had passed verdict 2)
+- [x] Report (`experiments/stocks/REPORT.md`)
