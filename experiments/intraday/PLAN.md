@@ -20,6 +20,17 @@ used daily and monthly data only.
   opening and closing auctions, which market-on-open and market-on-close orders receive.
   A fill during the day is the open of the minute bar at that moment.
 
+**Data note (2026-12-05, found while checking the data, before any strategy was run):**
+Alpaca's *daily* bars do not give the official close on some days. Their close appears to
+include after-hours trades: on 2020-03-12 it was 232.07 against the official 225.60 (Yahoo,
+adjusted), and 173 sessions differ by more than 0.05%. Their opens match. The official daily
+open and close therefore come from the Yahoo SPY snapshot of the first study
+(`data/study/SPY.csv`). Alpaca minute bars are used only for fills during the day. The two
+sources also adjust for dividends differently: an offset of up to -0.95% (2016) that shrinks
+to zero by mid-2018 and is constant within each day. Each day's minute prices are therefore
+rescaled so the first minute equals the official open, which leaves every move within the day
+unchanged.
+
 ## Protocol
 
 - **Long or flat only, no leverage.** Each strategy's return for a session is the return of

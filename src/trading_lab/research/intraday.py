@@ -7,8 +7,9 @@ including half days). Saved once per month in ``data/intraday`` (git-ignored), s
 interrupted download resumes where it stopped.
 
 Fills: "open" and "close" are the official daily open and close (the opening and closing
-auctions, which market-on-open and market-on-close orders get). Fills during the day use the
-open of the minute bar at that time.
+auctions, which market-on-open and market-on-close orders get), taken from the Yahoo snapshot
+of the first study, because Alpaca's daily close sometimes includes after-hours trades. Fills
+during the day use the open of the Alpaca minute bar at that time.
 """
 
 from __future__ import annotations
@@ -111,8 +112,11 @@ def file_hashes() -> dict[str, str]:
     h = hashlib.sha256()
     for p in sorted((d / "minute").glob("*.csv.gz")):
         h.update(p.read_bytes())
+    from . import study_data
+
     out = {"minute/*": h.hexdigest()[:16]}
-    for name in ("calendar.csv", "SPY_daily.csv"):
+    out |= {f"study/{k}": v for k, v in study_data.file_hashes().items() if k == "SPY.csv"}
+    for name in ("calendar.csv",):
         p = d / name
         if p.exists():
             out[name] = hashlib.sha256(p.read_bytes()).hexdigest()[:16]
@@ -131,11 +135,15 @@ def load(symbol: str = "SPY") -> tuple[pd.DataFrame, pd.DataFrame]:
     ``minutes``: regular-session minute bars with a ``date`` column and ``t`` = minutes since
     the session open.
     """
+    from . import study_data
+
     d = intraday_dir()
     cal = pd.read_csv(d / "calendar.csv", parse_dates=["date"]).set_index("date")
-    daily = pd.read_csv(d / f"{symbol}_daily.csv", parse_dates=["timestamp"])
-    daily["date"] = daily["timestamp"].dt.tz_convert(MARKET_TZ).dt.tz_localize(None).dt.normalize()
-    days = daily.set_index("date")[["open", "close"]].join(cal, rsuffix="_time", how="inner")
+    # Official open and close (auction prices) from the Yahoo snapshot of the first study:
+    # Alpaca's daily close includes after-hours trades on some days (see PLAN.md, data note).
+    daily = study_data._read(symbol)
+    daily.index = pd.DatetimeIndex(study_data.trading_date(daily["time"]))
+    days = daily[["open", "close"]].join(cal, rsuffix="_time", how="inner")
     days = days.rename(columns={"open_time": "session_open", "close_time": "session_close"})
     days["prev_close"] = days["close"].shift(1)
 
@@ -150,6 +158,13 @@ def load(symbol: str = "SPY") -> tuple[pd.DataFrame, pd.DataFrame]:
     so = m["session_open"].str.split(":", expand=True).astype(int)
     m["t"] = (hm[0] - so[0]) * 60 + (hm[1] - so[1])
     m = m.drop_duplicates(["date", "t"]).sort_values(["date", "t"]).reset_index(drop=True)
+    # The two sources adjust for dividends differently (an offset of up to ~1% that changes
+    # slowly over the years and is constant within a day). Rescale each day's minute prices so
+    # the first minute matches the official open: moves within the day are unchanged.
+    first = m.groupby("date")["open"].transform("first")
+    factor = m["date"].map(days["open"]) / first
+    for col in ("open", "high", "low", "close"):
+        m[col] = m[col] * factor
     return days, m[["date", "t", "clock", "open", "high", "low", "close", "volume"]]
 
 
