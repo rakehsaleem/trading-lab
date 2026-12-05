@@ -1,10 +1,10 @@
-"""Leakage and correctness checks for src/features/feature_engineering.py."""
+"""Leakage and correctness checks for trading_lab.features."""
 
 import numpy as np
 import pandas as pd
 import pytest
 
-from src.features.feature_engineering import (
+from trading_lab.features import (
     FEATURE_COLUMNS,
     WARMUP_BARS,
     add_target,
@@ -27,7 +27,7 @@ def test_features_do_not_use_future_rows(ohlcv: pd.DataFrame) -> None:
 
 
 def test_features_are_scale_free(ohlcv: pd.DataFrame) -> None:
-    """Multiplying all prices by a constant (e.g. a dividend adjustment) leaves features unchanged."""
+    """Scaling all prices by a constant (e.g. a dividend adjustment) leaves features unchanged."""
     scaled = ohlcv.copy()
     scaled[["open", "high", "low", "close"]] *= 3.7
     a = compute_features(ohlcv)[FEATURE_COLUMNS]
