@@ -54,8 +54,9 @@ def strategy_returns(
 
     Args:
         close: Close prices, oldest first.
-        signal: 1 = be long after this bar's close, 0 = be flat. Same index as ``close``.
-        cost_per_change: Fractional cost per position change (e.g. 0.0011).
+        signal: Target position after this bar's close: 1 = fully long, 0 = flat,
+            values in between = partly invested. Same index as ``close``.
+        cost_per_change: Fractional cost per unit of position change (e.g. 0.0011).
         open_: Open prices; required when ``execution == "next_open"``.
         execution: ``"close"`` or ``"next_open"`` (see module docstring).
 
@@ -68,8 +69,8 @@ def strategy_returns(
         raise ValueError("close and signal must share the same index")
 
     out = pd.DataFrame(index=close.index)
-    position = signal.shift(1).fillna(0).astype(int)
-    prev_position = position.shift(1).fillna(0).astype(int)
+    position = signal.astype(float).shift(1).fillna(0.0)
+    prev_position = position.shift(1).fillna(0.0)
     out["position"] = position
     out["position_change"] = (position - prev_position).abs()
     out["cost"] = out["position_change"] * cost_per_change
