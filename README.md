@@ -2,168 +2,195 @@
 
 [![CI](https://github.com/rakehsaleem/trading-lab/actions/workflows/ci.yml/badge.svg)](https://github.com/rakehsaleem/trading-lab/actions/workflows/ci.yml)
 
-A research pipeline for forecasting the direction of a stock index (default: SPY) from daily
-bars: fetch data, build features, train a gradient-boosted classifier, backtest it out of
-sample, and predict from the latest completed bar.
+**A test-driven quantitative research lab and paper-trading agent for US equities.**
 
-The emphasis is on **getting the evaluation right** (no look-ahead, no target leakage,
-training/serving parity) rather than on a profitable model. See [Current results](#current-results).
+Trading Lab answers one question with care: *does a trading idea actually beat buying and
+holding the market, after costs, without look-ahead bias?* It contains three parts:
 
-**Trading agent:** `trading-lab agent` runs a validated strategy against an Alpaca account
-(paper trading by default, with a kill switch, risk limits and a run ledger). See
-[docs/AGENT.md](docs/AGENT.md).
+- **A leakage-safe ML pipeline** for SPY: data, causal features, a gradient-boosted model,
+  realistic backtests and yearly walk-forward evaluation.
+- **Four pre-registered research studies.** Each one fixes its data, rules and pass/fail
+  criteria before any result is seen, and records every number with confidence intervals.
+- **A trading agent** that runs a validated rule against an [Alpaca](https://alpaca.markets)
+  account. It uses paper trading by default and has a kill switch, risk limits, an audit
+  ledger, Telegram notifications and a report comparing live and backtest results.
 
-**How it runs:** see [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) for flow charts of the pipeline,
-the module map, the timing of a trading day and the walk-forward scheme.
+> **Not financial advice.** This is a research project. Past results do not predict future
+> returns, and the agent trades a paper (simulated) account unless live trading is enabled
+> deliberately in three separate places.
+
+## Key findings
+
+| Study | Result |
+|---|---|
+| ML direction model (SPY, 1999-2026, 28 walk-forward years) | No edge: ROC AUC 0.49. It beat "always up" in only 3 of 28 years. |
+| About 20 variations: volatility, macro, calendar and matrix-profile features, meta-labeling, alternative targets, model swaps | None beat buy-and-hold robustly. |
+| Risk control: 200-day trend rule × volatility targeting | Similar Sharpe to buy-and-hold (0.54 vs 0.52), worst drawdown **−28% vs −55%**. |
+| Stock selection: momentum, reversal, low volatility, XGBoost ranker (S&P 500, 2010-2026) | None beat SPY after correcting for survivorship bias. |
+| Intraday SPY: overnight, momentum, breakout, gap fade (minute bars, 2016-2026) | None beat buy-and-hold, even at zero cost. |
+| Company fundamentals: profitability, accruals, earnings drift (SEC EDGAR) | Built and tested; waiting on the data download. |
+
+Negative results are results. Each study is reproducible and every number is backed by a
+result file. Details: [experiments/README.md](experiments/README.md).
+
+## Architecture
 
 ```mermaid
 flowchart LR
-    YF[("Yahoo Finance")] -->|fetch| RAW[/"data/raw"/] -->|features| PROC[/"data/processed"/]
-    PROC -->|train| MOD[/"models"/]
-    PROC & MOD -->|backtest| BT(["single-split backtest"])
-    PROC -->|walkforward| WF(["yearly out-of-sample report"])
-    MOD -->|predict| PR(["P(up in 5 days)"])
+    subgraph SRC["Data sources"]
+        YF[("Yahoo Finance<br/>daily bars")]
+        SPX[("S&P 500 membership<br/>history")]
+        ALP[("Alpaca<br/>minute bars")]
+        SEC[("SEC EDGAR<br/>filings")]
+    end
+
+    subgraph PKG["trading_lab package"]
+        CORE["Core pipeline<br/>features · model · backtest<br/>walk-forward"]
+        RES["Research toolkit<br/>portfolio engine · universe<br/>intraday · fundamentals<br/>bootstrap statistics"]
+        AGENT["Trading agent<br/>strategy · risk · orders<br/>ledger · report"]
+    end
+
+    STUDIES["experiments/<br/>pre-registered studies<br/>plans · results · reports"]
+    BROKER[("Alpaca account<br/>paper by default")]
+    TG(["Telegram"])
+
+    YF --> CORE
+    YF & SPX & ALP & SEC --> RES
+    CORE --> RES --> STUDIES
+    STUDIES -- "only rules that pass" --> AGENT
+    YF --> AGENT
+    AGENT <--> BROKER
+    AGENT --> TG
 ```
+
+More diagrams (module map, the agent's daily run, timing of a trading day, walk-forward
+folds, look-ahead guards) are in [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md).
+
+## Quick start
+
+Python 3.10 or newer.
+
+```bash
+git clone https://github.com/rakehsaleem/trading-lab.git
+cd trading-lab
+python -m venv .venv
+.venv\Scripts\activate             # macOS/Linux: source .venv/bin/activate
+pip install -r requirements.txt    # the package plus notebooks, research, agent and dev tools
+```
+
+Run the ML pipeline end to end (downloads SPY from Yahoo Finance):
+
+```bash
+trading-lab run --fetch            # fetch -> features -> train -> backtest
+trading-lab walkforward            # 28 out-of-sample years vs buy-and-hold and the trend rule
+trading-lab predict                # today's prediction from the latest completed bar
+```
+
+Try the agent without an account, using an in-memory broker:
+
+```bash
+trading-lab agent run --sim --dry-run
+```
+
+To connect a free Alpaca paper account, copy `.env.example` to `.env`, add your paper API keys
+and run `trading-lab agent status`. See [docs/AGENT.md](docs/AGENT.md) for setup, Telegram
+notifications and scheduling.
+
+## Command reference
+
+| Command | What it does |
+|---|---|
+| `trading-lab fetch` | Download daily bars to `data/raw/` |
+| `trading-lab features` | Build the processed dataset (causal features + 5-day target) |
+| `trading-lab train` | Train XGBoost on a chronological split with an embargo; save model + metadata |
+| `trading-lab backtest` | Out-of-sample backtest vs buy-and-hold (next-open fills, costs) |
+| `trading-lab walkforward` | Retrain every year, test the next; write `reports/` |
+| `trading-lab predict` | Predict from the latest completed bar |
+| `trading-lab run [--fetch]` | features → train → backtest |
+| `trading-lab agent run [--dry-run] [--sim]` | One agent run: decide, check limits, place at most one order |
+| `trading-lab agent status` | Account, position, open orders, recent runs |
+| `trading-lab agent report [--notify]` | Actual vs backtest-expected return, fill quality, missed runs |
+| `trading-lab agent kill` / `resume` | Stop / restart all trading |
+| `trading-lab agent notify-test` | Test Telegram notifications (and find your chat id) |
+
+Every command reads `config/config.yaml` if present, else
+[`config/config.example.yaml`](config/config.example.yaml), which documents every setting.
+`python -m trading_lab ...` works too.
+
+## The trading agent
+
+The agent runs once per trading day before the open. It computes a target position from
+completed daily bars, checks its safety rules, and places at most one order for the opening
+auction. This is the same execution the backtests assume.
+
+The rule it trades is the one the research supports: **hold SPY while it is above its 200-day
+average, sized for about 15% annual volatility.** It is a risk control, not a market-beater.
+Over 1999-2026 it earned 5.3% a year against 8.4% for buy-and-hold, with half the worst
+drawdown.
+
+Safety rules:
+
+- **Live trading is locked behind three switches.** It needs `ALPACA_PAPER=false`,
+  `agent.allow_live: true` in the config, and the `--live` flag.
+- **No leverage and no shorting.** It buys with cash only, even in a margin account.
+- **Kill switch and limits.** A kill switch stops all orders. Daily-loss and drawdown limits
+  block new buys but always allow selling.
+- **Each session is traded once.** Order ids are unique per session, and a run stops if data is
+  stale or orders are still open.
+- **Everything is recorded.** Every run is appended to a ledger. A report compares live fills
+  and returns with what the backtest expects.
+
+Full documentation: [docs/AGENT.md](docs/AGENT.md).
+
+## How look-ahead bias is prevented
+
+| Risk | Guard | Test |
+|---|---|---|
+| Features using future bars | All features are causal | Bars after *t* are perturbed; features at ≤ *t* must not change |
+| Unknown targets labelled 0 | Target is NaN when the future is unknown | `test_target_is_nan_when_future_unknown` |
+| Train labels overlapping the test period | Embargo equal to the label horizon | `test_no_train_label_reaches_into_test` |
+| Filling at a price already known | Signal at close *t*, fill at open *t+1*; the overnight gap belongs to the old position | `test_next_open_cannot_capture_the_overnight_gap_it_reacts_to` |
+| One lucky test period | Walk-forward over 28 years; sub-period and doubled-cost checks | `test_folds_are_yearly_expanding_and_embargoed` |
+| An evaluation that cannot find an edge | The walk-forward is checked on data with a planted signal | `test_walk_forward_detects_a_real_edge` |
+| Train/serve mismatch | One feature module; models refuse a different feature list | `test_model_with_other_features_is_rejected` |
+| Today's index members used for the past | Point-in-time S&P 500 membership | `test_membership_is_point_in_time` |
+| Survivorship bias in free data | Coverage measured; bias estimated against RSP and subtracted | [stock study report](experiments/stocks/REPORT.md) |
+| Financial data before it was published | Values used only from the day after their SEC filing date | `test_as_of_is_point_in_time_and_drops_stale_values` |
+| Testing many ideas until one works | Pre-registered plans; robustness phase for any winner | [experiments/README.md](experiments/README.md) |
 
 ## Project structure
 
 ```
 trading-lab/
-├── pyproject.toml            # package metadata, dependencies, CLI entry point, ruff/pytest config
-├── config/
-│   └── config.example.yaml   # every setting the code reads; copy to config.yaml to override
 ├── src/trading_lab/
-│   ├── cli.py                # `trading-lab` command
-│   ├── config.py             # config loading + Settings
-│   ├── paths.py              # project root and data/model directories
-│   ├── ingestion.py          # Yahoo Finance download, partial-bar handling
-│   ├── data.py               # OHLCV validation, raw/processed CSV I/O
-│   ├── features.py           # causal, scale-free features + target (shared by train and predict)
-│   ├── split.py              # chronological split with embargo
-│   ├── model.py              # train / evaluate / save / load (+ metadata)
-│   ├── backtest.py           # long/flat backtest, next-open or close execution, costs, metrics
-│   ├── baselines.py          # 200-day trend rule, always long
-│   ├── evaluation.py         # walk-forward evaluation, calibration
-│   └── predict.py            # latest-bar prediction
-├── docs/ARCHITECTURE.md      # flow charts: pipeline, modules, timing, walk-forward
-├── notebooks/                # exploration and plots; call the package, outputs stripped
-├── tests/                    # pytest: leakage, backtest accounting, data, CLI end-to-end
-├── data/{raw,processed}/     # generated, git-ignored
-├── models/                   # generated, git-ignored
-└── reports/                  # walk-forward output, generated, git-ignored
+│   ├── cli.py, config.py, paths.py          # `trading-lab` command and configuration
+│   ├── ingestion.py, data.py                # Yahoo download, OHLCV validation, CSV I/O
+│   ├── features.py, split.py, model.py      # causal features, embargoed split, XGBoost
+│   ├── backtest.py, baselines.py, sizing.py # execution and costs, trend rule, vol targeting
+│   ├── evaluation.py, predict.py            # walk-forward, latest prediction
+│   ├── research/                            # portfolio engine, S&P 500 universe, intraday and
+│   │                                        # SEC data, bootstrap statistics, study models
+│   └── agent/                               # strategy, broker (Alpaca + simulator), risk,
+│                                            # ledger, notifications, report, CLI commands
+├── experiments/                             # pre-registered studies: plans, runners, results
+├── docs/                                    # ARCHITECTURE.md, AGENT.md
+├── notebooks/                               # step-by-step walkthroughs with plots
+├── scripts/                                 # Windows Task Scheduler wrappers for the agent
+├── tests/                                   # 112 tests; no network access
+├── config/config.example.yaml               # every setting, documented
+└── .env.example                             # broker, Telegram and SEC credentials (template)
 ```
 
-## Setup
+Generated data (`data/`, `models/`, `reports/`, `state/`) and secrets (`.env`) are git-ignored.
 
-Python 3.10+.
+## Development
 
 ```bash
-python -m venv .venv
-.venv\Scripts\activate            # macOS/Linux: source .venv/bin/activate
-pip install -e ".[notebooks,dev]" # or: pip install -r requirements.txt
-pre-commit install                # strips notebook outputs and runs ruff on commit
+pytest                                       # 112 tests, offline and deterministic
+ruff check src tests experiments
+ruff format --check src tests experiments
+pre-commit install                           # ruff + notebook output stripping on commit
 ```
 
-For the notebooks, select this environment's interpreter as the kernel (in VS Code:
-"Select Kernel" -> the `.venv` Python), otherwise `import trading_lab` fails.
-
-## Usage
-
-```bash
-trading-lab fetch        # download daily bars to data/raw/<SYMBOL>_D1_<timestamp>.csv
-trading-lab features     # build data/processed/<symbol>_featured.csv from the newest raw file
-trading-lab train        # train, report train/test metrics, save models/<name>.json + .meta.json
-trading-lab backtest     # out-of-sample backtest vs buy-and-hold (--save-csv out.csv for the daily frame)
-trading-lab predict      # download latest bars and predict (--offline uses data/raw instead)
-trading-lab walkforward  # retrain yearly, test each next year vs buy-and-hold and a trend rule -> reports/
-
-trading-lab run --fetch  # fetch -> features -> train -> backtest
-```
-
-`python -m trading_lab ...` works too. Every command reads `config/config.yaml` if it exists,
-otherwise `config/config.example.yaml`; pass `--config path.yaml` to use another file.
-Set `TRADING_LAB_ROOT` to keep data and models in a different directory.
-
-Example `predict` output:
-
-```
-SPY close on 2026-12-04: 728.08 (data: Yahoo Finance)
-P(close 5 trading days later is higher) = 57.1% -> UP
-Model test accuracy 0.596 vs always-up 0.601, ROC AUC 0.523. Probabilities are uncalibrated.
-```
-
-The notebooks in `notebooks/` run the same steps with plots (equity curve, drawdown,
-confusion matrix, feature importance, walk-forward equity and calibration).
-
-### Trading agent
-
-```bash
-pip install -e ".[agent]"          # adds alpaca-py; put Alpaca paper keys in .env (see .env.example)
-trading-lab agent status           # account, position, open orders, recent runs
-trading-lab agent run --dry-run    # decide with real data and account, place nothing
-trading-lab agent run              # place at most one order on the paper account
-```
-
-Details, safety rules and daily scheduling: [docs/AGENT.md](docs/AGENT.md).
-
-## How the pipeline avoids look-ahead
-
-| Risk | Guard | Test |
-|---|---|---|
-| Features using future bars | All features in `features.py` are causal | `test_features_do_not_use_future_rows` perturbs bars after *t* and checks features at ≤ *t* are bit-for-bit identical |
-| Unknown targets labelled 0 | Target is NaN when `close[t+h]` is unknown; those rows are dropped | `test_target_is_nan_when_future_unknown` |
-| Train labels overlapping the test period | Embargo of `horizon_days` rows between train and test | `test_no_train_label_reaches_into_test` |
-| Trading on the same bar's close | `position_t = signal_{t-1}` | `test_position_uses_previous_signal`, `test_perfect_foresight_signal_cannot_capture_same_day_move` |
-| Filling at a price already known | Default `next_open` execution: signal at close *t*, fill at open *t+1*; overnight gap belongs to the old position | `test_next_open_cannot_capture_the_overnight_gap_it_reacts_to` |
-| One lucky test period | Walk-forward: retrain yearly, test each next year, 28 out-of-sample years | `test_folds_are_yearly_expanding_and_embargoed` |
-| An evaluation that cannot find an edge | Walk-forward is checked on data with a planted predictive feature | `test_walk_forward_detects_a_real_edge` |
-| Train/serve feature mismatch | One feature module; prediction uses the full history; model metadata lists its features and prediction refuses a mismatch | `test_model_with_other_features_is_rejected` |
-| Non-stationary price levels | Features are returns, ratios and RSI; invariant to price scale (and to Yahoo's dividend adjustment) | `test_features_are_scale_free` |
-| Partial intraday bar at prediction time | Dropped before 16:00 New York time | `test_partial_bar_dropped_during_session` |
-
-Run all checks:
-
-```bash
-pytest
-ruff check src tests
-ruff format --check src tests
-```
-
-GitHub Actions (`.github/workflows/ci.yml`) runs the same checks on every push and pull request:
-ruff lint and format, a check that notebooks have no committed outputs, and the test suite on
-Ubuntu (Python 3.10 and 3.13) and Windows (Python 3.13). Tests never touch the network, so CI
-results are deterministic.
-
-## Current results
-
-Daily SPY 1993-2026 (all history), 5-day horizon, XGBoost depth 3, next-open fills,
-0.11% cost per position change. `trading-lab walkforward` retrains every year and tests the
-following year, giving 28 out-of-sample years (1999-2026):
-
-| Strategy | CAGR | Sharpe | Sortino | Max drawdown | Calmar | Trades/yr | Exposure |
-|---|---|---|---|---|---|---|---|
-| Model (long when P(up) ≥ 0.5) | 4.3% | 0.33 | 0.46 | -63.1% | 0.07 | 22.7 | 89% |
-| Trend rule (close > 200-day average) | 5.5% | 0.51 | 0.70 | -30.3% | 0.18 | 6.8 | 75% |
-| Buy-and-hold | 8.5% | 0.52 | 0.73 | -55.2% | 0.15 | 0 | 100% |
-
-| Prediction quality | Value |
-|---|---|
-| Accuracy vs "always up" | 0.557 vs 0.578 |
-| Years the model beat "always up" | 3 of 28 |
-| Mean accuracy edge per year | -2.1 points (std error 0.5) |
-| ROC AUC | 0.492 |
-| Brier skill vs training base rate | -2.8% (worse than a constant forecast) |
-
-**Conclusion: the model has no edge.** It is reliably *worse* than predicting "up" every day
-(the edge is about 4 standard errors below zero), its probabilities carry no information
-(observed up-rates are 55-60% in every probability bucket), and as a strategy it loses to
-buy-and-hold with a deeper drawdown. The evaluation itself is able to find an edge when one
-exists (`test_walk_forward_detects_a_real_edge`), so this is a finding about the features,
-not a blind spot in the method.
-
-The simple trend rule does not beat buy-and-hold on return either, but it halves the worst
-drawdown (-30% vs -55%) at a similar Sharpe ratio, by sitting in cash through 2001-2003 and 2008.
-
-Possible next steps: different information rather than more price indicators (volatility
-regime/VIX, rates, market breadth), predicting volatility instead of direction, or using the
-trend rule as the baseline any new model must beat.
+GitHub Actions runs lint, a notebook-output check and the test suite on Ubuntu (Python 3.10
+and 3.13) and Windows (Python 3.13) for every push and pull request.

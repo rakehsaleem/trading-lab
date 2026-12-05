@@ -100,7 +100,8 @@ itself is able to find an edge when one exists (`test_walk_forward_detects_a_rea
 1. **Stop predicting direction; manage risk instead.** The results support a simple,
    explainable rule-based portfolio: buy-and-hold or the trend rule, sized by volatility
    targeting. It is not proven to raise Sharpe, but it reliably lowers drawdown
-   (−28% to −46% vs −55%). This is what step 5 (position sizing and risk) should build on.
+   (−28% to −46% vs −55%). The trading agent ([docs/AGENT.md](../docs/AGENT.md)) runs the
+   trend rule with volatility targeting for this reason.
 2. ~~Use the one real signal as a risk input, not a switch.~~ Tested in Phase D (above): the
    gradual overlay also hurts, so it is not used.
 3. **If direction prediction is still the goal, change the data, not the model:** intraday
@@ -108,6 +109,9 @@ itself is able to find an edge when one exists (`test_walk_forward_detects_a_rea
    earnings and news sentiment. Daily OHLCV-derived features have now been tested thoroughly.
 4. **Keep the baseline honest.** Any future model must beat buy-and-hold (not E0) with the
    Phase C checks.
+
+The follow-up studies (stock selection, intraday trading and company fundamentals) are listed
+in [experiments/README.md](README.md).
 
 ## Caveats
 

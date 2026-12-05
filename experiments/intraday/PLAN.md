@@ -3,7 +3,7 @@
 Started 2026-12-05 on branch `exp/intraday` (built on `exp/stock-selection`).
 
 **Goal:** test whether trading SPY *within the day* (or only overnight) beats buying and holding
-it. The user asked for an agent that could trade live or intraday. The two earlier studies
+it. Trading during the day was one of the project's goals for the agent. The two earlier studies
 used daily and monthly data only.
 
 **If you are resuming after a crash:** read the Status list and `LOG.md`, then run

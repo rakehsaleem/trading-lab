@@ -168,8 +168,10 @@ Register-ScheduledTask -TaskName "trading-lab weekly report" -Action $action -Tr
 
 ## Next
 
-- **Strategies that aim to beat SPY** come from the lab, not from here:
-  multi-stock selection (momentum, reversal, earnings drift), then intraday. Each must
-  beat buy-and-hold with the study's Phase C checks before the agent runs it.
-- **Multi-asset portfolios**: the order planner already works per symbol; a portfolio version
-  will plan several orders against one capital budget.
+- **A strategy that beats SPY.** The agent only runs rules that passed the lab's robustness
+  checks. So far only the risk-control rule above qualifies. Stock selection, intraday trading
+  and a crash-risk overlay were tested and failed (see [experiments/README.md](../experiments/README.md)).
+  The fundamentals study is the next candidate.
+- **Multi-stock portfolios.** The order planner works per symbol. A strategy that holds many
+  stocks would need a portfolio version that plans several orders against one capital budget.
+  It is worth building only once such a strategy passes.

@@ -1,111 +1,193 @@
 # Architecture
 
-How Trading Lab runs, from downloading prices to a prediction. The diagrams render on GitHub.
+How Trading Lab is put together: where data comes from, how the pipeline, the research studies
+and the trading agent fit together, and where look-ahead bias is blocked. The diagrams render
+on GitHub.
 
-## 1. The pipeline at a glance
+## 1. System overview
 
-Each box on the left is a `trading-lab` command. Each command reads files written by the one
-before it, so any step can be re-run on its own.
+Three layers share one package. The **core pipeline** builds and evaluates a model on SPY.
+The **research toolkit** runs larger, pre-registered studies. The **trading agent** runs only
+rules that passed those studies against a broker account.
 
 ```mermaid
 flowchart LR
-    YF[("Yahoo Finance<br/>daily SPY bars")]
-
-    subgraph CLI["trading-lab commands"]
-        direction TB
-        F["fetch"]
-        FE["features"]
-        T["train"]
-        B["backtest"]
-        W["walkforward"]
-        P["predict"]
+    subgraph SRC["Data sources"]
+        YF[("Yahoo Finance<br/>daily bars")]
+        SPX[("fja05680/sp500<br/>index membership")]
+        ALP[("Alpaca<br/>minute bars")]
+        SEC[("SEC EDGAR<br/>XBRL + filings")]
     end
 
-    RAW[/"data/raw/<br/>SPY_D1_timestamp.csv"/]
-    PROC[/"data/processed/<br/>spy_featured.csv"/]
-    MOD[/"models/<br/>xgboost_spy_v1.json<br/>+ .meta.json"/]
-    REP[/"reports/<br/>walkforward_*.csv, .json"/]
-    OUT(["P(up in 5 days)<br/>UP / DOWN"])
+    subgraph PKG["src/trading_lab"]
+        CORE["Core pipeline<br/>features · model · backtest<br/>walk-forward · predict"]
+        RES["research/<br/>portfolio engine · universe<br/>intraday · fundamentals · harness"]
+        AGENT["agent/<br/>strategy · runner · broker<br/>ledger · notify · report"]
+    end
 
-    YF --> F --> RAW
-    RAW --> FE --> PROC
-    PROC --> T --> MOD
-    PROC --> B
-    MOD --> B
-    PROC --> W --> REP
-    YF --> P
-    MOD --> P --> OUT
+    STUDIES["experiments/<br/>PLAN → run → results → REPORT"]
+    BROKER[("Alpaca account<br/>paper by default")]
+    TG(["Telegram"])
+
+    YF --> CORE
+    YF & SPX & ALP & SEC --> RES
+    CORE --> RES --> STUDIES
+    STUDIES -- "only rules that pass" --> AGENT
+    YF --> AGENT
+    AGENT <--> BROKER
+    AGENT --> TG
 ```
 
-| Command | Reads | Writes | Module |
-|---|---|---|---|
-| `fetch` | Yahoo Finance | `data/raw/<SYMBOL>_D1_<timestamp>.csv` | `ingestion.py`, `data.py` |
-| `features` | newest raw file | `data/processed/<symbol>_featured.csv` | `features.py` |
-| `train` | processed file | `models/<name>.json` + `.meta.json` | `split.py`, `model.py` |
-| `backtest` | processed file + model | console (`--save-csv` for the daily frame) | `backtest.py` |
-| `walkforward` | processed file | `reports/walkforward_*.csv`, `walkforward_summary.json` | `evaluation.py`, `baselines.py` |
-| `predict` | Yahoo Finance (or `--offline`: raw file) + model | console | `predict.py` |
-| `run` | runs `fetch`* → `features` → `train` → `backtest` | all of the above | `cli.py` |
+| Source | Used for | Access |
+|---|---|---|
+| Yahoo Finance (`yfinance`) | Daily SPY and stock bars; official open/close | Free, no key |
+| [fja05680/sp500](https://github.com/fja05680/sp500) | S&P 500 members on every date since 1996 | Free |
+| Alpaca market data | SPY minute bars since 2016 (consolidated feed) | Free paper account keys |
+| Alpaca trading API | Account, orders, positions, portfolio history | Free paper account keys |
+| SEC EDGAR | Company accounts (XBRL) and earnings-release dates (8-K item 2.02) | Free; a contact email in the User-Agent |
 
-\* only with `--fetch`.
+## 2. Module map
 
-## 2. What happens inside each step
+Arrows point from a module to the modules it uses. `cli.py` is the entry point for every
+command; the study runners in `experiments/` are the entry points for research.
 
 ```mermaid
 flowchart TD
-    A["Download full daily history<br/>(split/dividend adjusted)"] --> V{"Validate OHLCV<br/>sorted, unique dates,<br/>prices > 0, no gaps in values"}
-    V -- "fails" --> X(["stop with an error"])
-    V -- "ok" --> S["Save timestamped CSV"]
+    cli["cli.py"]
 
-    S --> C["Compute 11 causal features<br/>returns, RSI, EMA ratios,<br/>ATR %, range, volume ratio, volatility"]
-    C --> TG["Add target<br/>1 if close in 5 days > today's close<br/>NaN when the future is unknown"]
-    TG --> D["Drop 100 warm-up rows<br/>and rows without a target"]
+    subgraph core["Core"]
+        config["config.py"]
+        paths["paths.py"]
+        ingestion["ingestion.py"]
+        data["data.py"]
+        features["features.py"]
+        split["split.py"]
+        model["model.py"]
+        backtest["backtest.py"]
+        baselines["baselines.py"]
+        sizing["sizing.py"]
+        evaluation["evaluation.py"]
+        predict["predict.py"]
+    end
 
-    D --> SP["Split by time<br/>first 80% train · 5-row embargo · last 20% test"]
-    SP --> FIT["Fit XGBoost<br/>(100 trees, depth 3)"]
-    FIT --> EV["Evaluate vs 'always up'<br/>accuracy, ROC AUC"]
-    EV --> SAVE["Save model + metadata<br/>(feature list, periods, metrics)"]
+    subgraph research["research/"]
+        harness["harness.py<br/>walk-forward, bootstrap"]
+        portfolio["portfolio.py<br/>multi-stock engine"]
+        universe["universe.py<br/>point-in-time S&P 500"]
+        intraday["intraday.py"]
+        fundamentals["fundamentals.py"]
+        rmodels["models.py · extra_features.py<br/>targets_sizing.py · study_data.py"]
+    end
 
-    SAVE --> BT["Backtest the test 20%<br/>long when P(up) ≥ 0.5, else cash"]
-    D --> WF["Walk-forward<br/>retrain each year, test the next"]
-    SAVE --> PR["Predict latest completed bar"]
-```
+    subgraph agent["agent/"]
+        commands["commands.py"]
+        runner["runner.py"]
+        strategy["strategy.py"]
+        broker["broker.py<br/>Alpaca + simulator"]
+        ledger["ledger.py"]
+        notify["notify.py"]
+        report["report.py"]
+    end
 
-## 3. Module map
-
-`cli.py` is the only entry point. Arrows point from a module to the modules it imports.
-
-```mermaid
-flowchart TD
-    cli["cli.py<br/>commands"]
-    config["config.py<br/>Settings"]
-    paths["paths.py<br/>project root, folders"]
-    ingestion["ingestion.py<br/>Yahoo download, partial bar"]
-    data["data.py<br/>validate, CSV I/O"]
-    features["features.py<br/>features + target"]
-    split["split.py<br/>split + embargo"]
-    model["model.py<br/>train, save, load"]
-    backtest["backtest.py<br/>execution, metrics"]
-    baselines["baselines.py<br/>trend rule, always long"]
-    evaluation["evaluation.py<br/>walk-forward, calibration"]
-    predict["predict.py<br/>latest prediction"]
-
-    cli --> config & data & ingestion & features & model & backtest & evaluation & predict
-    config --> paths
-    data --> paths
+    cli --> config & ingestion & data & features & model & backtest & evaluation & predict & commands
     ingestion --> data
-    model --> features & split & paths
-    backtest --> features & split
-    evaluation --> backtest & baselines & features & model
-    predict --> features
+    model --> features & split
+    evaluation --> backtest & baselines & model
+    commands --> runner & broker & ledger & notify & report
+    runner --> strategy & broker & ledger & notify & ingestion
+    strategy --> baselines & sizing
+    report --> backtest & strategy
+    harness --> backtest & evaluation
+    universe & intraday & fundamentals --> paths
+    intraday & fundamentals -. "credentials" .-> agent
+    rmodels --> sizing & ingestion
 ```
 
-`features.py` is shared by training, backtesting, walk-forward and prediction, so the model
-always sees features computed by the same code.
+`features.py` is shared by training, backtesting, walk-forward and prediction. `sizing.py` and
+`baselines.py` are shared by the studies and the agent. As a result, the rule the agent trades
+is computed by exactly the code that was tested.
 
-## 4. Timing of one trading day
+## 3. Core pipeline
 
-Nothing may use information from after the moment a decision is made. With the default
+Each `trading-lab` command reads files written by the one before it, so any step can be re-run
+on its own.
+
+```mermaid
+flowchart LR
+    YF[("Yahoo Finance")] --> F["fetch"] --> RAW[/"data/raw/"/]
+    RAW --> FE["features"] --> PROC[/"data/processed/"/]
+    PROC --> T["train"] --> MOD[/"models/<br/>model + metadata"/]
+    PROC & MOD --> B["backtest"]
+    PROC --> W["walkforward"] --> REP[/"reports/"/]
+    MOD --> P["predict"] --> OUT(["P(up in 5 days)"])
+```
+
+```mermaid
+flowchart TD
+    A["Download daily history"] --> V{"Validate OHLCV"}
+    V -- "fails" --> X(["stop with an error"])
+    V -- "ok" --> C["11 causal, scale-free features<br/>returns, RSI, EMA ratios, ATR, volatility"]
+    C --> TG["Target: up in 5 days?<br/>NaN when the future is unknown"]
+    TG --> SP["Chronological split<br/>train · 5-row embargo · test"]
+    SP --> FIT["XGBoost, depth 3"] --> SAVE["Save model + feature list + metrics"]
+    TG --> WF["Walk-forward: retrain each year, test the next"]
+```
+
+## 4. Research workflow
+
+Every study follows the same discipline, so a result cannot be tuned after the fact and an
+interrupted run can resume.
+
+```mermaid
+flowchart LR
+    PLAN["PLAN.md<br/>data, rules, costs, verdicts<br/>committed first"] --> SNAP["Freeze data snapshot<br/>(hashes recorded)"]
+    SNAP --> RUN["run.py --all<br/>skips finished experiments"]
+    RUN --> RES[/"results/ID.json<br/>results/daily/ID.csv.gz"/]
+    RUN --> LOG[/"LOG.md · LEADERBOARD.md"/]
+    RES --> C["Robustness phase<br/>sub-periods · doubled costs · sizes"]
+    C --> REP["REPORT.md"]
+    REP -- "passes everything" --> AG["candidate for the agent<br/>(paper first)"]
+```
+
+The multi-stock engine (`portfolio.py`) uses the same execution model as the single-asset
+backtest: signals at the month-end close, trades at the next open, holdings drifting with prices
+between rebalances, and costs on traded value. On a single stock it reproduces the single-asset
+backtest exactly (`test_single_stock_matches_the_validated_backtest`).
+
+## 5. The agent's daily run
+
+Scheduled for 08:45 New York time on weekdays (Windows Task Scheduler,
+`scripts/agent_daily.cmd`).
+
+```mermaid
+sequenceDiagram
+    participant S as Scheduler
+    participant A as Agent
+    participant L as Ledger (state/)
+    participant Y as Yahoo Finance
+    participant B as Alpaca
+    participant T as Telegram
+
+    S->>A: trading-lab agent run
+    A->>L: kill switch on? session already handled?
+    A->>B: market clock, account status
+    A->>Y: recent daily bars
+    A->>A: last bar = previous trading day? (else stop: stale data)
+    A->>A: target weight = trend × volatility target
+    A->>B: open orders for the symbol? (else stop)
+    A->>A: risk limits, cash-only sizing, rebalance band
+    A->>B: one market order for the opening auction (or none)
+    A->>L: append the run record
+    A->>T: one-line summary
+```
+
+`trading-lab agent report` compares the account's actual return with the backtest of the same
+rule over the same days. It also checks fills against the open and lists missed sessions.
+Flowchart and safety rules: [AGENT.md](AGENT.md).
+
+## 6. Timing of one trading day
+
+No decision may use information from after the moment it is made. With the default
 `next_open` execution:
 
 ```mermaid
@@ -115,23 +197,18 @@ sequenceDiagram
     participant A as Account
 
     Note over M: Day t, 16:00 close
-    M->>L: completed bar t (open, high, low, close, volume)
-    L->>L: features from bars ≤ t, then P(close at t+5 > close at t)
-    L->>L: signal = 1 if P ≥ 0.5 else 0
+    M->>L: completed bar t
+    L->>L: features from bars ≤ t, then the signal
     Note over M: Day t+1, 09:30 open
-    L->>A: change position at the open price (pay 0.11% if it changes)
+    L->>A: change position at the opening price (pay costs if it changes)
     Note over A: overnight move t → t+1 open belongs to the OLD position
     Note over A: open → close move of t+1 belongs to the NEW position
 ```
 
-The optional `close` execution trades at the close of day *t* instead. It is optimistic: it
-assumes the signal can be computed and filled at the exact closing price.
+## 7. Walk-forward evaluation
 
-## 5. How walk-forward evaluation works
-
-Each year is predicted by a model trained only on earlier years. The training window grows
-every year, and the 5 rows before each test year are dropped (their 5-day labels reach into
-the test year).
+Each year is predicted by a model trained only on earlier years, and the rows whose labels reach
+into the test year are dropped (embargo).
 
 ```mermaid
 gantt
@@ -143,63 +220,54 @@ gantt
     section Fold 2000
     train            :done, 1993-06-01, 1999-12-20
     test             :crit, 2000-01-01, 2000-12-31
-    section Fold 2001
-    train            :done, 1993-06-01, 2000-12-20
-    test             :crit, 2001-01-01, 2001-12-31
     section ...
-    one fold per year:active, 2002-01-01, 2025-12-31
+    one fold per year:active, 2001-01-01, 2025-12-31
     section Fold 2026
     train            :done, 1993-06-01, 2025-12-20
     test             :crit, 2026-01-01, 2026-11-30
 ```
 
-The test years are stitched into one out-of-sample record (1999–2026) and three strategies are
-simulated on it with the same execution and costs:
-
-| Strategy | Long when |
-|---|---|
-| `model` | the model's P(up) ≥ 0.5 |
-| `trend_sma200` | close > its 200-day moving average |
-| `buy_hold` | always |
-
-## 6. Where look-ahead is prevented
+## 8. Where look-ahead and selection bias are blocked
 
 ```mermaid
 flowchart LR
     subgraph Data
-        G1["Features use bars ≤ t only"]
+        G1["Features use bars ≤ t"]
         G2["Target NaN when future unknown"]
+        G3["Point-in-time index membership"]
+        G4["SEC values from the day after filing"]
+        G5["Survivorship bias measured and subtracted"]
     end
-    subgraph Training
-        G3["Chronological split"]
-        G4["Embargo = horizon"]
-        G5["Walk-forward: model never sees its test year"]
+    subgraph Evaluation
+        G6["Chronological split + embargo"]
+        G7["Walk-forward: never sees its test year"]
+        G8["Pre-registered plans + robustness phase"]
     end
     subgraph Trading
-        G6["Position on day t = signal of day t-1"]
-        G7["Fill at next open, costs per change"]
+        G9["Signal at close t, fill at open t+1"]
+        G10["Costs on every position change"]
+        G11["Agent: same code as the backtest"]
     end
-    subgraph Serving
-        G8["Same feature code as training"]
-        G9["Partial intraday bar dropped"]
-        G10["Model refuses a different feature list"]
-    end
-    Data --> Training --> Trading
-    Data --> Serving
+    Data --> Evaluation --> Trading
 ```
 
-Each guard has a test in `tests/`. Several tests reintroduce the mistake on purpose and check
-that it is caught; see the table in the README.
+Each guard has a test. Several tests reintroduce the mistake on purpose and check that it is
+caught. The README lists them.
 
-## 7. Configuration
+## 9. Configuration and secrets
 
-Every command reads `config/config.yaml` if it exists, otherwise `config/config.example.yaml`,
+Settings come from `config/config.yaml` if it exists, otherwise `config/config.example.yaml`,
 merged over the defaults in `src/trading_lab/config.py`.
 
 | Section | Keys | Used by |
 |---|---|---|
-| `trading` | `symbol`, `lookback_days` | fetch, all file names |
-| `features` | `horizon_days` | features (target), embargo, prediction text |
+| `trading` | `symbol`, `lookback_days` | all commands |
+| `features` | `horizon_days` | features, embargo |
 | `model` | `n_estimators`, `learning_rate`, `max_depth`, `random_state`, `train_ratio` | train, walkforward |
 | `backtest` | `commission_rate`, `slippage`, `execution` | backtest, walkforward |
 | `evaluation` | `min_train_years`, `first_test_year`, `trend_window` | walkforward |
+| `agent` | `trend_window`, `target_vol`, `capital`, `rebalance_band`, `max_daily_loss`, `max_drawdown`, `allow_live`, ... | agent |
+
+Credentials live only in the git-ignored `.env` (template: `.env.example`): Alpaca keys,
+Telegram bot token and chat id, and the SEC contact string. They are never printed or written
+to the ledger.

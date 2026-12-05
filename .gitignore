@@ -79,3 +79,6 @@ logs/
 /data/stocks/
 /data/fundamentals/
 /data/intraday/
+
+# Personal editor/AI-assistant settings
+.cursorrules

@@ -1,4 +1,4 @@
-# Dependencies are declared in pyproject.toml. This file installs the package
-# in editable mode with the notebook and developer extras:
+# Dependencies are declared in pyproject.toml. This installs the package in editable mode
+# with every optional part (notebooks, research studies, trading agent, developer tools):
 #   pip install -r requirements.txt
--e .[notebooks,dev]
+-e .[notebooks,research,agent,dev]
