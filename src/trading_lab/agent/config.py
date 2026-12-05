@@ -101,10 +101,13 @@ def read_env_file(path: Path) -> dict[str, str]:
 def load_env(path: Path | None = None) -> dict[str, str]:
     """``.env`` values, overridden by real environment variables of the same name."""
     merged = read_env_file(path or get_project_root() / ".env")
-    merged.update({k: v for k, v in os.environ.items() if k in merged or k.startswith("ALPACA_")})
-    for key in ("NOTIFY_WEBHOOK_URL",):
-        if key in os.environ:
-            merged[key] = os.environ[key]
+    merged.update(
+        {
+            k: v
+            for k, v in os.environ.items()
+            if k in merged or k.startswith(("ALPACA_", "TELEGRAM_")) or k == "NOTIFY_WEBHOOK_URL"
+        }
+    )
     return merged
 
 

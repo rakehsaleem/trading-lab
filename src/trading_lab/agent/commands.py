@@ -5,6 +5,7 @@
     trading-lab agent status
     trading-lab agent kill [--reason TEXT]
     trading-lab agent resume
+    trading-lab agent notify-test
 """
 
 from __future__ import annotations
@@ -52,7 +53,7 @@ def _setup(args: argparse.Namespace) -> tuple[AgentConfig, dict[str, str], Ledge
 def cmd_agent_run(args: argparse.Namespace) -> int:
     cfg, env, ledger = _setup(args)
     broker = make_broker(cfg, env, live=args.live, sim=args.sim)
-    notifier = Notifier(env.get("NOTIFY_WEBHOOK_URL"))
+    notifier = Notifier.from_env(env)
     rec = run_once(cfg, broker, ledger, notifier, dry_run=args.dry_run, force=args.force)
     return 1 if rec["status"] == "error" else 0
 
@@ -98,6 +99,38 @@ def cmd_agent_resume(args: argparse.Namespace) -> int:
     return 0
 
 
+def cmd_agent_notify_test(args: argparse.Namespace) -> int:
+    """Send a test message; with a bot token but no chat id, find the chat id first."""
+    _, env, _ = _setup(args)
+    notifier = Notifier.from_env(env)
+    if notifier.telegram_token and not notifier.telegram_chat_id:
+        try:
+            updates = notifier.telegram_call("getUpdates")
+        except Exception as exc:  # noqa: BLE001
+            print(f"error: could not reach the Telegram bot: {notifier.redact(exc)}")
+            return 1
+        chats = {}
+        for u in updates:
+            msg = u.get("message") or u.get("channel_post") or {}
+            chat = msg.get("chat") or {}
+            if "id" in chat:
+                chats[chat["id"]] = chat.get("username") or chat.get("title") or chat.get("type")
+        if not chats:
+            print("No messages found. Open your bot in Telegram, send it /start, then run again.")
+            return 1
+        print("Add one of these to .env as TELEGRAM_CHAT_ID=<id>, then run this command again:")
+        for chat_id, name in chats.items():
+            print(f"  {chat_id}  ({name})")
+        return 0
+    if not notifier.channels:
+        print("No notification channel configured: set TELEGRAM_BOT_TOKEN and TELEGRAM_CHAT_ID")
+        print("(or NOTIFY_WEBHOOK_URL) in .env. See docs/AGENT.md.")
+        return 1
+    ok = notifier.send("trading-lab agent: test notification. Notifications are working.")
+    print(f"Sent via {', '.join(notifier.channels)}." if ok else "Sending failed (see above).")
+    return 0 if ok else 1
+
+
 def add_agent_parser(sub: Any) -> None:
     agent = sub.add_parser("agent", help="paper/live trading agent (Alpaca)")
     asub = agent.add_subparsers(dest="agent_command", required=True)
@@ -119,3 +152,6 @@ def add_agent_parser(sub: Any) -> None:
 
     p = asub.add_parser("resume", help="remove the kill switch")
     p.set_defaults(func=cmd_agent_resume)
+
+    p = asub.add_parser("notify-test", help="send a test notification (finds the Telegram chat id)")
+    p.set_defaults(func=cmd_agent_notify_test)
