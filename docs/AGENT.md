@@ -152,7 +152,7 @@ since its first paper run (or `--start YYYY-MM-DD`):
 example on Fridays at 17:00:
 
 ```powershell
-$action  = New-ScheduledTaskAction -Execute "E:\Projects	rading-lab\scriptsgent_weekly_report.cmd"
+$action  = New-ScheduledTaskAction -Execute "E:\Projects\trading-lab\scripts\agent_weekly_report.cmd"
 $trigger = New-ScheduledTaskTrigger -Weekly -DaysOfWeek Friday -At 17:00
 Register-ScheduledTask -TaskName "trading-lab weekly report" -Action $action -Trigger $trigger
 ```
