@@ -1,4 +1,10 @@
+<div align="center">
+
 # Trading Lab
+
+**A test-driven quantitative research lab and paper-trading agent for US equities.**
+
+*Does a trading idea actually beat buying and holding the market, after costs and without look-ahead bias?*
 
 [![CI](https://github.com/rakehsaleem/trading-lab/actions/workflows/ci.yml/badge.svg)](https://github.com/rakehsaleem/trading-lab/actions/workflows/ci.yml)
 [![License: PolyForm Noncommercial](https://img.shields.io/badge/license-PolyForm%20Noncommercial%201.0.0-blue.svg)](LICENSE)
@@ -7,57 +13,66 @@
 [![Code style: Ruff](https://img.shields.io/endpoint?url=https://raw.githubusercontent.com/astral-sh/ruff/main/assets/badge/v2.json)](https://github.com/astral-sh/ruff)
 [![pre-commit](https://img.shields.io/badge/pre--commit-enabled-FAB040?logo=pre-commit&logoColor=white)](.pre-commit-config.yaml)
 [![Platform](https://img.shields.io/badge/platform-Windows%20%7C%20Linux-informational)](.github/workflows/ci.yml)
-
 [![Broker: Alpaca](https://img.shields.io/badge/broker-Alpaca%20%28paper%29-FFD700)](https://alpaca.markets)
 [![Market: US equities](https://img.shields.io/badge/market-US%20equities%20%C2%B7%20SPY-0A66C2)](#key-findings)
 [![Data: free](https://img.shields.io/badge/data-Yahoo%20%C2%B7%20Alpaca%20%C2%B7%20SEC%20EDGAR-6E40C9)](docs/ARCHITECTURE.md)
 [![ML: XGBoost](https://img.shields.io/badge/ML-XGBoost%20%C2%B7%20scikit--learn-F7931E?logo=scikitlearn&logoColor=white)](src/trading_lab/model.py)
 [![Research: pre-registered](https://img.shields.io/badge/research-pre--registered-success)](experiments/README.md)
 [![Notifications: Telegram](https://img.shields.io/badge/alerts-Telegram-26A5E4?logo=telegram&logoColor=white)](docs/AGENT.md)
-[![Not financial advice](https://img.shields.io/badge/not-financial%20advice-red)](#trading-lab)
+[![Not financial advice](https://img.shields.io/badge/not-financial%20advice-red)](#disclaimer)
 
-**A test-driven quantitative research lab and paper-trading agent for US equities.**
+[Key findings](#key-findings) · [Architecture](#architecture) · [Quick start](#quick-start) · [Trading agent](#the-trading-agent) · [Research method](#how-the-research-works) · [Docs](#documentation)
 
-Trading Lab answers one question with care: *does a trading idea actually beat buying and
-holding the market, after costs, without look-ahead bias?* It contains three parts:
+</div>
 
-- **A leakage-safe ML pipeline** for SPY: data, causal features, a gradient-boosted model,
-  realistic backtests and yearly walk-forward evaluation.
-- **Four pre-registered research studies.** Each one fixes its data, rules and pass/fail
-  criteria before any result is seen, and records every number with confidence intervals.
-- **A trading agent** that runs a validated rule against an [Alpaca](https://alpaca.markets)
-  account. It uses paper trading by default and has a kill switch, risk limits, an audit
-  ledger, Telegram notifications and a report comparing live and backtest results.
+---
 
-> **Not financial advice.** This is a research project. Past results do not predict future
-> returns, and the agent trades a paper (simulated) account unless live trading is enabled
-> deliberately in three separate places.
+## Overview
+
+Most trading projects show a backtest that looks great. This one tries hard to prove its own
+ideas wrong. Every strategy faces the same test: beat buying and holding the market after
+trading costs, with no access to future data and with statistical confidence. Only a rule that
+passes may reach the trading agent.
+
+The project has three parts:
+
+| | Part | What it does |
+|---|---|---|
+| 🧪 | **ML pipeline** | Leakage-safe SPY pipeline: causal features, a gradient-boosted model, realistic next-open backtests and 28 years of yearly walk-forward testing. |
+| 📊 | **Research studies** | Four pre-registered studies on SPY timing, stock selection, intraday trading and company fundamentals. Data, rules and pass/fail criteria are fixed before any result is seen. |
+| 🤖 | **Trading agent** | Runs the validated rule daily against an [Alpaca](https://alpaca.markets) account. Paper trading by default, with a kill switch, risk limits, an audit ledger, Telegram alerts and a live-vs-backtest report. |
+
+> [!NOTE]
+> **The headline result is negative, and that is the point.** Across dozens of strategy
+> variants, nothing built from price data beat buy-and-hold after costs. The one rule that held
+> up is a *risk control*: it roughly halves the worst drawdown at a similar risk-adjusted return.
+> That is the rule the agent trades.
 
 ## Key findings
 
-| Study | Result |
-|---|---|
-| ML direction model (SPY, 1999-2026, 28 walk-forward years) | No edge: ROC AUC 0.49. It beat "always up" in only 3 of 28 years. |
-| About 20 variations: volatility, macro, calendar and matrix-profile features, meta-labeling, alternative targets, model swaps | None beat buy-and-hold robustly. |
-| Risk control: 200-day trend rule × volatility targeting | Similar Sharpe to buy-and-hold (0.54 vs 0.52), worst drawdown **−28% vs −55%**. |
-| Stock selection: momentum, reversal, low volatility, XGBoost ranker (S&P 500, 2010-2026) | None beat SPY after correcting for survivorship bias. |
-| Intraday SPY: overnight, momentum, breakout, gap fade (minute bars, 2016-2026) | None beat buy-and-hold, even at zero cost. |
-| Company fundamentals: profitability, accruals, earnings drift (SEC EDGAR) | Built and tested; waiting on the data download. |
+| | Study | Result |
+|---|---|---|
+| ❌ | **ML direction model.** SPY, 1999–2026, 28 walk-forward years | No edge. ROC AUC 0.49; it beat "always up" in only 3 of 28 years. |
+| ❌ | **About 20 variations.** Volatility, macro, calendar and matrix-profile features, meta-labeling, other targets, other models | None beat buy-and-hold robustly. |
+| ✅ | **Risk control.** 200-day trend rule × volatility targeting | Similar Sharpe to buy-and-hold (0.54 vs 0.52) with a worst drawdown of **−28% vs −55%**. |
+| ❌ | **Stock selection.** Momentum, reversal, low volatility, XGBoost ranker; point-in-time S&P 500, 2010–2026 | None beat SPY after correcting for survivorship bias. Best: momentum, 12.2% a year vs 13.7%. |
+| ❌ | **Intraday SPY.** Overnight, momentum, opening-range breakout, gap fade; minute bars, 2016–2026 | None beat buy-and-hold, even at zero cost. |
+| ⏳ | **Company fundamentals.** Profitability, accruals, earnings drift from SEC EDGAR | Built and tested; waiting on the data download. |
 
-Negative results are results. Each study is reproducible and every number is backed by a
-result file. Details: [experiments/README.md](experiments/README.md).
+Negative results are results. Each study is reproducible, and every number comes from a
+committed result file. Full details: [experiments/README.md](experiments/README.md).
 
 ## Architecture
 
-![Trading Lab system architecture: data sources, the trading_lab package, pre-registered studies with an evidence gate, and the trading agent](docs/assets/architecture.png)
+![Trading Lab system architecture: data sources, the trading_lab package, pre-registered studies with an evidence gate, and the trading agent](docs/assets/architecture.svg)
 
-The image is generated from [docs/assets/architecture.html](docs/assets/architecture.html).
-More diagrams (module map, the agent's daily run, timing of a trading day, walk-forward
-folds, look-ahead guards) are in [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md).
+Free data feeds the `trading_lab` package. The package powers pre-registered studies, and an
+**evidence gate** decides which rules may reach the trading agent. More diagrams are in
+[docs/ARCHITECTURE.md](docs/ARCHITECTURE.md): the module map, the agent's daily run, the timing of a trading day, walk-forward folds and the look-ahead guards.
 
 ## Quick start
 
-Python 3.10 or newer.
+**Requirements:** Python 3.10 or newer and git. No API keys are needed to try it.
 
 ```bash
 git clone https://github.com/rakehsaleem/trading-lab.git
@@ -67,7 +82,7 @@ python -m venv .venv
 pip install -r requirements.txt    # the package plus notebooks, research, agent and dev tools
 ```
 
-Run the ML pipeline end to end (downloads SPY from Yahoo Finance):
+**1. Run the ML pipeline end to end.** This downloads SPY from Yahoo Finance.
 
 ```bash
 trading-lab run --fetch            # fetch -> features -> train -> backtest
@@ -75,15 +90,28 @@ trading-lab walkforward            # 28 out-of-sample years vs buy-and-hold and 
 trading-lab predict                # today's prediction from the latest completed bar
 ```
 
-Try the agent without an account, using an in-memory broker:
+**2. Try the agent without an account**, using an in-memory simulated broker:
 
 ```bash
 trading-lab agent run --sim --dry-run
 ```
 
-To connect a free Alpaca paper account, copy `.env.example` to `.env`, add your paper API keys
-and run `trading-lab agent status`. See [docs/AGENT.md](docs/AGENT.md) for setup, Telegram
-notifications and scheduling.
+**3. Connect a free Alpaca paper account.** Copy `.env.example` to `.env`, add your paper API
+keys, then run `trading-lab agent status`. See [docs/AGENT.md](docs/AGENT.md) for setup,
+Telegram alerts and daily scheduling.
+
+## Configuration
+
+Settings live in `config/config.yaml`. If that file is missing, the commands read
+[`config/config.example.yaml`](config/config.example.yaml), which documents every option.
+Credentials live only in a local `.env` file, which git ignores:
+
+| Variable | Needed for |
+|---|---|
+| `ALPACA_API_KEY`, `ALPACA_SECRET_KEY`, `ALPACA_PAPER` | The trading agent and the intraday study (free paper account) |
+| `TELEGRAM_BOT_TOKEN`, `TELEGRAM_CHAT_ID` | Telegram trade alerts (optional) |
+| `NOTIFY_WEBHOOK_URL` | Generic webhook alerts (optional) |
+| `SEC_USER_AGENT` | The fundamentals study; the SEC requires a name and contact email |
 
 ## Command reference
 
@@ -102,36 +130,48 @@ notifications and scheduling.
 | `trading-lab agent kill` / `resume` | Stop / restart all trading |
 | `trading-lab agent notify-test` | Test Telegram notifications (and find your chat id) |
 
-Every command reads `config/config.yaml` if present, else
-[`config/config.example.yaml`](config/config.example.yaml), which documents every setting.
 `python -m trading_lab ...` works too.
 
 ## The trading agent
 
-The agent runs once per trading day before the open. It computes a target position from
+The agent runs once per trading day, before the open. It computes a target position from
 completed daily bars, checks its safety rules, and places at most one order for the opening
-auction. This is the same execution the backtests assume.
+auction. That is exactly the execution the backtests assume.
 
 The rule it trades is the one the research supports: **hold SPY while it is above its 200-day
 average, sized for about 15% annual volatility.** It is a risk control, not a market-beater.
-Over 1999-2026 it earned 5.3% a year against 8.4% for buy-and-hold, with half the worst
+Over 1999–2026 it earned 5.3% a year against 8.4% for buy-and-hold, with half the worst
 drawdown.
 
-Safety rules:
+**Safety rules**
 
-- **Live trading is locked behind three switches.** It needs `ALPACA_PAPER=false`,
+- 🔒 **Live trading is locked behind three switches.** It needs `ALPACA_PAPER=false`,
   `agent.allow_live: true` in the config, and the `--live` flag.
-- **No leverage and no shorting.** It buys with cash only, even in a margin account.
-- **Kill switch and limits.** A kill switch stops all orders. Daily-loss and drawdown limits
+- 💵 **No leverage and no shorting.** It buys with cash only, even in a margin account.
+- 🛑 **Kill switch and limits.** A kill switch stops all orders. Daily-loss and drawdown limits
   block new buys but always allow selling.
-- **Each session is traded once.** Order ids are unique per session, and a run stops if data is
-  stale or orders are still open.
-- **Everything is recorded.** Every run is appended to a ledger. A report compares live fills
-  and returns with what the backtest expects.
+- 🔁 **Each session is traded once.** Order ids are unique per session, and a run stops if data
+  is stale or orders are still open.
+- 📒 **Everything is recorded.** Every run is appended to a ledger, and a report compares live
+  fills and returns with what the backtest expects.
 
 Full documentation: [docs/AGENT.md](docs/AGENT.md).
 
-## How look-ahead bias is prevented
+## How the research works
+
+Each study follows the same protocol:
+
+1. **Plan.** `PLAN.md` fixes the data, strategies, costs and pass/fail rules, and is committed
+   before any result is seen.
+2. **Run.** A resumable `run.py` writes one JSON result per experiment, with data hashes and the
+   git commit, plus the daily returns behind every number.
+3. **Judge.** A strategy passes only if it beats buy-and-hold after costs, the block-bootstrap
+   90% interval of the Sharpe difference lies above zero, and the edge survives both
+   sub-periods and doubled costs.
+4. **Report.** `LOG.md` records the runs, mistakes included, and `REPORT.md` states the
+   conclusion.
+
+### How look-ahead bias is prevented
 
 | Risk | Guard | Test |
 |---|---|---|
@@ -146,6 +186,15 @@ Full documentation: [docs/AGENT.md](docs/AGENT.md).
 | Survivorship bias in free data | Coverage measured; bias estimated against RSP and subtracted | [stock study report](experiments/stocks/REPORT.md) |
 | Financial data before it was published | Values used only from the day after their SEC filing date | `test_as_of_is_point_in_time_and_drops_stale_values` |
 | Testing many ideas until one works | Pre-registered plans; robustness phase for any winner | [experiments/README.md](experiments/README.md) |
+
+## Documentation
+
+| Document | Contents |
+|---|---|
+| [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) | System overview, module map, pipeline, agent run, timing, walk-forward, bias guards |
+| [docs/AGENT.md](docs/AGENT.md) | Agent setup, Telegram, scheduling, the paper-trading report, going-live checklist |
+| [experiments/README.md](experiments/README.md) | Every study, its results and how to reproduce it |
+| [notebooks/](notebooks/) | Step-by-step walkthroughs with plots: fetch, features, train, backtest, predict, walk-forward |
 
 ## Project structure
 
@@ -162,7 +211,7 @@ trading-lab/
 │   └── agent/                               # strategy, broker (Alpaca + simulator), risk,
 │                                            # ledger, notifications, report, CLI commands
 ├── experiments/                             # pre-registered studies: plans, runners, results
-├── docs/                                    # ARCHITECTURE.md, AGENT.md
+├── docs/                                    # ARCHITECTURE.md, AGENT.md, diagram assets
 ├── notebooks/                               # step-by-step walkthroughs with plots
 ├── scripts/                                 # Windows Task Scheduler wrappers for the agent
 ├── tests/                                   # 112 tests; no network access
@@ -184,6 +233,23 @@ pre-commit install                           # ruff + notebook output stripping 
 GitHub Actions runs lint, a notebook-output check and the test suite on Ubuntu (Python 3.10
 and 3.13) and Windows (Python 3.13) for every push and pull request.
 
+## Roadmap
+
+- [x] Leakage-safe ML pipeline with walk-forward evaluation
+- [x] SPY timing, stock-selection and intraday studies
+- [x] Alpaca paper-trading agent with risk limits, ledger, Telegram alerts and reporting
+- [ ] Run the fundamentals study (SEC EDGAR)
+- [ ] Multi-stock agent, if the fundamentals study passes the evidence gate
+- [ ] Several months of paper-trading track record compared against the backtest
+
+## Acknowledgements
+
+Data comes from [Yahoo Finance](https://finance.yahoo.com) via
+[yfinance](https://github.com/ranaroussi/yfinance), S&P 500 membership history from
+[fja05680/sp500](https://github.com/fja05680/sp500), market data and paper trading from
+[Alpaca](https://alpaca.markets), and company filings from
+[SEC EDGAR](https://www.sec.gov/edgar).
+
 ## License
 
 Released under the [PolyForm Noncommercial License 1.0.0](LICENSE). You may use, copy, modify
@@ -192,4 +258,9 @@ projects, teaching, or use by non-profit, educational and public-research organi
 **Commercial use is not permitted** without separate written permission from the author.
 Keep the `LICENSE` file, including its `Required Notice` line, with any copy you share.
 
-The software comes as is, without warranty. Nothing here is financial advice.
+## Disclaimer
+
+This is a research project, **not financial advice**. Past results do not predict future
+returns. The software comes as is, without warranty. The agent trades a paper (simulated)
+account unless live trading is deliberately enabled in three separate places. Trading real
+money can lose real money.

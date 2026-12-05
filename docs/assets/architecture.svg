@@ -1,0 +1,787 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1760" height="1000" viewBox="0 0 1760 1000" role="img" aria-label="Trading Lab System Architecture Diagram">
+        <defs>
+          <!-- Top 4-color gradient bar -->
+          <linearGradient id="topAccentGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+            <stop offset="0%" stop-color="#0284c7"/>
+            <stop offset="33%" stop-color="#4338ca"/>
+            <stop offset="66%" stop-color="#d97706"/>
+            <stop offset="100%" stop-color="#059669"/>
+          </linearGradient>
+
+          <!-- Subtle dot grid pattern (Light & Dark) -->
+          <pattern id="dotGridLight" width="24" height="24" patternUnits="userSpaceOnUse">
+            <circle cx="2" cy="2" r="1" fill="#e2e8f0"/>
+          </pattern>
+          <pattern id="dotGridDark" width="24" height="24" patternUnits="userSpaceOnUse">
+            <circle cx="2" cy="2" r="1" fill="#21262d"/>
+          </pattern>
+
+          <!-- Soft card elevation shadow -->
+          <filter id="cardShadowLight" x="-4%" y="-6%" width="108%" height="118%">
+            <feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="#0f172a" flood-opacity="0.06"/>
+          </filter>
+          <filter id="cardShadowDark" x="-4%" y="-6%" width="108%" height="118%">
+            <feDropShadow dx="0" dy="3" stdDeviation="4" flood-color="#000000" flood-opacity="0.38"/>
+          </filter>
+
+          <!-- Emerald hero path glow -->
+          <filter id="emeraldGlow" x="-20%" y="-10%" width="140%" height="120%">
+            <feGaussianBlur stdDeviation="3.5" result="blur"/>
+            <feMerge>
+              <feMergeNode in="blur"/>
+              <feMergeNode in="SourceGraphic"/>
+            </feMerge>
+          </filter>
+
+          <!-- Arrowhead markers -->
+          <marker id="arrowSlate" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+            <path d="M0,1 L9,5 L0,9 z" fill="#94a3b8"/>
+          </marker>
+          <marker id="arrowAmber" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+            <path d="M0,1 L9,5 L0,9 z" fill="#d97706"/>
+          </marker>
+          <marker id="arrowEmerald" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7.5" markerHeight="7.5" orient="auto-start-reverse">
+            <path d="M0,1 L9,5 L0,9 z" fill="#059669"/>
+          </marker>
+
+          <!-- Clip path for outer rounded frame -->
+          <clipPath id="frameClip">
+            <rect x="0" y="0" width="1760" height="1000" rx="16"/>
+          </clipPath>
+        </defs>
+
+        <!-- Embedded Theme Styles (Self-contained for standalone SVG export) -->
+        <style id="svg-theme-style">
+          .svg-sans { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Inter, Helvetica, Arial, sans-serif; }
+          .svg-mono { font-family: "Cascadia Code", "JetBrains Mono", ui-monospace, SFMono-Regular, Consolas, monospace; }
+        
+@keyframes exportDash { to { stroke-dashoffset: -36; } }
+@keyframes nOp_src-yahoo { 0% { opacity: 1; } 12.59% { opacity: 1; } 13.49% { opacity: 0.24; } 99.55% { opacity: 0.24; } 100% { opacity: 1; } }
+[data-id="src-yahoo"] { animation: nOp_src-yahoo 32.20s linear infinite; }
+@keyframes nSurf_src-yahoo { 0% { stroke: #0284c7; stroke-width: 2.5px; filter: drop-shadow(0 0 9px rgba(2, 132, 199, 0.40)); } 12.59% { stroke: #0284c7; stroke-width: 2.5px; filter: drop-shadow(0 0 9px rgba(2, 132, 199, 0.40)); } 13.49% { stroke: #e2e8f0; stroke-width: 1px; filter: drop-shadow(0 2px 3px rgba(15, 23, 42, 0.06)); } 99.55% { stroke: #e2e8f0; stroke-width: 1px; filter: drop-shadow(0 2px 3px rgba(15, 23, 42, 0.06)); } 100% { stroke: #0284c7; stroke-width: 2.5px; filter: drop-shadow(0 0 9px rgba(2, 132, 199, 0.40)); } }
+[data-id="src-yahoo"] .node-surface { animation: nSurf_src-yahoo 32.20s linear infinite; }
+@keyframes nOp_src-sp500 { 0% { opacity: 1; } 12.59% { opacity: 1; } 13.49% { opacity: 0.24; } 99.55% { opacity: 0.24; } 100% { opacity: 1; } }
+[data-id="src-sp500"] { animation: nOp_src-sp500 32.20s linear infinite; }
+@keyframes nSurf_src-sp500 { 0% { stroke: #0284c7; stroke-width: 2.5px; filter: drop-shadow(0 0 9px rgba(2, 132, 199, 0.40)); } 12.59% { stroke: #0284c7; stroke-width: 2.5px; filter: drop-shadow(0 0 9px rgba(2, 132, 199, 0.40)); } 13.49% { stroke: #e2e8f0; stroke-width: 1px; filter: drop-shadow(0 2px 3px rgba(15, 23, 42, 0.06)); } 99.55% { stroke: #e2e8f0; stroke-width: 1px; filter: drop-shadow(0 2px 3px rgba(15, 23, 42, 0.06)); } 100% { stroke: #0284c7; stroke-width: 2.5px; filter: drop-shadow(0 0 9px rgba(2, 132, 199, 0.40)); } }
+[data-id="src-sp500"] .node-surface { animation: nSurf_src-sp500 32.20s linear infinite; }
+@keyframes nOp_src-alpaca { 0% { opacity: 1; } 12.59% { opacity: 1; } 13.49% { opacity: 0.24; } 99.55% { opacity: 0.24; } 100% { opacity: 1; } }
+[data-id="src-alpaca"] { animation: nOp_src-alpaca 32.20s linear infinite; }
+@keyframes nSurf_src-alpaca { 0% { stroke: #0284c7; stroke-width: 2.5px; filter: drop-shadow(0 0 9px rgba(2, 132, 199, 0.40)); } 12.59% { stroke: #0284c7; stroke-width: 2.5px; filter: drop-shadow(0 0 9px rgba(2, 132, 199, 0.40)); } 13.49% { stroke: #e2e8f0; stroke-width: 1px; filter: drop-shadow(0 2px 3px rgba(15, 23, 42, 0.06)); } 99.55% { stroke: #e2e8f0; stroke-width: 1px; filter: drop-shadow(0 2px 3px rgba(15, 23, 42, 0.06)); } 100% { stroke: #0284c7; stroke-width: 2.5px; filter: drop-shadow(0 0 9px rgba(2, 132, 199, 0.40)); } }
+[data-id="src-alpaca"] .node-surface { animation: nSurf_src-alpaca 32.20s linear infinite; }
+@keyframes nOp_src-edgar { 0% { opacity: 1; } 12.59% { opacity: 1; } 13.49% { opacity: 0.24; } 99.55% { opacity: 0.24; } 100% { opacity: 1; } }
+[data-id="src-edgar"] { animation: nOp_src-edgar 32.20s linear infinite; }
+@keyframes nSurf_src-edgar { 0% { stroke: #0284c7; stroke-width: 2.5px; filter: drop-shadow(0 0 9px rgba(2, 132, 199, 0.40)); } 12.59% { stroke: #0284c7; stroke-width: 2.5px; filter: drop-shadow(0 0 9px rgba(2, 132, 199, 0.40)); } 13.49% { stroke: #e2e8f0; stroke-width: 1px; filter: drop-shadow(0 2px 3px rgba(15, 23, 42, 0.06)); } 99.55% { stroke: #e2e8f0; stroke-width: 1px; filter: drop-shadow(0 2px 3px rgba(15, 23, 42, 0.06)); } 100% { stroke: #0284c7; stroke-width: 2.5px; filter: drop-shadow(0 0 9px rgba(2, 132, 199, 0.40)); } }
+[data-id="src-edgar"] .node-surface { animation: nSurf_src-edgar 32.20s linear infinite; }
+@keyframes nOp_pkg-root { 0% { opacity: 1; } 26.88% { opacity: 1; } 27.78% { opacity: 0.24; } 99.55% { opacity: 0.24; } 100% { opacity: 1; } }
+[data-id="pkg-root"] { animation: nOp_pkg-root 32.20s linear infinite; }
+@keyframes nOp_pkg-ml { 0% { opacity: 0.24; } 12.59% { opacity: 0.24; } 13.49% { opacity: 1; } 39.92% { opacity: 1; } 40.82% { opacity: 0.24; } 100% { opacity: 0.24; } }
+[data-id="pkg-ml"] { animation: nOp_pkg-ml 32.20s linear infinite; }
+@keyframes nSurf_pkg-ml { 0% { stroke: #dbe1fe; stroke-width: 1px; filter: drop-shadow(0 2px 3px rgba(15, 23, 42, 0.06)); } 12.59% { stroke: #dbe1fe; stroke-width: 1px; filter: drop-shadow(0 2px 3px rgba(15, 23, 42, 0.06)); } 13.49% { stroke: #4f46e5; stroke-width: 2.5px; filter: drop-shadow(0 0 9px rgba(79, 70, 229, 0.40)); } 39.92% { stroke: #4f46e5; stroke-width: 2.5px; filter: drop-shadow(0 0 9px rgba(79, 70, 229, 0.40)); } 40.82% { stroke: #dbe1fe; stroke-width: 1px; filter: drop-shadow(0 2px 3px rgba(15, 23, 42, 0.06)); } 100% { stroke: #dbe1fe; stroke-width: 1px; filter: drop-shadow(0 2px 3px rgba(15, 23, 42, 0.06)); } }
+[data-id="pkg-ml"] .node-surface { animation: nSurf_pkg-ml 32.20s linear infinite; }
+@keyframes nOp_pkg-research { 0% { opacity: 0.24; } 12.59% { opacity: 0.24; } 13.49% { opacity: 1; } 39.92% { opacity: 1; } 40.82% { opacity: 0.24; } 100% { opacity: 0.24; } }
+[data-id="pkg-research"] { animation: nOp_pkg-research 32.20s linear infinite; }
+@keyframes nSurf_pkg-research { 0% { stroke: #dbe1fe; stroke-width: 1px; filter: drop-shadow(0 2px 3px rgba(15, 23, 42, 0.06)); } 12.59% { stroke: #dbe1fe; stroke-width: 1px; filter: drop-shadow(0 2px 3px rgba(15, 23, 42, 0.06)); } 13.49% { stroke: #4f46e5; stroke-width: 2.5px; filter: drop-shadow(0 0 9px rgba(79, 70, 229, 0.40)); } 39.92% { stroke: #4f46e5; stroke-width: 2.5px; filter: drop-shadow(0 0 9px rgba(79, 70, 229, 0.40)); } 40.82% { stroke: #dbe1fe; stroke-width: 1px; filter: drop-shadow(0 2px 3px rgba(15, 23, 42, 0.06)); } 100% { stroke: #dbe1fe; stroke-width: 1px; filter: drop-shadow(0 2px 3px rgba(15, 23, 42, 0.06)); } }
+[data-id="pkg-research"] .node-surface { animation: nSurf_pkg-research 32.20s linear infinite; }
+@keyframes nOp_pkg-shared { 0% { opacity: 0.24; } 12.59% { opacity: 0.24; } 13.49% { opacity: 1; } 26.88% { opacity: 1; } 27.78% { opacity: 0.24; } 100% { opacity: 0.24; } }
+[data-id="pkg-shared"] { animation: nOp_pkg-shared 32.20s linear infinite; }
+@keyframes nSurf_pkg-shared { 0% { stroke: #dbe1fe; stroke-width: 1px; filter: drop-shadow(0 2px 3px rgba(15, 23, 42, 0.06)); } 12.59% { stroke: #dbe1fe; stroke-width: 1px; filter: drop-shadow(0 2px 3px rgba(15, 23, 42, 0.06)); } 13.49% { stroke: #4f46e5; stroke-width: 2.5px; filter: drop-shadow(0 0 9px rgba(79, 70, 229, 0.40)); } 26.88% { stroke: #4f46e5; stroke-width: 2.5px; filter: drop-shadow(0 0 9px rgba(79, 70, 229, 0.40)); } 27.78% { stroke: #dbe1fe; stroke-width: 1px; filter: drop-shadow(0 2px 3px rgba(15, 23, 42, 0.06)); } 100% { stroke: #dbe1fe; stroke-width: 1px; filter: drop-shadow(0 2px 3px rgba(15, 23, 42, 0.06)); } }
+[data-id="pkg-shared"] .node-surface { animation: nSurf_pkg-shared 32.20s linear infinite; }
+@keyframes nOp_studies-root { 0% { opacity: 0.24; } 26.88% { opacity: 0.24; } 27.78% { opacity: 1; } 54.83% { opacity: 1; } 55.73% { opacity: 0.24; } 100% { opacity: 0.24; } }
+[data-id="studies-root"] { animation: nOp_studies-root 32.20s linear infinite; }
+@keyframes nOp_study-1 { 0% { opacity: 0.24; } 26.88% { opacity: 0.24; } 27.78% { opacity: 1; } 54.83% { opacity: 1; } 55.73% { opacity: 0.24; } 100% { opacity: 0.24; } }
+[data-id="study-1"] { animation: nOp_study-1 32.20s linear infinite; }
+@keyframes nSurf_study-1 { 0% { stroke: #fde68a; stroke-width: 1px; filter: drop-shadow(0 2px 3px rgba(15, 23, 42, 0.06)); } 26.88% { stroke: #fde68a; stroke-width: 1px; filter: drop-shadow(0 2px 3px rgba(15, 23, 42, 0.06)); } 27.78% { stroke: #f59e0b; stroke-width: 2.5px; filter: drop-shadow(0 0 9px rgba(245, 158, 11, 0.42)); } 39.92% { stroke: #f59e0b; stroke-width: 2.5px; filter: drop-shadow(0 0 9px rgba(245, 158, 11, 0.42)); } 40.82% { stroke: #ef4444; stroke-width: 2.6px; filter: drop-shadow(0 0 9px rgba(239, 68, 68, 0.45)); } 54.83% { stroke: #ef4444; stroke-width: 2.6px; filter: drop-shadow(0 0 9px rgba(239, 68, 68, 0.45)); } 55.73% { stroke: #fde68a; stroke-width: 1px; filter: drop-shadow(0 2px 3px rgba(15, 23, 42, 0.06)); } 100% { stroke: #fde68a; stroke-width: 1px; filter: drop-shadow(0 2px 3px rgba(15, 23, 42, 0.06)); } }
+[data-id="study-1"] .node-surface { animation: nSurf_study-1 32.20s linear infinite; }
+@keyframes nOp_study-2 { 0% { opacity: 0.24; } 26.88% { opacity: 0.24; } 27.78% { opacity: 1; } 54.83% { opacity: 1; } 55.73% { opacity: 0.24; } 100% { opacity: 0.24; } }
+[data-id="study-2"] { animation: nOp_study-2 32.20s linear infinite; }
+@keyframes nSurf_study-2 { 0% { stroke: #fde68a; stroke-width: 1px; filter: drop-shadow(0 2px 3px rgba(15, 23, 42, 0.06)); } 26.88% { stroke: #fde68a; stroke-width: 1px; filter: drop-shadow(0 2px 3px rgba(15, 23, 42, 0.06)); } 27.78% { stroke: #f59e0b; stroke-width: 2.5px; filter: drop-shadow(0 0 9px rgba(245, 158, 11, 0.42)); } 39.92% { stroke: #f59e0b; stroke-width: 2.5px; filter: drop-shadow(0 0 9px rgba(245, 158, 11, 0.42)); } 40.82% { stroke: #ef4444; stroke-width: 2.6px; filter: drop-shadow(0 0 9px rgba(239, 68, 68, 0.45)); } 54.83% { stroke: #ef4444; stroke-width: 2.6px; filter: drop-shadow(0 0 9px rgba(239, 68, 68, 0.45)); } 55.73% { stroke: #fde68a; stroke-width: 1px; filter: drop-shadow(0 2px 3px rgba(15, 23, 42, 0.06)); } 100% { stroke: #fde68a; stroke-width: 1px; filter: drop-shadow(0 2px 3px rgba(15, 23, 42, 0.06)); } }
+[data-id="study-2"] .node-surface { animation: nSurf_study-2 32.20s linear infinite; }
+@keyframes nOp_study-3 { 0% { opacity: 0.24; } 26.88% { opacity: 0.24; } 27.78% { opacity: 1; } 54.83% { opacity: 1; } 55.73% { opacity: 0.24; } 100% { opacity: 0.24; } }
+[data-id="study-3"] { animation: nOp_study-3 32.20s linear infinite; }
+@keyframes nSurf_study-3 { 0% { stroke: #fde68a; stroke-width: 1px; filter: drop-shadow(0 2px 3px rgba(15, 23, 42, 0.06)); } 26.88% { stroke: #fde68a; stroke-width: 1px; filter: drop-shadow(0 2px 3px rgba(15, 23, 42, 0.06)); } 27.78% { stroke: #f59e0b; stroke-width: 2.5px; filter: drop-shadow(0 0 9px rgba(245, 158, 11, 0.42)); } 39.92% { stroke: #f59e0b; stroke-width: 2.5px; filter: drop-shadow(0 0 9px rgba(245, 158, 11, 0.42)); } 40.82% { stroke: #ef4444; stroke-width: 2.6px; filter: drop-shadow(0 0 9px rgba(239, 68, 68, 0.45)); } 54.83% { stroke: #ef4444; stroke-width: 2.6px; filter: drop-shadow(0 0 9px rgba(239, 68, 68, 0.45)); } 55.73% { stroke: #fde68a; stroke-width: 1px; filter: drop-shadow(0 2px 3px rgba(15, 23, 42, 0.06)); } 100% { stroke: #fde68a; stroke-width: 1px; filter: drop-shadow(0 2px 3px rgba(15, 23, 42, 0.06)); } }
+[data-id="study-3"] .node-surface { animation: nSurf_study-3 32.20s linear infinite; }
+@keyframes nOp_study-4 { 0% { opacity: 0.24; } 26.88% { opacity: 0.24; } 27.78% { opacity: 1; } 39.92% { opacity: 1; } 40.82% { opacity: 0.24; } 100% { opacity: 0.24; } }
+[data-id="study-4"] { animation: nOp_study-4 32.20s linear infinite; }
+@keyframes nSurf_study-4 { 0% { stroke: #fde68a; stroke-width: 1px; filter: drop-shadow(0 2px 3px rgba(15, 23, 42, 0.06)); } 26.88% { stroke: #fde68a; stroke-width: 1px; filter: drop-shadow(0 2px 3px rgba(15, 23, 42, 0.06)); } 27.78% { stroke: #f59e0b; stroke-width: 2.5px; filter: drop-shadow(0 0 9px rgba(245, 158, 11, 0.42)); } 39.92% { stroke: #f59e0b; stroke-width: 2.5px; filter: drop-shadow(0 0 9px rgba(245, 158, 11, 0.42)); } 40.82% { stroke: #fde68a; stroke-width: 1px; filter: drop-shadow(0 2px 3px rgba(15, 23, 42, 0.06)); } 100% { stroke: #fde68a; stroke-width: 1px; filter: drop-shadow(0 2px 3px rgba(15, 23, 42, 0.06)); } }
+[data-id="study-4"] .node-surface { animation: nSurf_study-4 32.20s linear infinite; }
+@keyframes nOp_study-risk { 0% { opacity: 0.24; } 26.88% { opacity: 0.24; } 27.78% { opacity: 1; } 68.49% { opacity: 1; } 69.39% { opacity: 0.24; } 100% { opacity: 0.24; } }
+[data-id="study-risk"] { animation: nOp_study-risk 32.20s linear infinite; }
+@keyframes nSurf_study-risk { 0% { stroke: #10b981; stroke-width: 1.4px; filter: drop-shadow(0 2px 3px rgba(15, 23, 42, 0.06)); } 26.88% { stroke: #10b981; stroke-width: 1.4px; filter: drop-shadow(0 2px 3px rgba(15, 23, 42, 0.06)); } 27.78% { stroke: #f59e0b; stroke-width: 2.5px; filter: drop-shadow(0 0 9px rgba(245, 158, 11, 0.42)); } 39.92% { stroke: #f59e0b; stroke-width: 2.5px; filter: drop-shadow(0 0 9px rgba(245, 158, 11, 0.42)); } 40.82% { stroke: #10b981; stroke-width: 2.8px; filter: drop-shadow(0 0 11px rgba(16, 185, 129, 0.48)); } 68.49% { stroke: #10b981; stroke-width: 2.8px; filter: drop-shadow(0 0 11px rgba(16, 185, 129, 0.48)); } 69.39% { stroke: #10b981; stroke-width: 1.4px; filter: drop-shadow(0 2px 3px rgba(15, 23, 42, 0.06)); } 100% { stroke: #10b981; stroke-width: 1.4px; filter: drop-shadow(0 2px 3px rgba(15, 23, 42, 0.06)); } }
+[data-id="study-risk"] .node-surface { animation: nSurf_study-risk 32.20s linear infinite; }
+@keyframes nOp_evidence-gate { 0% { opacity: 0.24; } 39.92% { opacity: 0.24; } 40.82% { opacity: 1; } 68.49% { opacity: 1; } 69.39% { opacity: 0.24; } 100% { opacity: 0.24; } }
+[data-id="evidence-gate"] { animation: nOp_evidence-gate 32.20s linear infinite; }
+@keyframes nSurf_evidence-gate { 0% { stroke: #d97706; stroke-width: 2px; filter: drop-shadow(0 2px 3px rgba(15, 23, 42, 0.06)); } 39.92% { stroke: #d97706; stroke-width: 2px; filter: drop-shadow(0 2px 3px rgba(15, 23, 42, 0.06)); } 40.82% { stroke: #f59e0b; stroke-width: 2.8px; filter: drop-shadow(0 0 11px rgba(245, 158, 11, 0.46)); } 54.83% { stroke: #f59e0b; stroke-width: 2.8px; filter: drop-shadow(0 0 11px rgba(245, 158, 11, 0.46)); } 55.73% { stroke: #10b981; stroke-width: 2.8px; filter: drop-shadow(0 0 11px rgba(16, 185, 129, 0.48)); } 68.49% { stroke: #10b981; stroke-width: 2.8px; filter: drop-shadow(0 0 11px rgba(16, 185, 129, 0.48)); } 69.39% { stroke: #d97706; stroke-width: 2px; filter: drop-shadow(0 2px 3px rgba(15, 23, 42, 0.06)); } 100% { stroke: #d97706; stroke-width: 2px; filter: drop-shadow(0 2px 3px rgba(15, 23, 42, 0.06)); } }
+[data-id="evidence-gate"] .node-surface { animation: nSurf_evidence-gate 32.20s linear infinite; }
+@keyframes nOp_agent-root { 0% { opacity: 0.24; } 54.83% { opacity: 0.24; } 55.73% { opacity: 1; } 99.55% { opacity: 1; } 100% { opacity: 0.24; } }
+[data-id="agent-root"] { animation: nOp_agent-root 32.20s linear infinite; }
+@keyframes nOp_agent-1 { 0% { opacity: 0.24; } 68.49% { opacity: 0.24; } 69.39% { opacity: 1; } 85.89% { opacity: 1; } 86.79% { opacity: 0.24; } 100% { opacity: 0.24; } }
+[data-id="agent-1"] { animation: nOp_agent-1 32.20s linear infinite; }
+@keyframes nSurf_agent-1 { 0% { stroke: #d1fae5; stroke-width: 1px; filter: drop-shadow(0 2px 3px rgba(15, 23, 42, 0.06)); } 68.49% { stroke: #d1fae5; stroke-width: 1px; filter: drop-shadow(0 2px 3px rgba(15, 23, 42, 0.06)); } 69.39% { stroke: #10b981; stroke-width: 2.8px; filter: drop-shadow(0 0 11px rgba(16, 185, 129, 0.48)); } 85.89% { stroke: #10b981; stroke-width: 2.8px; filter: drop-shadow(0 0 11px rgba(16, 185, 129, 0.48)); } 86.79% { stroke: #d1fae5; stroke-width: 1px; filter: drop-shadow(0 2px 3px rgba(15, 23, 42, 0.06)); } 100% { stroke: #d1fae5; stroke-width: 1px; filter: drop-shadow(0 2px 3px rgba(15, 23, 42, 0.06)); } }
+[data-id="agent-1"] .node-surface { animation: nSurf_agent-1 32.20s linear infinite; }
+@keyframes nOp_agent-2 { 0% { opacity: 0.24; } 70.67% { opacity: 0.24; } 71.57% { opacity: 1; } 85.89% { opacity: 1; } 86.79% { opacity: 0.24; } 100% { opacity: 0.24; } }
+[data-id="agent-2"] { animation: nOp_agent-2 32.20s linear infinite; }
+@keyframes nSurf_agent-2 { 0% { stroke: #d1fae5; stroke-width: 1px; filter: drop-shadow(0 2px 3px rgba(15, 23, 42, 0.06)); } 70.67% { stroke: #d1fae5; stroke-width: 1px; filter: drop-shadow(0 2px 3px rgba(15, 23, 42, 0.06)); } 71.57% { stroke: #10b981; stroke-width: 2.8px; filter: drop-shadow(0 0 11px rgba(16, 185, 129, 0.48)); } 85.89% { stroke: #10b981; stroke-width: 2.8px; filter: drop-shadow(0 0 11px rgba(16, 185, 129, 0.48)); } 86.79% { stroke: #d1fae5; stroke-width: 1px; filter: drop-shadow(0 2px 3px rgba(15, 23, 42, 0.06)); } 100% { stroke: #d1fae5; stroke-width: 1px; filter: drop-shadow(0 2px 3px rgba(15, 23, 42, 0.06)); } }
+[data-id="agent-2"] .node-surface { animation: nSurf_agent-2 32.20s linear infinite; }
+@keyframes nOp_agent-3 { 0% { opacity: 0.24; } 72.84% { opacity: 0.24; } 73.74% { opacity: 1; } 85.89% { opacity: 1; } 86.79% { opacity: 0.24; } 100% { opacity: 0.24; } }
+[data-id="agent-3"] { animation: nOp_agent-3 32.20s linear infinite; }
+@keyframes nSurf_agent-3 { 0% { stroke: #d1fae5; stroke-width: 1px; filter: drop-shadow(0 2px 3px rgba(15, 23, 42, 0.06)); } 72.84% { stroke: #d1fae5; stroke-width: 1px; filter: drop-shadow(0 2px 3px rgba(15, 23, 42, 0.06)); } 73.74% { stroke: #10b981; stroke-width: 2.8px; filter: drop-shadow(0 0 11px rgba(16, 185, 129, 0.48)); } 85.89% { stroke: #10b981; stroke-width: 2.8px; filter: drop-shadow(0 0 11px rgba(16, 185, 129, 0.48)); } 86.79% { stroke: #d1fae5; stroke-width: 1px; filter: drop-shadow(0 2px 3px rgba(15, 23, 42, 0.06)); } 100% { stroke: #d1fae5; stroke-width: 1px; filter: drop-shadow(0 2px 3px rgba(15, 23, 42, 0.06)); } }
+[data-id="agent-3"] .node-surface { animation: nSurf_agent-3 32.20s linear infinite; }
+@keyframes nOp_agent-4 { 0% { opacity: 0.24; } 54.83% { opacity: 0.24; } 55.73% { opacity: 1; } 68.49% { opacity: 1; } 69.39% { opacity: 0.24; } 75.02% { opacity: 0.24; } 75.92% { opacity: 1; } 85.89% { opacity: 1; } 86.79% { opacity: 0.24; } 100% { opacity: 0.24; } }
+[data-id="agent-4"] { animation: nOp_agent-4 32.20s linear infinite; }
+@keyframes nSurf_agent-4 { 0% { stroke: #d1fae5; stroke-width: 1px; filter: drop-shadow(0 2px 3px rgba(15, 23, 42, 0.06)); } 54.83% { stroke: #d1fae5; stroke-width: 1px; filter: drop-shadow(0 2px 3px rgba(15, 23, 42, 0.06)); } 55.73% { stroke: #10b981; stroke-width: 2.8px; filter: drop-shadow(0 0 11px rgba(16, 185, 129, 0.48)); } 68.49% { stroke: #10b981; stroke-width: 2.8px; filter: drop-shadow(0 0 11px rgba(16, 185, 129, 0.48)); } 69.39% { stroke: #d1fae5; stroke-width: 1px; filter: drop-shadow(0 2px 3px rgba(15, 23, 42, 0.06)); } 75.02% { stroke: #d1fae5; stroke-width: 1px; filter: drop-shadow(0 2px 3px rgba(15, 23, 42, 0.06)); } 75.92% { stroke: #10b981; stroke-width: 2.8px; filter: drop-shadow(0 0 11px rgba(16, 185, 129, 0.48)); } 85.89% { stroke: #10b981; stroke-width: 2.8px; filter: drop-shadow(0 0 11px rgba(16, 185, 129, 0.48)); } 86.79% { stroke: #d1fae5; stroke-width: 1px; filter: drop-shadow(0 2px 3px rgba(15, 23, 42, 0.06)); } 100% { stroke: #d1fae5; stroke-width: 1px; filter: drop-shadow(0 2px 3px rgba(15, 23, 42, 0.06)); } }
+[data-id="agent-4"] .node-surface { animation: nSurf_agent-4 32.20s linear infinite; }
+@keyframes nOp_agent-5 { 0% { opacity: 0.24; } 77.19% { opacity: 0.24; } 78.09% { opacity: 1; } 85.89% { opacity: 1; } 86.79% { opacity: 0.24; } 100% { opacity: 0.24; } }
+[data-id="agent-5"] { animation: nOp_agent-5 32.20s linear infinite; }
+@keyframes nSurf_agent-5 { 0% { stroke: #d1fae5; stroke-width: 1px; filter: drop-shadow(0 2px 3px rgba(15, 23, 42, 0.06)); } 77.19% { stroke: #d1fae5; stroke-width: 1px; filter: drop-shadow(0 2px 3px rgba(15, 23, 42, 0.06)); } 78.09% { stroke: #10b981; stroke-width: 2.8px; filter: drop-shadow(0 0 11px rgba(16, 185, 129, 0.48)); } 85.89% { stroke: #10b981; stroke-width: 2.8px; filter: drop-shadow(0 0 11px rgba(16, 185, 129, 0.48)); } 86.79% { stroke: #d1fae5; stroke-width: 1px; filter: drop-shadow(0 2px 3px rgba(15, 23, 42, 0.06)); } 100% { stroke: #d1fae5; stroke-width: 1px; filter: drop-shadow(0 2px 3px rgba(15, 23, 42, 0.06)); } }
+[data-id="agent-5"] .node-surface { animation: nSurf_agent-5 32.20s linear infinite; }
+@keyframes nOp_agent-6 { 0% { opacity: 0.24; } 79.36% { opacity: 0.24; } 80.26% { opacity: 1; } 99.55% { opacity: 1; } 100% { opacity: 0.24; } }
+[data-id="agent-6"] { animation: nOp_agent-6 32.20s linear infinite; }
+@keyframes nSurf_agent-6 { 0% { stroke: #d1fae5; stroke-width: 1px; filter: drop-shadow(0 2px 3px rgba(15, 23, 42, 0.06)); } 79.36% { stroke: #d1fae5; stroke-width: 1px; filter: drop-shadow(0 2px 3px rgba(15, 23, 42, 0.06)); } 80.26% { stroke: #10b981; stroke-width: 2.8px; filter: drop-shadow(0 0 11px rgba(16, 185, 129, 0.48)); } 99.55% { stroke: #10b981; stroke-width: 2.8px; filter: drop-shadow(0 0 11px rgba(16, 185, 129, 0.48)); } 100% { stroke: #d1fae5; stroke-width: 1px; filter: drop-shadow(0 2px 3px rgba(15, 23, 42, 0.06)); } }
+[data-id="agent-6"] .node-surface { animation: nSurf_agent-6 32.20s linear infinite; }
+@keyframes nOp_agent-7 { 0% { opacity: 0.24; } 81.54% { opacity: 0.24; } 82.44% { opacity: 1; } 99.55% { opacity: 1; } 100% { opacity: 0.24; } }
+[data-id="agent-7"] { animation: nOp_agent-7 32.20s linear infinite; }
+@keyframes nSurf_agent-7 { 0% { stroke: #d1fae5; stroke-width: 1px; filter: drop-shadow(0 2px 3px rgba(15, 23, 42, 0.06)); } 81.54% { stroke: #d1fae5; stroke-width: 1px; filter: drop-shadow(0 2px 3px rgba(15, 23, 42, 0.06)); } 82.44% { stroke: #10b981; stroke-width: 2.8px; filter: drop-shadow(0 0 11px rgba(16, 185, 129, 0.48)); } 99.55% { stroke: #10b981; stroke-width: 2.8px; filter: drop-shadow(0 0 11px rgba(16, 185, 129, 0.48)); } 100% { stroke: #d1fae5; stroke-width: 1px; filter: drop-shadow(0 2px 3px rgba(15, 23, 42, 0.06)); } }
+[data-id="agent-7"] .node-surface { animation: nSurf_agent-7 32.20s linear infinite; }
+@keyframes nOp_agent-8 { 0% { opacity: 0.24; } 83.71% { opacity: 0.24; } 84.61% { opacity: 1; } 99.55% { opacity: 1; } 100% { opacity: 0.24; } }
+[data-id="agent-8"] { animation: nOp_agent-8 32.20s linear infinite; }
+@keyframes nSurf_agent-8 { 0% { stroke: #d1fae5; stroke-width: 1px; filter: drop-shadow(0 2px 3px rgba(15, 23, 42, 0.06)); } 83.71% { stroke: #d1fae5; stroke-width: 1px; filter: drop-shadow(0 2px 3px rgba(15, 23, 42, 0.06)); } 84.61% { stroke: #10b981; stroke-width: 2.8px; filter: drop-shadow(0 0 11px rgba(16, 185, 129, 0.48)); } 99.55% { stroke: #10b981; stroke-width: 2.8px; filter: drop-shadow(0 0 11px rgba(16, 185, 129, 0.48)); } 100% { stroke: #d1fae5; stroke-width: 1px; filter: drop-shadow(0 2px 3px rgba(15, 23, 42, 0.06)); } }
+[data-id="agent-8"] .node-surface { animation: nSurf_agent-8 32.20s linear infinite; }
+@keyframes nOp_ext-alpaca { 0% { opacity: 0.24; } 85.89% { opacity: 0.24; } 86.79% { opacity: 1; } 99.55% { opacity: 1; } 100% { opacity: 0.24; } }
+[data-id="ext-alpaca"] { animation: nOp_ext-alpaca 32.20s linear infinite; }
+@keyframes nSurf_ext-alpaca { 0% { stroke: #e2e8f0; stroke-width: 1px; filter: drop-shadow(0 2px 3px rgba(15, 23, 42, 0.06)); } 85.89% { stroke: #e2e8f0; stroke-width: 1px; filter: drop-shadow(0 2px 3px rgba(15, 23, 42, 0.06)); } 86.79% { stroke: #10b981; stroke-width: 2.8px; filter: drop-shadow(0 0 11px rgba(16, 185, 129, 0.48)); } 99.55% { stroke: #10b981; stroke-width: 2.8px; filter: drop-shadow(0 0 11px rgba(16, 185, 129, 0.48)); } 100% { stroke: #e2e8f0; stroke-width: 1px; filter: drop-shadow(0 2px 3px rgba(15, 23, 42, 0.06)); } }
+[data-id="ext-alpaca"] .node-surface { animation: nSurf_ext-alpaca 32.20s linear infinite; }
+@keyframes nOp_ext-telegram { 0% { opacity: 0.24; } 85.89% { opacity: 0.24; } 86.79% { opacity: 1; } 99.55% { opacity: 1; } 100% { opacity: 0.24; } }
+[data-id="ext-telegram"] { animation: nOp_ext-telegram 32.20s linear infinite; }
+@keyframes nSurf_ext-telegram { 0% { stroke: #e2e8f0; stroke-width: 1px; filter: drop-shadow(0 2px 3px rgba(15, 23, 42, 0.06)); } 85.89% { stroke: #e2e8f0; stroke-width: 1px; filter: drop-shadow(0 2px 3px rgba(15, 23, 42, 0.06)); } 86.79% { stroke: #10b981; stroke-width: 2.8px; filter: drop-shadow(0 0 11px rgba(16, 185, 129, 0.48)); } 99.55% { stroke: #10b981; stroke-width: 2.8px; filter: drop-shadow(0 0 11px rgba(16, 185, 129, 0.48)); } 100% { stroke: #e2e8f0; stroke-width: 1px; filter: drop-shadow(0 2px 3px rgba(15, 23, 42, 0.06)); } }
+[data-id="ext-telegram"] .node-surface { animation: nSurf_ext-telegram 32.20s linear infinite; }
+@keyframes nOp_ext-local { 0% { opacity: 0.24; } 85.89% { opacity: 0.24; } 86.79% { opacity: 1; } 99.55% { opacity: 1; } 100% { opacity: 0.24; } }
+[data-id="ext-local"] { animation: nOp_ext-local 32.20s linear infinite; }
+@keyframes nSurf_ext-local { 0% { stroke: #e2e8f0; stroke-width: 1px; filter: drop-shadow(0 2px 3px rgba(15, 23, 42, 0.06)); } 85.89% { stroke: #e2e8f0; stroke-width: 1px; filter: drop-shadow(0 2px 3px rgba(15, 23, 42, 0.06)); } 86.79% { stroke: #10b981; stroke-width: 2.8px; filter: drop-shadow(0 0 11px rgba(16, 185, 129, 0.48)); } 99.55% { stroke: #10b981; stroke-width: 2.8px; filter: drop-shadow(0 0 11px rgba(16, 185, 129, 0.48)); } 100% { stroke: #e2e8f0; stroke-width: 1px; filter: drop-shadow(0 2px 3px rgba(15, 23, 42, 0.06)); } }
+[data-id="ext-local"] .node-surface { animation: nSurf_ext-local 32.20s linear infinite; }
+@keyframes nOp_guard-lookahead { 0% { opacity: 1; } 26.88% { opacity: 1; } 27.78% { opacity: 0.24; } 99.55% { opacity: 0.24; } 100% { opacity: 1; } }
+[data-id="guard-lookahead"] { animation: nOp_guard-lookahead 32.20s linear infinite; }
+@keyframes nSurf_guard-lookahead { 0% { stroke: #0284c7; stroke-width: 2.5px; filter: drop-shadow(0 0 9px rgba(2, 132, 199, 0.40)); } 26.88% { stroke: #0284c7; stroke-width: 2.5px; filter: drop-shadow(0 0 9px rgba(2, 132, 199, 0.40)); } 27.78% { stroke: #e2e8f0; stroke-width: 1px; filter: drop-shadow(0 2px 3px rgba(15, 23, 42, 0.06)); } 99.55% { stroke: #e2e8f0; stroke-width: 1px; filter: drop-shadow(0 2px 3px rgba(15, 23, 42, 0.06)); } 100% { stroke: #0284c7; stroke-width: 2.5px; filter: drop-shadow(0 0 9px rgba(2, 132, 199, 0.40)); } }
+[data-id="guard-lookahead"] .node-surface { animation: nSurf_guard-lookahead 32.20s linear infinite; }
+@keyframes nOp_guard-survivorship { 0% { opacity: 1; } 26.88% { opacity: 1; } 27.78% { opacity: 0.24; } 99.55% { opacity: 0.24; } 100% { opacity: 1; } }
+[data-id="guard-survivorship"] { animation: nOp_guard-survivorship 32.20s linear infinite; }
+@keyframes nSurf_guard-survivorship { 0% { stroke: #4f46e5; stroke-width: 2.5px; filter: drop-shadow(0 0 9px rgba(79, 70, 229, 0.40)); } 26.88% { stroke: #4f46e5; stroke-width: 2.5px; filter: drop-shadow(0 0 9px rgba(79, 70, 229, 0.40)); } 27.78% { stroke: #e2e8f0; stroke-width: 1px; filter: drop-shadow(0 2px 3px rgba(15, 23, 42, 0.06)); } 99.55% { stroke: #e2e8f0; stroke-width: 1px; filter: drop-shadow(0 2px 3px rgba(15, 23, 42, 0.06)); } 100% { stroke: #4f46e5; stroke-width: 2.5px; filter: drop-shadow(0 0 9px rgba(79, 70, 229, 0.40)); } }
+[data-id="guard-survivorship"] .node-surface { animation: nSurf_guard-survivorship 32.20s linear infinite; }
+@keyframes nOp_guard-stats { 0% { opacity: 0.24; } 26.88% { opacity: 0.24; } 27.78% { opacity: 1; } 54.83% { opacity: 1; } 55.73% { opacity: 0.24; } 100% { opacity: 0.24; } }
+[data-id="guard-stats"] { animation: nOp_guard-stats 32.20s linear infinite; }
+@keyframes nSurf_guard-stats { 0% { stroke: #e2e8f0; stroke-width: 1px; filter: drop-shadow(0 2px 3px rgba(15, 23, 42, 0.06)); } 26.88% { stroke: #e2e8f0; stroke-width: 1px; filter: drop-shadow(0 2px 3px rgba(15, 23, 42, 0.06)); } 27.78% { stroke: #f59e0b; stroke-width: 2.5px; filter: drop-shadow(0 0 9px rgba(245, 158, 11, 0.42)); } 54.83% { stroke: #f59e0b; stroke-width: 2.5px; filter: drop-shadow(0 0 9px rgba(245, 158, 11, 0.42)); } 55.73% { stroke: #e2e8f0; stroke-width: 1px; filter: drop-shadow(0 2px 3px rgba(15, 23, 42, 0.06)); } 100% { stroke: #e2e8f0; stroke-width: 1px; filter: drop-shadow(0 2px 3px rgba(15, 23, 42, 0.06)); } }
+[data-id="guard-stats"] .node-surface { animation: nSurf_guard-stats 32.20s linear infinite; }
+@keyframes nOp_guard-exec { 0% { opacity: 0.24; } 68.49% { opacity: 0.24; } 69.39% { opacity: 1; } 99.55% { opacity: 1; } 100% { opacity: 0.24; } }
+[data-id="guard-exec"] { animation: nOp_guard-exec 32.20s linear infinite; }
+@keyframes nSurf_guard-exec { 0% { stroke: #e2e8f0; stroke-width: 1px; filter: drop-shadow(0 2px 3px rgba(15, 23, 42, 0.06)); } 68.49% { stroke: #e2e8f0; stroke-width: 1px; filter: drop-shadow(0 2px 3px rgba(15, 23, 42, 0.06)); } 69.39% { stroke: #10b981; stroke-width: 2.8px; filter: drop-shadow(0 0 11px rgba(16, 185, 129, 0.48)); } 99.55% { stroke: #10b981; stroke-width: 2.8px; filter: drop-shadow(0 0 11px rgba(16, 185, 129, 0.48)); } 100% { stroke: #e2e8f0; stroke-width: 1px; filter: drop-shadow(0 2px 3px rgba(15, 23, 42, 0.06)); } }
+[data-id="guard-exec"] .node-surface { animation: nSurf_guard-exec 32.20s linear infinite; }
+@keyframes mlBg_0 { 0% { fill: #eef2ff; stroke: #c7d2fe; } 12.59% { fill: #eef2ff; stroke: #c7d2fe; } 13.49% { fill: #4338ca; stroke: #312e81; } 26.88% { fill: #4338ca; stroke: #312e81; } 27.78% { fill: #eef2ff; stroke: #c7d2fe; } 100% { fill: #eef2ff; stroke: #c7d2fe; } }
+@keyframes mlTxt_0 { 0% { fill: #4338ca; } 12.59% { fill: #4338ca; } 13.49% { fill: #ffffff; } 26.88% { fill: #ffffff; } 27.78% { fill: #4338ca; } 100% { fill: #4338ca; } }
+[data-pill-step="0"] rect { animation: mlBg_0 32.20s linear infinite; }
+[data-pill-step="0"] text { animation: mlTxt_0 32.20s linear infinite; }
+@keyframes mlBg_1 { 0% { fill: #eef2ff; stroke: #c7d2fe; } 16.16% { fill: #eef2ff; stroke: #c7d2fe; } 17.06% { fill: #4338ca; stroke: #312e81; } 26.88% { fill: #4338ca; stroke: #312e81; } 27.78% { fill: #eef2ff; stroke: #c7d2fe; } 100% { fill: #eef2ff; stroke: #c7d2fe; } }
+@keyframes mlTxt_1 { 0% { fill: #4338ca; } 16.16% { fill: #4338ca; } 17.06% { fill: #ffffff; } 26.88% { fill: #ffffff; } 27.78% { fill: #4338ca; } 100% { fill: #4338ca; } }
+[data-pill-step="1"] rect { animation: mlBg_1 32.20s linear infinite; }
+[data-pill-step="1"] text { animation: mlTxt_1 32.20s linear infinite; }
+@keyframes mlBg_2 { 0% { fill: #eef2ff; stroke: #c7d2fe; } 19.74% { fill: #eef2ff; stroke: #c7d2fe; } 20.64% { fill: #4338ca; stroke: #312e81; } 26.88% { fill: #4338ca; stroke: #312e81; } 27.78% { fill: #eef2ff; stroke: #c7d2fe; } 100% { fill: #eef2ff; stroke: #c7d2fe; } }
+@keyframes mlTxt_2 { 0% { fill: #4338ca; } 19.74% { fill: #4338ca; } 20.64% { fill: #ffffff; } 26.88% { fill: #ffffff; } 27.78% { fill: #4338ca; } 100% { fill: #4338ca; } }
+[data-pill-step="2"] rect { animation: mlBg_2 32.20s linear infinite; }
+[data-pill-step="2"] text { animation: mlTxt_2 32.20s linear infinite; }
+@keyframes mlBg_3 { 0% { fill: #eef2ff; stroke: #c7d2fe; } 23.31% { fill: #eef2ff; stroke: #c7d2fe; } 24.21% { fill: #4338ca; stroke: #312e81; } 26.88% { fill: #4338ca; stroke: #312e81; } 27.78% { fill: #eef2ff; stroke: #c7d2fe; } 100% { fill: #eef2ff; stroke: #c7d2fe; } }
+@keyframes mlTxt_3 { 0% { fill: #4338ca; } 23.31% { fill: #4338ca; } 24.21% { fill: #ffffff; } 26.88% { fill: #ffffff; } 27.78% { fill: #4338ca; } 100% { fill: #4338ca; } }
+[data-pill-step="3"] rect { animation: mlBg_3 32.20s linear infinite; }
+[data-pill-step="3"] text { animation: mlTxt_3 32.20s linear infinite; }
+@keyframes eOp_0 { 0% { opacity: 1; } 26.88% { opacity: 1; } 27.78% { opacity: 0.16; } 99.55% { opacity: 0.16; } 100% { opacity: 1; } }
+@keyframes ePulse_0 { 0% { opacity: 0.92; } 26.88% { opacity: 0.92; } 27.78% { opacity: 0; } 99.55% { opacity: 0; } 100% { opacity: 0.92; } }
+[data-from="src-yahoo"][data-to="pkg-ml"] { animation: eOp_0 32.20s linear infinite; }
+[data-from="src-yahoo"][data-to="pkg-ml"] .edge-pulse { animation: ePulse_0 32.20s linear infinite, exportDash 1.15s linear infinite; }
+[data-from="src-yahoo"][data-to="pkg-ml"] .hero-pulse { animation: ePulse_0 32.20s linear infinite, exportDash 0.95s linear infinite; }
+@keyframes eOp_1 { 0% { opacity: 1; } 12.59% { opacity: 1; } 13.49% { opacity: 0.16; } 99.55% { opacity: 0.16; } 100% { opacity: 1; } }
+@keyframes ePulse_1 { 0% { opacity: 0.92; } 12.59% { opacity: 0.92; } 13.49% { opacity: 0; } 99.55% { opacity: 0; } 100% { opacity: 0.92; } }
+[data-from="src-yahoo"][data-to="pkg-research"] { animation: eOp_1 32.20s linear infinite; }
+[data-from="src-yahoo"][data-to="pkg-research"] .edge-pulse { animation: ePulse_1 32.20s linear infinite, exportDash 1.15s linear infinite; }
+[data-from="src-yahoo"][data-to="pkg-research"] .hero-pulse { animation: ePulse_1 32.20s linear infinite, exportDash 0.95s linear infinite; }
+@keyframes eOp_2 { 0% { opacity: 1; } 12.59% { opacity: 1; } 13.49% { opacity: 0.16; } 99.55% { opacity: 0.16; } 100% { opacity: 1; } }
+@keyframes ePulse_2 { 0% { opacity: 0.92; } 12.59% { opacity: 0.92; } 13.49% { opacity: 0; } 99.55% { opacity: 0; } 100% { opacity: 0.92; } }
+[data-from="src-sp500"][data-to="pkg-research"] { animation: eOp_2 32.20s linear infinite; }
+[data-from="src-sp500"][data-to="pkg-research"] .edge-pulse { animation: ePulse_2 32.20s linear infinite, exportDash 1.15s linear infinite; }
+[data-from="src-sp500"][data-to="pkg-research"] .hero-pulse { animation: ePulse_2 32.20s linear infinite, exportDash 0.95s linear infinite; }
+@keyframes eOp_3 { 0% { opacity: 1; } 12.59% { opacity: 1; } 13.49% { opacity: 0.16; } 99.55% { opacity: 0.16; } 100% { opacity: 1; } }
+@keyframes ePulse_3 { 0% { opacity: 0.92; } 12.59% { opacity: 0.92; } 13.49% { opacity: 0; } 99.55% { opacity: 0; } 100% { opacity: 0.92; } }
+[data-from="src-alpaca"][data-to="pkg-research"] { animation: eOp_3 32.20s linear infinite; }
+[data-from="src-alpaca"][data-to="pkg-research"] .edge-pulse { animation: ePulse_3 32.20s linear infinite, exportDash 1.15s linear infinite; }
+[data-from="src-alpaca"][data-to="pkg-research"] .hero-pulse { animation: ePulse_3 32.20s linear infinite, exportDash 0.95s linear infinite; }
+@keyframes eOp_4 { 0% { opacity: 1; } 12.59% { opacity: 1; } 13.49% { opacity: 0.16; } 99.55% { opacity: 0.16; } 100% { opacity: 1; } }
+@keyframes ePulse_4 { 0% { opacity: 0.92; } 12.59% { opacity: 0.92; } 13.49% { opacity: 0; } 99.55% { opacity: 0; } 100% { opacity: 0.92; } }
+[data-from="src-edgar"][data-to="pkg-research"] { animation: eOp_4 32.20s linear infinite; }
+[data-from="src-edgar"][data-to="pkg-research"] .edge-pulse { animation: ePulse_4 32.20s linear infinite, exportDash 1.15s linear infinite; }
+[data-from="src-edgar"][data-to="pkg-research"] .hero-pulse { animation: ePulse_4 32.20s linear infinite, exportDash 0.95s linear infinite; }
+@keyframes eOp_5 { 0% { opacity: 0.16; } 12.59% { opacity: 0.16; } 13.49% { opacity: 1; } 26.88% { opacity: 1; } 27.78% { opacity: 0.16; } 100% { opacity: 0.16; } }
+@keyframes ePulse_5 { 0% { opacity: 0; } 12.59% { opacity: 0; } 13.49% { opacity: 0.92; } 26.88% { opacity: 0.92; } 27.78% { opacity: 0; } 100% { opacity: 0; } }
+[data-from="pkg-ml"][data-to="pkg-research"] { animation: eOp_5 32.20s linear infinite; }
+[data-from="pkg-ml"][data-to="pkg-research"] .edge-pulse { animation: ePulse_5 32.20s linear infinite, exportDash 1.15s linear infinite; }
+[data-from="pkg-ml"][data-to="pkg-research"] .hero-pulse { animation: ePulse_5 32.20s linear infinite, exportDash 0.95s linear infinite; }
+@keyframes eOp_6 { 0% { opacity: 0.16; } 26.88% { opacity: 0.16; } 27.78% { opacity: 1; } 39.92% { opacity: 1; } 40.82% { opacity: 0.16; } 100% { opacity: 0.16; } }
+@keyframes ePulse_6 { 0% { opacity: 0; } 26.88% { opacity: 0; } 27.78% { opacity: 0.92; } 39.92% { opacity: 0.92; } 40.82% { opacity: 0; } 100% { opacity: 0; } }
+[data-from="pkg-ml"][data-to="studies-root"] { animation: eOp_6 32.20s linear infinite; }
+[data-from="pkg-ml"][data-to="studies-root"] .edge-pulse { animation: ePulse_6 32.20s linear infinite, exportDash 1.15s linear infinite; }
+[data-from="pkg-ml"][data-to="studies-root"] .hero-pulse { animation: ePulse_6 32.20s linear infinite, exportDash 0.95s linear infinite; }
+@keyframes eOp_7 { 0% { opacity: 0.16; } 26.88% { opacity: 0.16; } 27.78% { opacity: 1; } 39.92% { opacity: 1; } 40.82% { opacity: 0.16; } 100% { opacity: 0.16; } }
+@keyframes ePulse_7 { 0% { opacity: 0; } 26.88% { opacity: 0; } 27.78% { opacity: 0.92; } 39.92% { opacity: 0.92; } 40.82% { opacity: 0; } 100% { opacity: 0; } }
+[data-from="pkg-research"][data-to="studies-root"] { animation: eOp_7 32.20s linear infinite; }
+[data-from="pkg-research"][data-to="studies-root"] .edge-pulse { animation: ePulse_7 32.20s linear infinite, exportDash 1.15s linear infinite; }
+[data-from="pkg-research"][data-to="studies-root"] .hero-pulse { animation: ePulse_7 32.20s linear infinite, exportDash 0.95s linear infinite; }
+@keyframes eOp_8 { 0% { opacity: 0.16; } 39.92% { opacity: 0.16; } 40.82% { opacity: 1; } 54.83% { opacity: 1; } 55.73% { opacity: 0.16; } 100% { opacity: 0.16; } }
+@keyframes ePulse_8 { 0% { opacity: 0; } 39.92% { opacity: 0; } 40.82% { opacity: 0.92; } 54.83% { opacity: 0.92; } 55.73% { opacity: 0; } 100% { opacity: 0; } }
+[data-from="studies-root"][data-to="evidence-gate"] { animation: eOp_8 32.20s linear infinite; }
+[data-from="studies-root"][data-to="evidence-gate"] .edge-pulse { animation: ePulse_8 32.20s linear infinite, exportDash 1.15s linear infinite; }
+[data-from="studies-root"][data-to="evidence-gate"] .hero-pulse { animation: ePulse_8 32.20s linear infinite, exportDash 0.95s linear infinite; }
+@keyframes eOp_9 { 0% { opacity: 0.16; } 54.83% { opacity: 0.16; } 55.73% { opacity: 1; } 68.49% { opacity: 1; } 69.39% { opacity: 0.16; } 100% { opacity: 0.16; } }
+@keyframes ePulse_9 { 0% { opacity: 0; } 54.83% { opacity: 0; } 55.73% { opacity: 0.92; } 68.49% { opacity: 0.92; } 69.39% { opacity: 0; } 100% { opacity: 0; } }
+[data-from="evidence-gate"][data-to="agent-root"] { animation: eOp_9 32.20s linear infinite; }
+[data-from="evidence-gate"][data-to="agent-root"] .edge-pulse { animation: ePulse_9 32.20s linear infinite, exportDash 1.15s linear infinite; }
+[data-from="evidence-gate"][data-to="agent-root"] .hero-pulse { animation: ePulse_9 32.20s linear infinite, exportDash 0.95s linear infinite; }
+@keyframes eOp_10 { 0% { opacity: 0.16; } 85.89% { opacity: 0.16; } 86.79% { opacity: 1; } 99.55% { opacity: 1; } 100% { opacity: 0.16; } }
+@keyframes ePulse_10 { 0% { opacity: 0; } 85.89% { opacity: 0; } 86.79% { opacity: 0.92; } 99.55% { opacity: 0.92; } 100% { opacity: 0; } }
+[data-from="agent-root"][data-to="ext-alpaca"] { animation: eOp_10 32.20s linear infinite; }
+[data-from="agent-root"][data-to="ext-alpaca"] .edge-pulse { animation: ePulse_10 32.20s linear infinite, exportDash 1.15s linear infinite; }
+[data-from="agent-root"][data-to="ext-alpaca"] .hero-pulse { animation: ePulse_10 32.20s linear infinite, exportDash 0.95s linear infinite; }
+@keyframes eOp_11 { 0% { opacity: 0.16; } 85.89% { opacity: 0.16; } 86.79% { opacity: 1; } 99.55% { opacity: 1; } 100% { opacity: 0.16; } }
+@keyframes ePulse_11 { 0% { opacity: 0; } 85.89% { opacity: 0; } 86.79% { opacity: 0.92; } 99.55% { opacity: 0.92; } 100% { opacity: 0; } }
+[data-from="agent-root"][data-to="ext-telegram"] { animation: eOp_11 32.20s linear infinite; }
+[data-from="agent-root"][data-to="ext-telegram"] .edge-pulse { animation: ePulse_11 32.20s linear infinite, exportDash 1.15s linear infinite; }
+[data-from="agent-root"][data-to="ext-telegram"] .hero-pulse { animation: ePulse_11 32.20s linear infinite, exportDash 0.95s linear infinite; }
+@keyframes eOp_12 { 0% { opacity: 0.16; } 85.89% { opacity: 0.16; } 86.79% { opacity: 1; } 99.55% { opacity: 1; } 100% { opacity: 0.16; } }
+@keyframes ePulse_12 { 0% { opacity: 0; } 85.89% { opacity: 0; } 86.79% { opacity: 0.92; } 99.55% { opacity: 0.92; } 100% { opacity: 0; } }
+[data-from="agent-root"][data-to="ext-local"] { animation: eOp_12 32.20s linear infinite; }
+[data-from="agent-root"][data-to="ext-local"] .edge-pulse { animation: ePulse_12 32.20s linear infinite, exportDash 1.15s linear infinite; }
+[data-from="agent-root"][data-to="ext-local"] .hero-pulse { animation: ePulse_12 32.20s linear infinite, exportDash 0.95s linear infinite; }
+@keyframes capVis_0 { 0% { opacity: 1; } 12.59% { opacity: 1; } 13.49% { opacity: 0; } 99.55% { opacity: 0; } 100% { opacity: 1; } }
+.export-cap-0 { animation: capVis_0 32.20s linear infinite; }
+@keyframes capVis_1 { 0% { opacity: 0; } 12.59% { opacity: 0; } 13.49% { opacity: 1; } 26.88% { opacity: 1; } 27.78% { opacity: 0; } 100% { opacity: 0; } }
+.export-cap-1 { animation: capVis_1 32.20s linear infinite; }
+@keyframes capVis_2 { 0% { opacity: 0; } 26.88% { opacity: 0; } 27.78% { opacity: 1; } 39.92% { opacity: 1; } 40.82% { opacity: 0; } 100% { opacity: 0; } }
+.export-cap-2 { animation: capVis_2 32.20s linear infinite; }
+@keyframes capVis_3 { 0% { opacity: 0; } 39.92% { opacity: 0; } 40.82% { opacity: 1; } 54.83% { opacity: 1; } 55.73% { opacity: 0; } 100% { opacity: 0; } }
+.export-cap-3 { animation: capVis_3 32.20s linear infinite; }
+@keyframes capVis_4 { 0% { opacity: 0; } 54.83% { opacity: 0; } 55.73% { opacity: 1; } 68.49% { opacity: 1; } 69.39% { opacity: 0; } 100% { opacity: 0; } }
+.export-cap-4 { animation: capVis_4 32.20s linear infinite; }
+@keyframes capVis_5 { 0% { opacity: 0; } 68.49% { opacity: 0; } 69.39% { opacity: 1; } 85.89% { opacity: 1; } 86.79% { opacity: 0; } 100% { opacity: 0; } }
+.export-cap-5 { animation: capVis_5 32.20s linear infinite; }
+@keyframes capVis_6 { 0% { opacity: 0; } 85.89% { opacity: 0; } 86.79% { opacity: 1; } 99.55% { opacity: 1; } 100% { opacity: 0; } }
+.export-cap-6 { animation: capVis_6 32.20s linear infinite; }
+
+          @media (prefers-reduced-motion: reduce) {
+            .arch-node, .arch-edge { animation: none !important; opacity: 1 !important; }
+            .node-surface, .ml-pill rect, .ml-pill text { animation: none !important; }
+            .edge-pulse, .hero-pulse, .export-packet, .export-narrator { display: none !important; }
+          }
+        </style>
+
+        <g clip-path="url(#frameClip)">
+          <!-- Canvas Background & Dot Grid -->
+          <rect id="svg-bg-rect" x="0" y="0" width="1760" height="1000" fill="#ffffff"/>
+          <rect id="svg-grid-rect" x="0" y="0" width="1760" height="1000" fill="url(#dotGridLight)" opacity="0.65"/>
+          <!-- Top 4-color gradient accent bar -->
+          <rect x="0" y="0" width="1760" height="5" fill="url(#topAccentGrad)"/>
+          <!-- Subtle outer border -->
+          <rect id="svg-outer-border" x="0.5" y="0.5" width="1759" height="999" rx="16" fill="none" stroke="#e2e8f0" stroke-width="1"/>
+
+          <!-- ==================== HEADER ==================== -->
+          <g id="svg-header">
+            <text x="48" y="52" class="svg-sans" font-size="28" font-weight="750" letter-spacing="-0.5" fill="#0f172a" data-theme-text="ink">
+              Trading Lab <tspan font-weight="400" fill="#64748b" data-theme-text="muted">· system architecture</tspan>
+            </text>
+            <text x="48" y="79" class="svg-sans" font-size="14.5" font-weight="450" fill="#334155" data-theme-text="ink2">
+              Free data feeds pre-registered research. A rule reaches the trading agent only after it passes the evidence gate.
+            </text>
+
+            <!-- Top-right Legend Box -->
+            <g transform="translate(1316, 30)">
+              <rect x="0" y="0" width="396" height="52" rx="10" fill="#f8fafc" stroke="#e2e8f0" stroke-width="1" data-theme-box="surfaceAlt"/>
+              <!-- Item 1: Data / study flow -->
+              <line x1="18" y1="26" x2="50" y2="26" stroke="#94a3b8" stroke-width="2" marker-end="url(#arrowSlate)"/>
+              <text x="62" y="30" class="svg-sans" font-size="12.5" font-weight="600" fill="#334155" data-theme-text="ink2">Data / study flow</text>
+              <!-- Divider -->
+              <line x1="186" y1="14" x2="186" y2="38" stroke="#e2e8f0" stroke-width="1" data-theme-stroke="line"/>
+              <!-- Item 2: Evidence-gated only -->
+              <line x1="204" y1="26" x2="238" y2="26" stroke="#059669" stroke-width="2.8" marker-end="url(#arrowEmerald)"/>
+              <text x="250" y="30" class="svg-sans" font-size="12.5" font-weight="650" fill="#047857" data-theme-text="emerald">Evidence-gated only</text>
+            </g>
+
+            <!-- Header bottom divider -->
+            <line x1="48" y1="104" x2="1712" y2="104" stroke="#e2e8f0" stroke-width="1" data-theme-stroke="line"/>
+          </g>
+
+          <!-- ==================== COLUMN HEADINGS ==================== -->
+          <g id="col-headings" class="svg-sans">
+            <!-- Col 1 -->
+            <circle cx="58" cy="134" r="10.5" fill="#0284c7"/>
+            <text x="58" y="138" text-anchor="middle" font-size="11" font-weight="700" fill="#ffffff">1</text>
+            <text x="77" y="138.5" font-size="12" font-weight="750" letter-spacing="1.4" fill="#0369a1" data-theme-text="sky">DATA SOURCES</text>
+
+            <!-- Col 2 -->
+            <circle cx="406" cy="134" r="10.5" fill="#4338ca"/>
+            <text x="406" y="138" text-anchor="middle" font-size="11" font-weight="700" fill="#ffffff">2</text>
+            <text x="425" y="138.5" font-size="12" font-weight="750" letter-spacing="1.4" fill="#4338ca" data-theme-text="indigo">PYTHON PACKAGE</text>
+
+            <!-- Col 3 -->
+            <circle cx="874" cy="134" r="10.5" fill="#b45309"/>
+            <text x="874" y="138" text-anchor="middle" font-size="11" font-weight="700" fill="#ffffff">3</text>
+            <text x="893" y="138.5" font-size="12" font-weight="750" letter-spacing="1.4" fill="#b45309" data-theme-text="amber">RESEARCH &amp; EVIDENCE</text>
+
+            <!-- Col 4 -->
+            <circle cx="1276" cy="134" r="10.5" fill="#047857"/>
+            <text x="1276" y="138" text-anchor="middle" font-size="11" font-weight="700" fill="#ffffff">4</text>
+            <text x="1295" y="138.5" font-size="12" font-weight="750" letter-spacing="1.4" fill="#047857" data-theme-text="emerald">TRADING AGENT</text>
+          </g>
+
+          <!-- ==================== COLUMN 1: DATA SOURCES ==================== -->
+          <!-- 1. Yahoo Finance -->
+          <g class="arch-node" data-id="src-yahoo" data-groups="all data-ml research">
+            <rect class="node-surface" x="48" y="158" width="280" height="122" rx="12" fill="#ffffff" stroke="#e2e8f0" stroke-width="1" filter="url(#cardShadowLight)" data-theme-card="card"/>
+            <path d="M52,158 L54,158 L54,280 L52,280 A4,4 0 0,1 48,276 L48,162 A4,4 0 0,1 52,158 Z" fill="#0284c7"/>
+            <text x="68" y="185" class="svg-sans" font-size="15" font-weight="700" fill="#0f172a" data-theme-text="ink">Yahoo Finance</text>
+            <text x="68" y="206" class="svg-sans" font-size="12" fill="#334155" data-theme-text="ink2">Daily OHLCV for SPY and S&amp;P 500 stocks;</text>
+            <text x="68" y="223" class="svg-sans" font-size="12" fill="#334155" data-theme-text="ink2">official open and close prices.</text>
+            <rect x="68" y="241" width="90" height="22" rx="11" fill="#f0f9ff" stroke="#bae6fd" stroke-width="1" data-theme-pill="sky"/>
+            <text x="113" y="256" text-anchor="middle" class="svg-sans" font-size="11" font-weight="600" fill="#0369a1" data-theme-text="sky">free · no key</text>
+            <circle cx="328" cy="219" r="3.5" fill="#0284c7"/>
+          </g>
+
+          <!-- 2. S&P 500 membership -->
+          <g class="arch-node" data-id="src-sp500" data-groups="all data-ml research">
+            <rect class="node-surface" x="48" y="298" width="280" height="122" rx="12" fill="#ffffff" stroke="#e2e8f0" stroke-width="1" filter="url(#cardShadowLight)" data-theme-card="card"/>
+            <path d="M52,298 L54,298 L54,420 L52,420 A4,4 0 0,1 48,416 L48,302 A4,4 0 0,1 52,298 Z" fill="#0284c7"/>
+            <text x="68" y="325" class="svg-sans" font-size="15" font-weight="700" fill="#0f172a" data-theme-text="ink">S&amp;P 500 membership</text>
+            <text x="68" y="346" class="svg-sans" font-size="12" fill="#334155" data-theme-text="ink2">Point-in-time index constituents since</text>
+            <text x="68" y="363" class="svg-sans" font-size="12" fill="#334155" data-theme-text="ink2">1996, so delisted stocks are included.</text>
+            <rect x="68" y="381" width="138" height="22" rx="11" fill="#f0f9ff" stroke="#bae6fd" stroke-width="1" data-theme-pill="sky"/>
+            <text x="137" y="396" text-anchor="middle" class="svg-sans" font-size="11" font-weight="600" fill="#0369a1" data-theme-text="sky">free · fja05680/sp500</text>
+            <circle cx="328" cy="359" r="3.5" fill="#0284c7"/>
+          </g>
+
+          <!-- 3. Alpaca market data -->
+          <g class="arch-node" data-id="src-alpaca" data-groups="all data-ml research">
+            <rect class="node-surface" x="48" y="438" width="280" height="122" rx="12" fill="#ffffff" stroke="#e2e8f0" stroke-width="1" filter="url(#cardShadowLight)" data-theme-card="card"/>
+            <path d="M52,438 L54,438 L54,560 L52,560 A4,4 0 0,1 48,556 L48,442 A4,4 0 0,1 52,438 Z" fill="#0284c7"/>
+            <text x="68" y="465" class="svg-sans" font-size="15" font-weight="700" fill="#0f172a" data-theme-text="ink">Alpaca market data</text>
+            <text x="68" y="486" class="svg-sans" font-size="12" fill="#334155" data-theme-text="ink2">SPY one-minute bars since 2016 from</text>
+            <text x="68" y="503" class="svg-sans" font-size="12" fill="#334155" data-theme-text="ink2">the consolidated (SIP) feed.</text>
+            <rect x="68" y="521" width="150" height="22" rx="11" fill="#f0f9ff" stroke="#bae6fd" stroke-width="1" data-theme-pill="sky"/>
+            <text x="143" y="536" text-anchor="middle" class="svg-sans" font-size="11" font-weight="600" fill="#0369a1" data-theme-text="sky">free paper-account keys</text>
+            <circle cx="328" cy="499" r="3.5" fill="#0284c7"/>
+          </g>
+
+          <!-- 4. SEC EDGAR -->
+          <g class="arch-node" data-id="src-edgar" data-groups="all data-ml research">
+            <rect class="node-surface" x="48" y="578" width="280" height="122" rx="12" fill="#ffffff" stroke="#e2e8f0" stroke-width="1" filter="url(#cardShadowLight)" data-theme-card="card"/>
+            <path d="M52,578 L54,578 L54,700 L52,700 A4,4 0 0,1 48,696 L48,582 A4,4 0 0,1 52,578 Z" fill="#0284c7"/>
+            <text x="68" y="605" class="svg-sans" font-size="15" font-weight="700" fill="#0f172a" data-theme-text="ink">SEC EDGAR</text>
+            <text x="68" y="626" class="svg-sans" font-size="12" fill="#334155" data-theme-text="ink2">XBRL company accounts and 8-K earnings</text>
+            <text x="68" y="643" class="svg-sans" font-size="12" fill="#334155" data-theme-text="ink2">releases, dated by filing.</text>
+            <rect x="68" y="661" width="154" height="22" rx="11" fill="#f0f9ff" stroke="#bae6fd" stroke-width="1" data-theme-pill="sky"/>
+            <text x="145" y="676" text-anchor="middle" class="svg-sans" font-size="11" font-weight="600" fill="#0369a1" data-theme-text="sky">free · contact User-Agent</text>
+            <circle cx="328" cy="639" r="3.5" fill="#0284c7"/>
+          </g>
+
+          <!-- ==================== COLUMN 2: PYTHON PACKAGE ==================== -->
+          <!-- Outer Indigo Panel -->
+          <g id="panel-pkg" class="arch-node" data-id="pkg-root" data-groups="all data-ml research">
+            <rect x="396" y="158" width="396" height="542" rx="16" fill="#eef2ff" stroke="#c7d2fe" stroke-width="1.2" data-theme-panel="indigo"/>
+            <text x="416" y="185" class="svg-sans" font-size="14.5" font-weight="750" fill="#0f172a" data-theme-text="ink">trading_lab</text>
+            <rect x="652" y="168" width="122" height="23" rx="6" fill="#ffffff" stroke="#e2e8f0" stroke-width="1" data-theme-box="badge"/>
+            <text x="713" y="183.5" text-anchor="middle" class="svg-mono" font-size="11" font-weight="500" fill="#4338ca" data-theme-text="indigo">pip install -e .</text>
+          </g>
+
+          <!-- Core ML pipeline -->
+          <g class="arch-node" data-id="pkg-ml" data-groups="all data-ml research">
+            <rect class="node-surface" x="414" y="202" width="360" height="154" rx="12" fill="#ffffff" stroke="#dbe1fe" stroke-width="1" filter="url(#cardShadowLight)" data-theme-card="cardIndigo"/>
+            <rect x="430" y="220" width="9" height="9" rx="2.5" fill="#4338ca"/>
+            <text x="447" y="229" class="svg-sans" font-size="15" font-weight="700" fill="#0f172a" data-theme-text="ink">Core ML pipeline</text>
+            <text x="430" y="252" class="svg-sans" font-size="12" fill="#334155" data-theme-text="ink2">Leakage-safe SPY pipeline: causal features,</text>
+            <text x="430" y="269" class="svg-sans" font-size="12" fill="#334155" data-theme-text="ink2">gradient-boosted model, next-open fills,</text>
+            <text x="430" y="286" class="svg-sans" font-size="12" fill="#334155" data-theme-text="ink2">yearly walk-forward.</text>
+
+            <!-- Inline flow pills -->
+            <g transform="translate(430, 306)">
+              <g class="ml-pill" data-pill-step="0">
+                <rect x="0" y="0" width="68" height="28" rx="7" fill="#eef2ff" stroke="#c7d2fe" stroke-width="1" data-theme-pill="indigo"/>
+                <text x="34" y="18" text-anchor="middle" class="svg-sans" font-size="11.5" font-weight="600" fill="#4338ca" data-theme-text="indigo">features</text>
+              </g>
+              <text x="77" y="18" text-anchor="middle" class="svg-sans" font-size="13" fill="#818cf8">→</text>
+
+              <g class="ml-pill" data-pill-step="1">
+                <rect x="86" y="0" width="56" height="28" rx="7" fill="#eef2ff" stroke="#c7d2fe" stroke-width="1" data-theme-pill="indigo"/>
+                <text x="114" y="18" text-anchor="middle" class="svg-sans" font-size="11.5" font-weight="600" fill="#4338ca" data-theme-text="indigo">model</text>
+              </g>
+              <text x="151" y="18" text-anchor="middle" class="svg-sans" font-size="13" fill="#818cf8">→</text>
+
+              <g class="ml-pill" data-pill-step="2">
+                <rect x="160" y="0" width="68" height="28" rx="7" fill="#eef2ff" stroke="#c7d2fe" stroke-width="1" data-theme-pill="indigo"/>
+                <text x="194" y="18" text-anchor="middle" class="svg-sans" font-size="11.5" font-weight="600" fill="#4338ca" data-theme-text="indigo">backtest</text>
+              </g>
+              <text x="237" y="18" text-anchor="middle" class="svg-sans" font-size="13" fill="#818cf8">→</text>
+
+              <g class="ml-pill" data-pill-step="3">
+                <rect x="246" y="0" width="84" height="28" rx="7" fill="#eef2ff" stroke="#c7d2fe" stroke-width="1" data-theme-pill="indigo"/>
+                <text x="288" y="18" text-anchor="middle" class="svg-sans" font-size="11.5" font-weight="600" fill="#4338ca" data-theme-text="indigo">walk-forward</text>
+              </g>
+            </g>
+            <circle cx="774" cy="279" r="3.5" fill="#4338ca"/>
+          </g>
+
+          <!-- Research toolkit -->
+          <g class="arch-node" data-id="pkg-research" data-groups="all data-ml research">
+            <rect class="node-surface" x="414" y="388" width="360" height="202" rx="12" fill="#ffffff" stroke="#dbe1fe" stroke-width="1" filter="url(#cardShadowLight)" data-theme-card="cardIndigo"/>
+            <rect x="430" y="406" width="9" height="9" rx="2.5" fill="#4338ca"/>
+            <text x="447" y="415" class="svg-sans" font-size="15" font-weight="700" fill="#0f172a" data-theme-text="ink">Research toolkit</text>
+            <rect x="572" y="400" width="76" height="20" rx="5" fill="#ffffff" stroke="#e2e8f0" stroke-width="1" data-theme-box="badge"/>
+            <text x="610" y="414" text-anchor="middle" class="svg-mono" font-size="11" font-weight="500" fill="#64748b" data-theme-text="muted">research/</text>
+
+            <text x="430" y="438" class="svg-sans" font-size="12" fill="#334155" data-theme-text="ink2">Shared engines for multi-stock, intraday and</text>
+            <text x="430" y="455" class="svg-sans" font-size="12" fill="#334155" data-theme-text="ink2">fundamental studies.</text>
+
+            <!-- 2x3 Grid of module pills -->
+            <g transform="translate(430, 472)">
+              <rect x="0" y="0" width="158" height="28" rx="7" fill="#eef2ff" stroke="#c7d2fe" stroke-width="1" data-theme-pill="indigo"/>
+              <text x="79" y="18" text-anchor="middle" class="svg-sans" font-size="11.5" font-weight="600" fill="#4338ca" data-theme-text="indigo">universe</text>
+
+              <rect x="170" y="0" width="158" height="28" rx="7" fill="#eef2ff" stroke="#c7d2fe" stroke-width="1" data-theme-pill="indigo"/>
+              <text x="249" y="18" text-anchor="middle" class="svg-sans" font-size="11.5" font-weight="600" fill="#4338ca" data-theme-text="indigo">portfolio engine</text>
+
+              <rect x="0" y="38" width="158" height="28" rx="7" fill="#eef2ff" stroke="#c7d2fe" stroke-width="1" data-theme-pill="indigo"/>
+              <text x="79" y="56" text-anchor="middle" class="svg-sans" font-size="11.5" font-weight="600" fill="#4338ca" data-theme-text="indigo">intraday</text>
+
+              <rect x="170" y="38" width="158" height="28" rx="7" fill="#eef2ff" stroke="#c7d2fe" stroke-width="1" data-theme-pill="indigo"/>
+              <text x="249" y="56" text-anchor="middle" class="svg-sans" font-size="11.5" font-weight="600" fill="#4338ca" data-theme-text="indigo">fundamentals</text>
+
+              <rect x="0" y="76" width="158" height="28" rx="7" fill="#eef2ff" stroke="#c7d2fe" stroke-width="1" data-theme-pill="indigo"/>
+              <text x="79" y="94" text-anchor="middle" class="svg-sans" font-size="11.5" font-weight="600" fill="#4338ca" data-theme-text="indigo">bootstrap stats</text>
+
+              <rect x="170" y="76" width="158" height="28" rx="7" fill="#eef2ff" stroke="#c7d2fe" stroke-width="1" data-theme-pill="indigo"/>
+              <text x="249" y="94" text-anchor="middle" class="svg-sans" font-size="11.5" font-weight="600" fill="#4338ca" data-theme-text="indigo">study harness</text>
+            </g>
+            <circle cx="774" cy="489" r="3.5" fill="#4338ca"/>
+          </g>
+
+          <!-- Shared utilities -->
+          <g class="arch-node" data-id="pkg-shared" data-groups="all data-ml research execution">
+            <rect class="node-surface" x="414" y="610" width="360" height="72" rx="12" fill="#ffffff" stroke="#dbe1fe" stroke-width="1" filter="url(#cardShadowLight)" data-theme-card="cardIndigo"/>
+            <rect x="430" y="628" width="9" height="9" rx="2.5" fill="#64748b"/>
+            <text x="447" y="637" class="svg-sans" font-size="14" font-weight="700" fill="#0f172a" data-theme-text="ink">Shared</text>
+            <text x="430" y="661" class="svg-sans" font-size="12" fill="#334155" data-theme-text="ink2">
+              config · vol-target sizing · paths · <tspan class="svg-mono" font-size="11.5" fill="#4338ca" data-theme-text="indigo">trading-lab</tspan> CLI
+            </text>
+          </g>
+
+          <!-- ==================== COLUMN 3: RESEARCH & EVIDENCE ==================== -->
+          <!-- Outer Amber Panel -->
+          <g id="panel-studies" class="arch-node" data-id="studies-root" data-groups="all research evidence">
+            <rect x="864" y="158" width="328" height="394" rx="16" fill="#fffbeb" stroke="#fde68a" stroke-width="1.2" data-theme-panel="amber"/>
+            <text x="882" y="185" class="svg-sans" font-size="14.5" font-weight="750" fill="#0f172a" data-theme-text="ink">experiments/</text>
+            <rect x="1028" y="168" width="148" height="23" rx="6" fill="#ffffff" stroke="#e2e8f0" stroke-width="1" data-theme-box="badge"/>
+            <text x="1102" y="183.5" text-anchor="middle" class="svg-mono" font-size="10.5" font-weight="600" fill="#b45309" data-theme-text="amber">PLAN → run → REPORT</text>
+          </g>
+
+          <!-- Study Row 1 -->
+          <g class="arch-node" data-id="study-1" data-groups="all research">
+            <rect class="node-surface" x="880" y="202" width="296" height="58" rx="10" fill="#ffffff" stroke="#fde68a" stroke-width="1" data-theme-card="cardAmber"/>
+            <text x="894" y="226" class="svg-sans" font-size="13.5" font-weight="700" fill="#0f172a" data-theme-text="ink">1 · SPY timing</text>
+            <text x="894" y="245" class="svg-sans" font-size="11" fill="#64748b" data-theme-text="muted">ML model · 28 walk-forward years</text>
+            <rect x="1102" y="219" width="62" height="23" rx="11.5" fill="#fee2e2" stroke="#fecaca" stroke-width="1" data-theme-pill="red"/>
+            <text x="1133" y="234" text-anchor="middle" class="svg-sans" font-size="10.5" font-weight="700" fill="#b91c1c" data-theme-text="red">no edge</text>
+          </g>
+
+          <!-- Study Row 2 -->
+          <g class="arch-node" data-id="study-2" data-groups="all research">
+            <rect class="node-surface" x="880" y="270" width="296" height="58" rx="10" fill="#ffffff" stroke="#fde68a" stroke-width="1" data-theme-card="cardAmber"/>
+            <text x="894" y="294" class="svg-sans" font-size="13.5" font-weight="700" fill="#0f172a" data-theme-text="ink">2 · Stock selection</text>
+            <text x="894" y="313" class="svg-sans" font-size="11" fill="#64748b" data-theme-text="muted">momentum · low-vol · ML ranker</text>
+            <rect x="1102" y="287" width="62" height="23" rx="11.5" fill="#fee2e2" stroke="#fecaca" stroke-width="1" data-theme-pill="red"/>
+            <text x="1133" y="302" text-anchor="middle" class="svg-sans" font-size="10.5" font-weight="700" fill="#b91c1c" data-theme-text="red">no edge</text>
+          </g>
+
+          <!-- Study Row 3 -->
+          <g class="arch-node" data-id="study-3" data-groups="all research">
+            <rect class="node-surface" x="880" y="338" width="296" height="58" rx="10" fill="#ffffff" stroke="#fde68a" stroke-width="1" data-theme-card="cardAmber"/>
+            <text x="894" y="362" class="svg-sans" font-size="13.5" font-weight="700" fill="#0f172a" data-theme-text="ink">3 · Intraday SPY</text>
+            <text x="894" y="381" class="svg-sans" font-size="11" fill="#64748b" data-theme-text="muted">overnight · breakout · gaps</text>
+            <rect x="1102" y="355" width="62" height="23" rx="11.5" fill="#fee2e2" stroke="#fecaca" stroke-width="1" data-theme-pill="red"/>
+            <text x="1133" y="370" text-anchor="middle" class="svg-sans" font-size="10.5" font-weight="700" fill="#b91c1c" data-theme-text="red">no edge</text>
+          </g>
+
+          <!-- Study Row 4 -->
+          <g class="arch-node" data-id="study-4" data-groups="all research">
+            <rect class="node-surface" x="880" y="406" width="296" height="58" rx="10" fill="#ffffff" stroke="#fde68a" stroke-width="1" data-theme-card="cardAmber"/>
+            <text x="894" y="430" class="svg-sans" font-size="13.5" font-weight="700" fill="#0f172a" data-theme-text="ink">4 · Fundamentals</text>
+            <text x="894" y="449" class="svg-sans" font-size="11" fill="#64748b" data-theme-text="muted">quality · earnings drift</text>
+            <rect x="1102" y="423" width="62" height="23" rx="11.5" fill="#eef2ff" stroke="#c7d2fe" stroke-width="1" data-theme-pill="indigo"/>
+            <text x="1133" y="438" text-anchor="middle" class="svg-sans" font-size="10.5" font-weight="700" fill="#4338ca" data-theme-text="indigo">pending</text>
+          </g>
+
+          <!-- Study Row 5: Risk control (Passed!) -->
+          <g class="arch-node" data-id="study-risk" data-groups="all research evidence execution">
+            <rect class="node-surface" x="880" y="474" width="296" height="62" rx="10" fill="#ecfdf5" stroke="#10b981" stroke-width="1.4" stroke-dasharray="5,3" data-theme-card="cardEmeraldDashed"/>
+            <text x="894" y="499" class="svg-sans" font-size="13.5" font-weight="700" fill="#0f172a" data-theme-text="ink">Risk control</text>
+            <text x="894" y="518" class="svg-sans" font-size="11" fill="#047857" data-theme-text="emerald">trend × vol target</text>
+            <rect x="1032" y="492" width="132" height="24" rx="12" fill="#d1fae5" stroke="#6ee7b7" stroke-width="1" data-theme-pill="emerald"/>
+            <text x="1098" y="508" text-anchor="middle" class="svg-sans" font-size="10.5" font-weight="700" fill="#047857" data-theme-text="emerald">max DD −28% vs −55%</text>
+          </g>
+
+          <!-- Evidence Gate Card -->
+          <g class="arch-node" data-id="evidence-gate" data-groups="all research evidence execution">
+            <rect class="node-surface" x="864" y="580" width="328" height="120" rx="14" fill="#ffffff" stroke="#d97706" stroke-width="2" filter="url(#cardShadowLight)" data-theme-card="cardGate"/>
+            <!-- Shield Check Icon -->
+            <g transform="translate(882, 597)">
+              <path d="M9 1L2 4v5c0 4.5 3 8.5 7 9.8 4-1.3 7-5.3 7-9.8V4L9 1z" fill="#fef3c7" stroke="#b45309" stroke-width="1.5" stroke-linejoin="round"/>
+              <path d="M6 9.5l2 2 4-4" fill="none" stroke="#b45309" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+            </g>
+            <text x="908" y="612" class="svg-sans" font-size="15" font-weight="750" fill="#b45309" data-theme-text="amber">Evidence gate</text>
+
+            <text x="884" y="638" class="svg-sans" font-size="12" fill="#334155" data-theme-text="ink2">
+              <tspan font-weight="700" fill="#d97706">✓</tspan>  Beats buy-and-hold after costs
+            </text>
+            <text x="884" y="658" class="svg-sans" font-size="12" fill="#334155" data-theme-text="ink2">
+              <tspan font-weight="700" fill="#d97706">✓</tspan>  90% bootstrap CI of ΔSharpe above zero
+            </text>
+            <text x="884" y="678" class="svg-sans" font-size="12" fill="#334155" data-theme-text="ink2">
+              <tspan font-weight="700" fill="#d97706">✓</tspan>  Holds in both sub-periods and at 2× costs
+            </text>
+            <circle cx="1192" cy="640" r="4" fill="#059669"/>
+          </g>
+
+          <!-- ==================== COLUMN 4: TRADING AGENT ==================== -->
+          <!-- Outer Emerald Panel -->
+          <g id="panel-agent" class="arch-node" data-id="agent-root" data-groups="all evidence execution">
+            <rect x="1266" y="158" width="446" height="422" rx="16" fill="#ecfdf5" stroke="#a7f3d0" stroke-width="1.2" data-theme-panel="emerald"/>
+            <text x="1284" y="185" class="svg-sans" font-size="14.5" font-weight="750" fill="#0f172a" data-theme-text="ink">agent/</text>
+            <rect x="1352" y="168" width="344" height="23" rx="6" fill="#ffffff" stroke="#e2e8f0" stroke-width="1" data-theme-box="badge"/>
+            <text x="1524" y="183.5" text-anchor="middle" class="svg-mono" font-size="10.5" font-weight="500" fill="#047857" data-theme-text="emerald">trading-lab agent run · daily, before the open</text>
+
+            <!-- Subtle vertical timeline connecting steps 1..8 -->
+            <line x1="1303" y1="220" x2="1303" y2="548" stroke="#6ee7b7" stroke-width="1.8" stroke-dasharray="3,3"/>
+          </g>
+
+          <!-- 8 Sequential Agent Steps -->
+          <g class="arch-node" data-id="agent-1" data-groups="all evidence execution">
+            <rect class="node-surface" x="1282" y="202" width="414" height="38" rx="9" fill="#ffffff" stroke="#d1fae5" stroke-width="1" data-theme-card="cardEmerald"/>
+            <rect x="1292" y="210" width="22" height="22" rx="6" fill="#047857"/>
+            <text x="1303" y="225" text-anchor="middle" class="svg-sans" font-size="11.5" font-weight="700" fill="#ffffff">1</text>
+            <text x="1325" y="225" class="svg-sans" font-size="13" font-weight="700" fill="#0f172a" data-theme-text="ink">Safety checks</text>
+            <text x="1684" y="225" text-anchor="end" class="svg-sans" font-size="11.5" fill="#64748b" data-theme-text="muted">kill switch · already ran today?</text>
+          </g>
+
+          <g class="arch-node" data-id="agent-2" data-groups="all evidence execution">
+            <rect class="node-surface" x="1282" y="248" width="414" height="38" rx="9" fill="#ffffff" stroke="#d1fae5" stroke-width="1" data-theme-card="cardEmerald"/>
+            <rect x="1292" y="256" width="22" height="22" rx="6" fill="#047857"/>
+            <text x="1303" y="271" text-anchor="middle" class="svg-sans" font-size="11.5" font-weight="700" fill="#ffffff">2</text>
+            <text x="1325" y="271" class="svg-sans" font-size="13" font-weight="700" fill="#0f172a" data-theme-text="ink">Account state</text>
+            <text x="1684" y="271" text-anchor="end" class="svg-sans" font-size="11.5" fill="#64748b" data-theme-text="muted">equity · clock · positions</text>
+          </g>
+
+          <g class="arch-node" data-id="agent-3" data-groups="all evidence execution">
+            <rect class="node-surface" x="1282" y="294" width="414" height="38" rx="9" fill="#ffffff" stroke="#d1fae5" stroke-width="1" data-theme-card="cardEmerald"/>
+            <rect x="1292" y="302" width="22" height="22" rx="6" fill="#047857"/>
+            <text x="1303" y="317" text-anchor="middle" class="svg-sans" font-size="11.5" font-weight="700" fill="#ffffff">3</text>
+            <text x="1325" y="317" class="svg-sans" font-size="13" font-weight="700" fill="#0f172a" data-theme-text="ink">Daily bars</text>
+            <text x="1684" y="317" text-anchor="end" class="svg-sans" font-size="11.5" fill="#64748b" data-theme-text="muted">Yahoo Finance · stale-data check</text>
+          </g>
+
+          <g class="arch-node" data-id="agent-4" data-groups="all evidence execution">
+            <rect class="node-surface" x="1282" y="340" width="414" height="38" rx="9" fill="#ffffff" stroke="#d1fae5" stroke-width="1" data-theme-card="cardEmerald"/>
+            <rect x="1292" y="348" width="22" height="22" rx="6" fill="#047857"/>
+            <text x="1303" y="363" text-anchor="middle" class="svg-sans" font-size="11.5" font-weight="700" fill="#ffffff">4</text>
+            <text x="1325" y="363" class="svg-sans" font-size="13" font-weight="700" fill="#0f172a" data-theme-text="ink">Signal</text>
+            <text x="1684" y="363" text-anchor="end" class="svg-sans" font-size="11.5" fill="#64748b" data-theme-text="muted">200-day trend × 15% vol target</text>
+          </g>
+
+          <g class="arch-node" data-id="agent-5" data-groups="all evidence execution">
+            <rect class="node-surface" x="1282" y="386" width="414" height="38" rx="9" fill="#ffffff" stroke="#d1fae5" stroke-width="1" data-theme-card="cardEmerald"/>
+            <rect x="1292" y="394" width="22" height="22" rx="6" fill="#047857"/>
+            <text x="1303" y="409" text-anchor="middle" class="svg-sans" font-size="11.5" font-weight="700" fill="#ffffff">5</text>
+            <text x="1325" y="409" class="svg-sans" font-size="13" font-weight="700" fill="#0f172a" data-theme-text="ink">Risk limits</text>
+            <text x="1684" y="409" text-anchor="end" class="svg-sans" font-size="11.5" fill="#64748b" data-theme-text="muted">−3% day · −25% drawdown · 5% band</text>
+          </g>
+
+          <g class="arch-node" data-id="agent-6" data-groups="all evidence execution">
+            <rect class="node-surface" x="1282" y="432" width="414" height="38" rx="9" fill="#ffffff" stroke="#d1fae5" stroke-width="1" data-theme-card="cardEmerald"/>
+            <rect x="1292" y="440" width="22" height="22" rx="6" fill="#047857"/>
+            <text x="1303" y="455" text-anchor="middle" class="svg-sans" font-size="11.5" font-weight="700" fill="#ffffff">6</text>
+            <text x="1325" y="455" class="svg-sans" font-size="13" font-weight="700" fill="#0f172a" data-theme-text="ink">Order</text>
+            <text x="1684" y="455" text-anchor="end" class="svg-sans" font-size="11.5" fill="#64748b" data-theme-text="muted">market-on-open, idempotent id</text>
+          </g>
+
+          <g class="arch-node" data-id="agent-7" data-groups="all evidence execution">
+            <rect class="node-surface" x="1282" y="478" width="414" height="38" rx="9" fill="#ffffff" stroke="#d1fae5" stroke-width="1" data-theme-card="cardEmerald"/>
+            <rect x="1292" y="486" width="22" height="22" rx="6" fill="#047857"/>
+            <text x="1303" y="501" text-anchor="middle" class="svg-sans" font-size="11.5" font-weight="700" fill="#ffffff">7</text>
+            <text x="1325" y="501" class="svg-sans" font-size="13" font-weight="700" fill="#0f172a" data-theme-text="ink">Ledger</text>
+            <text x="1684" y="501" text-anchor="end" class="svg-sans" font-size="11.5" fill="#64748b" data-theme-text="muted">append-only audit log</text>
+          </g>
+
+          <g class="arch-node" data-id="agent-8" data-groups="all evidence execution">
+            <rect class="node-surface" x="1282" y="524" width="414" height="38" rx="9" fill="#ffffff" stroke="#d1fae5" stroke-width="1" data-theme-card="cardEmerald"/>
+            <rect x="1292" y="532" width="22" height="22" rx="6" fill="#047857"/>
+            <text x="1303" y="547" text-anchor="middle" class="svg-sans" font-size="11.5" font-weight="700" fill="#ffffff">8</text>
+            <text x="1325" y="547" class="svg-sans" font-size="13" font-weight="700" fill="#0f172a" data-theme-text="ink">Notify</text>
+            <text x="1684" y="547" text-anchor="end" class="svg-sans" font-size="11.5" fill="#64748b" data-theme-text="muted">Telegram or webhook</text>
+          </g>
+
+          <!-- External Integration Cards below agent/ -->
+          <!-- Alpaca -->
+          <g class="arch-node" data-id="ext-alpaca" data-groups="all evidence execution">
+            <rect class="node-surface" x="1266" y="608" width="140" height="92" rx="12" fill="#ffffff" stroke="#e2e8f0" stroke-width="1" filter="url(#cardShadowLight)" data-theme-card="card"/>
+            <path d="M1266,612 A4,4 0 0,1 1270,608 L1402,608 A4,4 0 0,1 1406,612 L1406,613 L1266,613 Z" fill="#475569"/>
+            <text x="1280" y="635" class="svg-sans" font-size="13.5" font-weight="700" fill="#0f172a" data-theme-text="ink">Alpaca</text>
+            <text x="1280" y="655" class="svg-sans" font-size="11.5" fill="#334155" data-theme-text="ink2">Trading API. Paper</text>
+            <text x="1280" y="671" class="svg-sans" font-size="11.5" fill="#334155" data-theme-text="ink2">account by default.</text>
+          </g>
+
+          <!-- Telegram -->
+          <g class="arch-node" data-id="ext-telegram" data-groups="all evidence execution">
+            <rect class="node-surface" x="1419" y="608" width="140" height="92" rx="12" fill="#ffffff" stroke="#e2e8f0" stroke-width="1" filter="url(#cardShadowLight)" data-theme-card="card"/>
+            <path d="M1419,612 A4,4 0 0,1 1423,608 L1555,608 A4,4 0 0,1 1559,612 L1559,613 L1419,613 Z" fill="#475569"/>
+            <text x="1433" y="635" class="svg-sans" font-size="13.5" font-weight="700" fill="#0f172a" data-theme-text="ink">Telegram</text>
+            <text x="1433" y="655" class="svg-sans" font-size="11.5" fill="#334155" data-theme-text="ink2">Trade alerts, errors,</text>
+            <text x="1433" y="671" class="svg-sans" font-size="11.5" fill="#334155" data-theme-text="ink2">weekly report.</text>
+          </g>
+
+          <!-- Local state -->
+          <g class="arch-node" data-id="ext-local" data-groups="all evidence execution">
+            <rect class="node-surface" x="1572" y="608" width="140" height="92" rx="12" fill="#ffffff" stroke="#e2e8f0" stroke-width="1" filter="url(#cardShadowLight)" data-theme-card="card"/>
+            <path d="M1572,612 A4,4 0 0,1 1576,608 L1708,608 A4,4 0 0,1 1712,612 L1712,613 L1572,613 Z" fill="#475569"/>
+            <text x="1586" y="635" class="svg-sans" font-size="13.5" font-weight="700" fill="#0f172a" data-theme-text="ink">Local state</text>
+            <text x="1586" y="655" class="svg-mono" font-size="10.5" fill="#0f172a" data-theme-text="ink">ledger.jsonl<tspan class="svg-sans" font-size="11.5" fill="#334155" data-theme-text="ink2">, kill</tspan></text>
+            <text x="1586" y="671" class="svg-sans" font-size="11.5" fill="#334155" data-theme-text="ink2">file, live-vs-backtest.</text>
+          </g>
+
+          <!-- ==================== CONNECTORS & ARROWS ==================== -->
+          <g id="connectors" fill="none">
+            <!-- Data Sources -> Package -->
+            <g class="arch-edge" data-from="src-yahoo" data-to="pkg-ml" data-groups="all data-ml research">
+              <path d="M332,219 C368,219 374,279 411,279" stroke="#94a3b8" stroke-width="1.8" marker-end="url(#arrowSlate)"/>
+              <path class="edge-pulse" d="M332,219 C368,219 374,279 411,279" stroke="#0284c7" stroke-width="1.8" stroke-dasharray="5,9"/>
+            </g>
+
+            <g class="arch-edge" data-from="src-yahoo" data-to="pkg-research" data-groups="all data-ml research">
+              <path d="M332,219 C374,219 368,450 411,450" stroke="#94a3b8" stroke-width="1.8" marker-end="url(#arrowSlate)"/>
+              <path class="edge-pulse" d="M332,219 C374,219 368,450 411,450" stroke="#0284c7" stroke-width="1.8" stroke-dasharray="5,9"/>
+            </g>
+
+            <g class="arch-edge" data-from="src-sp500" data-to="pkg-research" data-groups="all data-ml research">
+              <path d="M332,359 C368,359 374,474 411,474" stroke="#94a3b8" stroke-width="1.8" marker-end="url(#arrowSlate)"/>
+              <path class="edge-pulse" d="M332,359 C368,359 374,474 411,474" stroke="#0284c7" stroke-width="1.8" stroke-dasharray="5,9"/>
+            </g>
+
+            <g class="arch-edge" data-from="src-alpaca" data-to="pkg-research" data-groups="all data-ml research">
+              <path d="M332,499 C368,499 374,499 411,499" stroke="#94a3b8" stroke-width="1.8" marker-end="url(#arrowSlate)"/>
+              <path class="edge-pulse" d="M332,499 C368,499 374,499 411,499" stroke="#0284c7" stroke-width="1.8" stroke-dasharray="5,9"/>
+            </g>
+
+            <g class="arch-edge" data-from="src-edgar" data-to="pkg-research" data-groups="all data-ml research">
+              <path d="M332,639 C368,639 374,524 411,524" stroke="#94a3b8" stroke-width="1.8" marker-end="url(#arrowSlate)"/>
+              <path class="edge-pulse" d="M332,639 C368,639 374,524 411,524" stroke="#0284c7" stroke-width="1.8" stroke-dasharray="5,9"/>
+            </g>
+
+            <!-- Core ML -> Research toolkit -->
+            <g class="arch-edge" data-from="pkg-ml" data-to="pkg-research" data-groups="all data-ml research">
+              <path d="M594,358 L594,385" stroke="#818cf8" stroke-width="1.8" marker-end="url(#arrowSlate)"/>
+            </g>
+
+            <!-- Package -> Experiments -->
+            <g class="arch-edge" data-from="pkg-ml" data-to="studies-root" data-groups="all data-ml research">
+              <path d="M778,279 C820,279 820,294 861,294" stroke="#94a3b8" stroke-width="1.8" marker-end="url(#arrowSlate)"/>
+              <path class="edge-pulse" d="M778,279 C820,279 820,294 861,294" stroke="#4338ca" stroke-width="1.8" stroke-dasharray="5,9"/>
+            </g>
+
+            <g class="arch-edge" data-from="pkg-research" data-to="studies-root" data-groups="all research">
+              <path d="M778,489 C822,489 820,404 861,404" stroke="#94a3b8" stroke-width="1.8" marker-end="url(#arrowSlate)"/>
+              <path class="edge-pulse" d="M778,489 C822,489 820,404 861,404" stroke="#4338ca" stroke-width="1.8" stroke-dasharray="5,9"/>
+            </g>
+
+            <!-- Experiments -> Evidence Gate -->
+            <g class="arch-edge" data-from="studies-root" data-to="evidence-gate" data-groups="all research evidence">
+              <path d="M1028,554 L1028,577" stroke="#d97706" stroke-width="2.2" marker-end="url(#arrowAmber)"/>
+            </g>
+
+            <!-- HERO PATH: Evidence Gate -> Trading Agent -->
+            <g class="arch-edge" data-from="evidence-gate" data-to="agent-root" data-groups="all evidence execution">
+              <!-- Subtle emerald glow backdrop -->
+              <path d="M1196,640 C1236,640 1222,368 1263,368" stroke="#10b981" stroke-width="5" opacity="0.22" filter="url(#emeraldGlow)"/>
+              <!-- Crisp emerald curve -->
+              <path d="M1196,640 C1236,640 1222,368 1263,368" stroke="#059669" stroke-width="2.6" marker-end="url(#arrowEmerald)"/>
+              <!-- Animated flow pulse -->
+              <path class="hero-pulse" d="M1196,640 C1236,640 1222,368 1263,368" stroke="#a7f3d0" stroke-width="2.4" stroke-dasharray="7,11"/>
+              <!-- Centered Pill Badge -->
+              <rect x="1196" y="484" width="66" height="38" rx="8" fill="#ffffff" stroke="#10b981" stroke-width="1.4" data-theme-box="heroBadge"/>
+              <text x="1229" y="500" text-anchor="middle" class="svg-sans" font-size="11" font-weight="700" fill="#047857" data-theme-text="emerald">rules that</text>
+              <text x="1229" y="514" text-anchor="middle" class="svg-sans" font-size="11" font-weight="700" fill="#047857" data-theme-text="emerald">pass only</text>
+            </g>
+
+            <!-- Agent -> External Systems -->
+            <g class="arch-edge" data-from="agent-root" data-to="ext-alpaca" data-groups="all evidence execution">
+              <path d="M1336,583 L1336,605" stroke="#94a3b8" stroke-width="1.8" marker-start="url(#arrowSlate)" marker-end="url(#arrowSlate)"/>
+            </g>
+            <g class="arch-edge" data-from="agent-root" data-to="ext-telegram" data-groups="all evidence execution">
+              <path d="M1489,582 L1489,605" stroke="#94a3b8" stroke-width="1.8" marker-end="url(#arrowSlate)"/>
+            </g>
+            <g class="arch-edge" data-from="agent-root" data-to="ext-local" data-groups="all evidence execution">
+              <path d="M1642,582 L1642,605" stroke="#94a3b8" stroke-width="1.8" marker-end="url(#arrowSlate)"/>
+            </g>
+          </g>
+
+          <!-- LIVE TRAVELING DATA-PACKET LAYER -->
+          <g id="packet-layer" pointer-events="none"><g class="export-packet" opacity="0"><circle r="6.8" fill="#0284c7" opacity="0.32"/><circle r="3.5" fill="#0284c7" stroke="#ffffff" stroke-width="1.4"/><animateMotion path="M332,219 C368,219 374,279 411,279" dur="32.20s" repeatCount="indefinite" calcMode="linear" keyPoints="0.000;0.030;0.970;1.000;1.000" keyTimes="0.0000;0.0060;0.0749;0.0809;1.0000"/><animate attributeName="opacity" dur="32.20s" repeatCount="indefinite" calcMode="linear" values="0;1;1;0;0" keyTimes="0.0000;0.0060;0.0749;0.0809;1.0000"/></g><g class="export-packet" opacity="0"><circle r="6.8" fill="#0284c7" opacity="0.32"/><circle r="3.5" fill="#0284c7" stroke="#ffffff" stroke-width="1.4"/><animateMotion path="M332,219 C368,219 374,279 411,279" dur="32.20s" repeatCount="indefinite" calcMode="linear" keyPoints="0.000;0.000;0.030;0.970;1.000;1.000" keyTimes="0.0000;0.0443;0.0503;0.1244;0.1304;1.0000"/><animate attributeName="opacity" dur="32.20s" repeatCount="indefinite" calcMode="linear" values="0;0;1;1;0;0" keyTimes="0.0000;0.0443;0.0503;0.1244;0.1304;1.0000"/></g><g class="export-packet" opacity="0"><circle r="6.8" fill="#4f46e5" opacity="0.32"/><circle r="3.5" fill="#4f46e5" stroke="#ffffff" stroke-width="1.4"/><animateMotion path="M332,219 C368,219 374,279 411,279" dur="32.20s" repeatCount="indefinite" calcMode="linear" keyPoints="0.000;0.000;0.030;0.970;1.000;1.000" keyTimes="0.0000;0.1304;0.1364;0.2130;0.2190;1.0000"/><animate attributeName="opacity" dur="32.20s" repeatCount="indefinite" calcMode="linear" values="0;0;1;1;0;0" keyTimes="0.0000;0.1304;0.1364;0.2130;0.2190;1.0000"/></g><g class="export-packet" opacity="0"><circle r="6.8" fill="#4f46e5" opacity="0.32"/><circle r="3.5" fill="#4f46e5" stroke="#ffffff" stroke-width="1.4"/><animateMotion path="M332,219 C368,219 374,279 411,279" dur="32.20s" repeatCount="indefinite" calcMode="linear" keyPoints="0.000;0.000;0.030;0.970;1.000;1.000" keyTimes="0.0000;0.1790;0.1850;0.2673;0.2733;1.0000"/><animate attributeName="opacity" dur="32.20s" repeatCount="indefinite" calcMode="linear" values="0;0;1;1;0;0" keyTimes="0.0000;0.1790;0.1850;0.2673;0.2733;1.0000"/></g><g class="export-packet" opacity="0"><circle r="6.8" fill="#0284c7" opacity="0.32"/><circle r="3.5" fill="#0284c7" stroke="#ffffff" stroke-width="1.4"/><animateMotion path="M332,219 C374,219 368,450 411,450" dur="32.20s" repeatCount="indefinite" calcMode="linear" keyPoints="0.000;0.030;0.970;1.000;1.000" keyTimes="0.0000;0.0060;0.0749;0.0809;1.0000"/><animate attributeName="opacity" dur="32.20s" repeatCount="indefinite" calcMode="linear" values="0;1;1;0;0" keyTimes="0.0000;0.0060;0.0749;0.0809;1.0000"/></g><g class="export-packet" opacity="0"><circle r="6.8" fill="#0284c7" opacity="0.32"/><circle r="3.5" fill="#0284c7" stroke="#ffffff" stroke-width="1.4"/><animateMotion path="M332,219 C374,219 368,450 411,450" dur="32.20s" repeatCount="indefinite" calcMode="linear" keyPoints="0.000;0.000;0.030;0.970;1.000;1.000" keyTimes="0.0000;0.0443;0.0503;0.1244;0.1304;1.0000"/><animate attributeName="opacity" dur="32.20s" repeatCount="indefinite" calcMode="linear" values="0;0;1;1;0;0" keyTimes="0.0000;0.0443;0.0503;0.1244;0.1304;1.0000"/></g><g class="export-packet" opacity="0"><circle r="6.8" fill="#0284c7" opacity="0.32"/><circle r="3.5" fill="#0284c7" stroke="#ffffff" stroke-width="1.4"/><animateMotion path="M332,359 C368,359 374,474 411,474" dur="32.20s" repeatCount="indefinite" calcMode="linear" keyPoints="0.000;0.030;0.970;1.000;1.000" keyTimes="0.0000;0.0060;0.0749;0.0809;1.0000"/><animate attributeName="opacity" dur="32.20s" repeatCount="indefinite" calcMode="linear" values="0;1;1;0;0" keyTimes="0.0000;0.0060;0.0749;0.0809;1.0000"/></g><g class="export-packet" opacity="0"><circle r="6.8" fill="#0284c7" opacity="0.32"/><circle r="3.5" fill="#0284c7" stroke="#ffffff" stroke-width="1.4"/><animateMotion path="M332,359 C368,359 374,474 411,474" dur="32.20s" repeatCount="indefinite" calcMode="linear" keyPoints="0.000;0.000;0.030;0.970;1.000;1.000" keyTimes="0.0000;0.0443;0.0503;0.1244;0.1304;1.0000"/><animate attributeName="opacity" dur="32.20s" repeatCount="indefinite" calcMode="linear" values="0;0;1;1;0;0" keyTimes="0.0000;0.0443;0.0503;0.1244;0.1304;1.0000"/></g><g class="export-packet" opacity="0"><circle r="6.8" fill="#0284c7" opacity="0.32"/><circle r="3.5" fill="#0284c7" stroke="#ffffff" stroke-width="1.4"/><animateMotion path="M332,499 C368,499 374,499 411,499" dur="32.20s" repeatCount="indefinite" calcMode="linear" keyPoints="0.000;0.030;0.970;1.000;1.000" keyTimes="0.0000;0.0060;0.0749;0.0809;1.0000"/><animate attributeName="opacity" dur="32.20s" repeatCount="indefinite" calcMode="linear" values="0;1;1;0;0" keyTimes="0.0000;0.0060;0.0749;0.0809;1.0000"/></g><g class="export-packet" opacity="0"><circle r="6.8" fill="#0284c7" opacity="0.32"/><circle r="3.5" fill="#0284c7" stroke="#ffffff" stroke-width="1.4"/><animateMotion path="M332,499 C368,499 374,499 411,499" dur="32.20s" repeatCount="indefinite" calcMode="linear" keyPoints="0.000;0.000;0.030;0.970;1.000;1.000" keyTimes="0.0000;0.0443;0.0503;0.1244;0.1304;1.0000"/><animate attributeName="opacity" dur="32.20s" repeatCount="indefinite" calcMode="linear" values="0;0;1;1;0;0" keyTimes="0.0000;0.0443;0.0503;0.1244;0.1304;1.0000"/></g><g class="export-packet" opacity="0"><circle r="6.8" fill="#0284c7" opacity="0.32"/><circle r="3.5" fill="#0284c7" stroke="#ffffff" stroke-width="1.4"/><animateMotion path="M332,639 C368,639 374,524 411,524" dur="32.20s" repeatCount="indefinite" calcMode="linear" keyPoints="0.000;0.030;0.970;1.000;1.000" keyTimes="0.0000;0.0060;0.0749;0.0809;1.0000"/><animate attributeName="opacity" dur="32.20s" repeatCount="indefinite" calcMode="linear" values="0;1;1;0;0" keyTimes="0.0000;0.0060;0.0749;0.0809;1.0000"/></g><g class="export-packet" opacity="0"><circle r="6.8" fill="#0284c7" opacity="0.32"/><circle r="3.5" fill="#0284c7" stroke="#ffffff" stroke-width="1.4"/><animateMotion path="M332,639 C368,639 374,524 411,524" dur="32.20s" repeatCount="indefinite" calcMode="linear" keyPoints="0.000;0.000;0.030;0.970;1.000;1.000" keyTimes="0.0000;0.0443;0.0503;0.1244;0.1304;1.0000"/><animate attributeName="opacity" dur="32.20s" repeatCount="indefinite" calcMode="linear" values="0;0;1;1;0;0" keyTimes="0.0000;0.0443;0.0503;0.1244;0.1304;1.0000"/></g><g class="export-packet" opacity="0"><circle r="6.8" fill="#4f46e5" opacity="0.32"/><circle r="3.5" fill="#4f46e5" stroke="#ffffff" stroke-width="1.4"/><animateMotion path="M594,358 L594,385" dur="32.20s" repeatCount="indefinite" calcMode="linear" keyPoints="0.000;0.000;0.030;0.970;1.000;1.000" keyTimes="0.0000;0.1304;0.1364;0.2130;0.2190;1.0000"/><animate attributeName="opacity" dur="32.20s" repeatCount="indefinite" calcMode="linear" values="0;0;1;1;0;0" keyTimes="0.0000;0.1304;0.1364;0.2130;0.2190;1.0000"/></g><g class="export-packet" opacity="0"><circle r="6.8" fill="#4f46e5" opacity="0.32"/><circle r="3.5" fill="#4f46e5" stroke="#ffffff" stroke-width="1.4"/><animateMotion path="M594,358 L594,385" dur="32.20s" repeatCount="indefinite" calcMode="linear" keyPoints="0.000;0.000;0.030;0.970;1.000;1.000" keyTimes="0.0000;0.1790;0.1850;0.2673;0.2733;1.0000"/><animate attributeName="opacity" dur="32.20s" repeatCount="indefinite" calcMode="linear" values="0;0;1;1;0;0" keyTimes="0.0000;0.1790;0.1850;0.2673;0.2733;1.0000"/></g><g class="export-packet" opacity="0"><circle r="6.8" fill="#d97706" opacity="0.32"/><circle r="3.5" fill="#d97706" stroke="#ffffff" stroke-width="1.4"/><animateMotion path="M778,279 C820,279 820,294 861,294" dur="32.20s" repeatCount="indefinite" calcMode="linear" keyPoints="0.000;0.000;0.030;0.970;1.000;1.000" keyTimes="0.0000;0.2733;0.2793;0.3482;0.3542;1.0000"/><animate attributeName="opacity" dur="32.20s" repeatCount="indefinite" calcMode="linear" values="0;0;1;1;0;0" keyTimes="0.0000;0.2733;0.2793;0.3482;0.3542;1.0000"/></g><g class="export-packet" opacity="0"><circle r="6.8" fill="#d97706" opacity="0.32"/><circle r="3.5" fill="#d97706" stroke="#ffffff" stroke-width="1.4"/><animateMotion path="M778,279 C820,279 820,294 861,294" dur="32.20s" repeatCount="indefinite" calcMode="linear" keyPoints="0.000;0.000;0.030;0.970;1.000;1.000" keyTimes="0.0000;0.3176;0.3236;0.3977;0.4037;1.0000"/><animate attributeName="opacity" dur="32.20s" repeatCount="indefinite" calcMode="linear" values="0;0;1;1;0;0" keyTimes="0.0000;0.3176;0.3236;0.3977;0.4037;1.0000"/></g><g class="export-packet" opacity="0"><circle r="6.8" fill="#d97706" opacity="0.32"/><circle r="3.5" fill="#d97706" stroke="#ffffff" stroke-width="1.4"/><animateMotion path="M778,489 C822,489 820,404 861,404" dur="32.20s" repeatCount="indefinite" calcMode="linear" keyPoints="0.000;0.000;0.030;0.970;1.000;1.000" keyTimes="0.0000;0.2733;0.2793;0.3482;0.3542;1.0000"/><animate attributeName="opacity" dur="32.20s" repeatCount="indefinite" calcMode="linear" values="0;0;1;1;0;0" keyTimes="0.0000;0.2733;0.2793;0.3482;0.3542;1.0000"/></g><g class="export-packet" opacity="0"><circle r="6.8" fill="#d97706" opacity="0.32"/><circle r="3.5" fill="#d97706" stroke="#ffffff" stroke-width="1.4"/><animateMotion path="M778,489 C822,489 820,404 861,404" dur="32.20s" repeatCount="indefinite" calcMode="linear" keyPoints="0.000;0.000;0.030;0.970;1.000;1.000" keyTimes="0.0000;0.3176;0.3236;0.3977;0.4037;1.0000"/><animate attributeName="opacity" dur="32.20s" repeatCount="indefinite" calcMode="linear" values="0;0;1;1;0;0" keyTimes="0.0000;0.3176;0.3236;0.3977;0.4037;1.0000"/></g><g class="export-packet" opacity="0"><circle r="6.8" fill="#d97706" opacity="0.32"/><circle r="3.5" fill="#d97706" stroke="#ffffff" stroke-width="1.4"/><animateMotion path="M1028,554 L1028,577" dur="32.20s" repeatCount="indefinite" calcMode="linear" keyPoints="0.000;0.000;0.030;0.970;1.000;1.000" keyTimes="0.0000;0.4037;0.4097;0.4901;0.4961;1.0000"/><animate attributeName="opacity" dur="32.20s" repeatCount="indefinite" calcMode="linear" values="0;0;1;1;0;0" keyTimes="0.0000;0.4037;0.4097;0.4901;0.4961;1.0000"/></g><g class="export-packet" opacity="0"><circle r="6.8" fill="#d97706" opacity="0.32"/><circle r="3.5" fill="#d97706" stroke="#ffffff" stroke-width="1.4"/><animateMotion path="M1028,554 L1028,577" dur="32.20s" repeatCount="indefinite" calcMode="linear" keyPoints="0.000;0.000;0.030;0.970;1.000;1.000" keyTimes="0.0000;0.4544;0.4604;0.5468;0.5528;1.0000"/><animate attributeName="opacity" dur="32.20s" repeatCount="indefinite" calcMode="linear" values="0;0;1;1;0;0" keyTimes="0.0000;0.4544;0.4604;0.5468;0.5528;1.0000"/></g><g class="export-packet" opacity="0"><circle r="8.5" fill="#059669" opacity="0.32"/><circle r="4.4" fill="#059669" stroke="#ffffff" stroke-width="1.4"/><animateMotion path="M1196,640 C1236,640 1222,368 1263,368" dur="32.20s" repeatCount="indefinite" calcMode="linear" keyPoints="0.000;0.000;0.030;0.970;1.000;1.000" keyTimes="0.0000;0.5528;0.5588;0.6233;0.6293;1.0000"/><animate attributeName="opacity" dur="32.20s" repeatCount="indefinite" calcMode="linear" values="0;0;1;1;0;0" keyTimes="0.0000;0.5528;0.5588;0.6233;0.6293;1.0000"/></g><g class="export-packet" opacity="0"><circle r="8.5" fill="#059669" opacity="0.32"/><circle r="4.4" fill="#059669" stroke="#ffffff" stroke-width="1.4"/><animateMotion path="M1196,640 C1236,640 1222,368 1263,368" dur="32.20s" repeatCount="indefinite" calcMode="linear" keyPoints="0.000;0.000;0.030;0.970;1.000;1.000" keyTimes="0.0000;0.5829;0.5889;0.6534;0.6594;1.0000"/><animate attributeName="opacity" dur="32.20s" repeatCount="indefinite" calcMode="linear" values="0;0;1;1;0;0" keyTimes="0.0000;0.5829;0.5889;0.6534;0.6594;1.0000"/></g><g class="export-packet" opacity="0"><circle r="8.5" fill="#059669" opacity="0.32"/><circle r="4.4" fill="#059669" stroke="#ffffff" stroke-width="1.4"/><animateMotion path="M1196,640 C1236,640 1222,368 1263,368" dur="32.20s" repeatCount="indefinite" calcMode="linear" keyPoints="0.000;0.000;0.030;0.970;1.000;1.000" keyTimes="0.0000;0.6129;0.6189;0.6834;0.6894;1.0000"/><animate attributeName="opacity" dur="32.20s" repeatCount="indefinite" calcMode="linear" values="0;0;1;1;0;0" keyTimes="0.0000;0.6129;0.6189;0.6834;0.6894;1.0000"/></g><g class="export-packet" opacity="0"><circle r="6.8" fill="#059669" opacity="0.32"/><circle r="3.5" fill="#059669" stroke="#ffffff" stroke-width="1.4"/><animateMotion path="M1336,583 L1336,605" dur="32.20s" repeatCount="indefinite" calcMode="linear" keyPoints="0.000;0.000;0.030;0.970;1.000;1.000" keyTimes="0.0000;0.8634;0.8694;0.9421;0.9481;1.0000"/><animate attributeName="opacity" dur="32.20s" repeatCount="indefinite" calcMode="linear" values="0;0;1;1;0;0" keyTimes="0.0000;0.8634;0.8694;0.9421;0.9481;1.0000"/></g><g class="export-packet" opacity="0"><circle r="6.8" fill="#059669" opacity="0.32"/><circle r="3.5" fill="#059669" stroke="#ffffff" stroke-width="1.4"/><animateMotion path="M1336,583 L1336,605" dur="32.20s" repeatCount="indefinite" calcMode="linear" keyPoints="0.000;0.000;0.030;0.970;1.000" keyTimes="0.0000;0.9098;0.9158;0.9940;1.0000"/><animate attributeName="opacity" dur="32.20s" repeatCount="indefinite" calcMode="linear" values="0;0;1;1;0" keyTimes="0.0000;0.9098;0.9158;0.9940;1.0000"/></g><g class="export-packet" opacity="0"><circle r="6.8" fill="#059669" opacity="0.32"/><circle r="3.5" fill="#059669" stroke="#ffffff" stroke-width="1.4"/><animateMotion path="M1489,582 L1489,605" dur="32.20s" repeatCount="indefinite" calcMode="linear" keyPoints="0.000;0.000;0.030;0.970;1.000;1.000" keyTimes="0.0000;0.8634;0.8694;0.9421;0.9481;1.0000"/><animate attributeName="opacity" dur="32.20s" repeatCount="indefinite" calcMode="linear" values="0;0;1;1;0;0" keyTimes="0.0000;0.8634;0.8694;0.9421;0.9481;1.0000"/></g><g class="export-packet" opacity="0"><circle r="6.8" fill="#059669" opacity="0.32"/><circle r="3.5" fill="#059669" stroke="#ffffff" stroke-width="1.4"/><animateMotion path="M1489,582 L1489,605" dur="32.20s" repeatCount="indefinite" calcMode="linear" keyPoints="0.000;0.000;0.030;0.970;1.000" keyTimes="0.0000;0.9098;0.9158;0.9940;1.0000"/><animate attributeName="opacity" dur="32.20s" repeatCount="indefinite" calcMode="linear" values="0;0;1;1;0" keyTimes="0.0000;0.9098;0.9158;0.9940;1.0000"/></g><g class="export-packet" opacity="0"><circle r="6.8" fill="#059669" opacity="0.32"/><circle r="3.5" fill="#059669" stroke="#ffffff" stroke-width="1.4"/><animateMotion path="M1642,582 L1642,605" dur="32.20s" repeatCount="indefinite" calcMode="linear" keyPoints="0.000;0.000;0.030;0.970;1.000;1.000" keyTimes="0.0000;0.8634;0.8694;0.9421;0.9481;1.0000"/><animate attributeName="opacity" dur="32.20s" repeatCount="indefinite" calcMode="linear" values="0;0;1;1;0;0" keyTimes="0.0000;0.8634;0.8694;0.9421;0.9481;1.0000"/></g><g class="export-packet" opacity="0"><circle r="6.8" fill="#059669" opacity="0.32"/><circle r="3.5" fill="#059669" stroke="#ffffff" stroke-width="1.4"/><animateMotion path="M1642,582 L1642,605" dur="32.20s" repeatCount="indefinite" calcMode="linear" keyPoints="0.000;0.000;0.030;0.970;1.000" keyTimes="0.0000;0.9098;0.9158;0.9940;1.0000"/><animate attributeName="opacity" dur="32.20s" repeatCount="indefinite" calcMode="linear" values="0;0;1;1;0" keyTimes="0.0000;0.9098;0.9158;0.9940;1.0000"/></g></g>
+
+          <!-- ==================== BOTTOM SECTION: GUARDRAILS BUILT IN ==================== -->
+          <line x1="48" y1="730" x2="1712" y2="730" stroke="#e2e8f0" stroke-width="1" stroke-dasharray="5,5" data-theme-stroke="line"/>
+
+          <g transform="translate(48, 745)">
+            <path d="M7 1L1.5 3.4v4c0 3.6 2.3 6.8 5.5 7.8 3.2-1 5.5-4.2 5.5-7.8v-4L7 1z" fill="none" stroke="#475569" stroke-width="1.5" stroke-linejoin="round" data-theme-stroke="ink2"/>
+            <text x="22" y="13" class="svg-sans" font-size="12" font-weight="750" letter-spacing="1.4" fill="#334155" data-theme-text="ink2">GUARDRAILS BUILT IN</text>
+          </g>
+
+          <!-- Guardrail 1 -->
+          <g class="arch-node" data-id="guard-lookahead" data-groups="all data-ml research">
+            <rect class="node-surface" x="48" y="774" width="399" height="122" rx="12" fill="#f8fafc" stroke="#e2e8f0" stroke-width="1" data-theme-card="guard"/>
+            <circle cx="68" cy="798" r="4" fill="#0284c7"/>
+            <text x="80" y="803" class="svg-sans" font-size="14" font-weight="700" fill="#0f172a" data-theme-text="ink">No look-ahead</text>
+            <text x="64" y="828" class="svg-sans" font-size="12" fill="#334155" data-theme-text="ink2">Signal at close t, fill at the next open. Features</text>
+            <text x="64" y="846" class="svg-sans" font-size="12" fill="#334155" data-theme-text="ink2">use past data only, and tests enforce it.</text>
+          </g>
+
+          <!-- Guardrail 2 -->
+          <g class="arch-node" data-id="guard-survivorship" data-groups="all data-ml research">
+            <rect class="node-surface" x="469" y="774" width="399" height="122" rx="12" fill="#f8fafc" stroke="#e2e8f0" stroke-width="1" data-theme-card="guard"/>
+            <circle cx="489" cy="798" r="4" fill="#4338ca"/>
+            <text x="501" y="803" class="svg-sans" font-size="14" font-weight="700" fill="#0f172a" data-theme-text="ink">No survivorship bias</text>
+            <text x="485" y="828" class="svg-sans" font-size="12" fill="#334155" data-theme-text="ink2">Point-in-time index membership; the remaining</text>
+            <text x="485" y="846" class="svg-sans" font-size="12" fill="#334155" data-theme-text="ink2">bias is measured against RSP and subtracted.</text>
+          </g>
+
+          <!-- Guardrail 3 -->
+          <g class="arch-node" data-id="guard-stats" data-groups="all research evidence">
+            <rect class="node-surface" x="890" y="774" width="399" height="122" rx="12" fill="#f8fafc" stroke="#e2e8f0" stroke-width="1" data-theme-card="guard"/>
+            <circle cx="910" cy="798" r="4" fill="#d97706"/>
+            <text x="922" y="803" class="svg-sans" font-size="14" font-weight="700" fill="#0f172a" data-theme-text="ink">Honest statistics</text>
+            <text x="906" y="828" class="svg-sans" font-size="12" fill="#334155" data-theme-text="ink2">Plans fixed before results, costs on every trade,</text>
+            <text x="906" y="846" class="svg-sans" font-size="12" fill="#334155" data-theme-text="ink2">block-bootstrap 90% confidence intervals.</text>
+          </g>
+
+          <!-- Guardrail 4 -->
+          <g class="arch-node" data-id="guard-exec" data-groups="all evidence execution">
+            <rect class="node-surface" x="1311" y="774" width="401" height="122" rx="12" fill="#f8fafc" stroke="#e2e8f0" stroke-width="1" data-theme-card="guard"/>
+            <circle cx="1331" cy="798" r="4" fill="#059669"/>
+            <text x="1343" y="803" class="svg-sans" font-size="14" font-weight="700" fill="#0f172a" data-theme-text="ink">Safe execution</text>
+            <text x="1327" y="828" class="svg-sans" font-size="12" fill="#334155" data-theme-text="ink2">Paper trading by default; live needs three separate</text>
+            <text x="1327" y="846" class="svg-sans" font-size="12" fill="#334155" data-theme-text="ink2">switches. Keys stay in a local <tspan class="svg-mono" font-size="11.5" fill="#0f172a" data-theme-text="ink">.env</tspan>.</text>
+          </g>
+
+          <!-- ==================== FOOTER ==================== -->
+          <g id="svg-footer">
+            <text x="48" y="952" class="svg-mono" font-size="12.5" font-weight="500" fill="#64748b" data-theme-text="muted">github.com/rakehsaleem/trading-lab</text>
+            <text x="1712" y="952" text-anchor="end" class="svg-sans" font-size="12.5" font-weight="500" fill="#64748b" data-theme-text="muted">112 offline tests · CI on Ubuntu and Windows · Python 3.10+</text>
+          <g class="export-narrator"><rect x="350" y="916" width="950" height="58" rx="12" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1"/><rect x="366" y="958" width="918" height="5" rx="2.5" fill="#e2e8f0"/><rect x="366" y="958" width="0" height="5" rx="2.5" fill="url(#topAccentGrad)"><animate attributeName="width" from="0" to="918" dur="32.20s" repeatCount="indefinite"/></rect><rect x="485.7" y="957.5" width="1.5" height="6" fill="#ffffff"/><rect x="616.9" y="957.5" width="1.5" height="6" fill="#ffffff"/><rect x="736.6" y="957.5" width="1.5" height="6" fill="#ffffff"/><rect x="873.5" y="957.5" width="1.5" height="6" fill="#ffffff"/><rect x="998.9" y="957.5" width="1.5" height="6" fill="#ffffff"/><rect x="1158.6" y="957.5" width="1.5" height="6" fill="#ffffff"/><g class="export-cap export-cap-0"><rect x="366" y="926" width="54" height="21" rx="6" fill="#e0f2fe"/><text x="393" y="940.5" text-anchor="middle" class="svg-sans" font-size="10.5" font-weight="700" fill="#0369a1">1 / 7</text><text x="430" y="941" class="svg-sans" font-size="11.5" font-weight="700" fill="#0f172a">Ingest Free Market &amp; Filing Data <tspan font-weight="400" fill="#94a3b8">· </tspan><tspan font-size="11" font-weight="450" fill="#475569">Yahoo daily OHLCV, point-in-time S&amp;P 500 constituents, Alpaca 1m SIP bars, and SEC EDGA…</tspan></text></g><g class="export-cap export-cap-1"><rect x="366" y="926" width="54" height="21" rx="6" fill="#e0e7ff"/><text x="393" y="940.5" text-anchor="middle" class="svg-sans" font-size="10.5" font-weight="700" fill="#4338ca">2 / 7</text><text x="430" y="941" class="svg-sans" font-size="11.5" font-weight="700" fill="#0f172a">Run Leakage-Safe ML &amp; Research Engines <tspan font-weight="400" fill="#94a3b8">· </tspan><tspan font-size="11" font-weight="450" fill="#475569">Core ML cascades features → model → backtest → walk-forward alongside reusable mu…</tspan></text></g><g class="export-cap export-cap-2"><rect x="366" y="926" width="54" height="21" rx="6" fill="#fef3c7"/><text x="393" y="940.5" text-anchor="middle" class="svg-sans" font-size="10.5" font-weight="700" fill="#b45309">3 / 7</text><text x="430" y="941" class="svg-sans" font-size="11.5" font-weight="700" fill="#0f172a">Execute Pre-Registered Experiments <tspan font-weight="400" fill="#94a3b8">· </tspan><tspan font-size="11" font-weight="450" fill="#475569">Every hypothesis runs PLAN → run → REPORT with fixed costs and block-bootstrap interv…</tspan></text></g><g class="export-cap export-cap-3"><rect x="366" y="926" width="54" height="21" rx="6" fill="#fef3c7"/><text x="393" y="940.5" text-anchor="middle" class="svg-sans" font-size="10.5" font-weight="700" fill="#b45309">4 / 7</text><text x="430" y="941" class="svg-sans" font-size="11.5" font-weight="700" fill="#0f172a">Filter Strictly at the Evidence Gate <tspan font-weight="400" fill="#94a3b8">· </tspan><tspan font-size="11" font-weight="450" fill="#475569">Three ML/intraday studies show no edge after costs and stop here; only Trend × Vol-…</tspan></text></g><g class="export-cap export-cap-4"><rect x="366" y="926" width="54" height="21" rx="6" fill="#d1fae5"/><text x="393" y="940.5" text-anchor="middle" class="svg-sans" font-size="10.5" font-weight="700" fill="#047857">5 / 7</text><text x="430" y="941" class="svg-sans" font-size="11.5" font-weight="700" fill="#0f172a">Promote Only Passing Rules to Production <tspan font-weight="400" fill="#94a3b8">· </tspan><tspan font-size="11" font-weight="450" fill="#475569">Risk Control (max DD −28% vs −55%) crosses the emerald promotion bridge into th…</tspan></text></g><g class="export-cap export-cap-5"><rect x="366" y="926" width="54" height="21" rx="6" fill="#d1fae5"/><text x="393" y="940.5" text-anchor="middle" class="svg-sans" font-size="10.5" font-weight="700" fill="#047857">6 / 7</text><text x="430" y="941" class="svg-sans" font-size="11.5" font-weight="700" fill="#0f172a">Execute 8-Step Daily Pre-Open Agent <tspan font-weight="400" fill="#94a3b8">· </tspan><tspan font-size="11" font-weight="450" fill="#475569">Before the open, trading-lab agent run steps sequentially from safety checks &amp; stale…</tspan></text></g><g class="export-cap export-cap-6"><rect x="366" y="926" width="54" height="21" rx="6" fill="#d1fae5"/><text x="393" y="940.5" text-anchor="middle" class="svg-sans" font-size="10.5" font-weight="700" fill="#047857">7 / 7</text><text x="430" y="941" class="svg-sans" font-size="11.5" font-weight="700" fill="#0f172a">Sync Broker, Audit Ledger &amp; Operator Alerts <tspan font-weight="400" fill="#94a3b8">· </tspan><tspan font-size="11" font-weight="450" fill="#475569">Idempotent orders hit Alpaca Paper API by default, ledger.jsonl records ever…</tspan></text></g></g></g>
+        </g>
+      </svg>

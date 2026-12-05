@@ -4,7 +4,7 @@ How Trading Lab is put together: where data comes from, how the pipeline, the re
 and the trading agent fit together, and where look-ahead bias is blocked. The diagrams render
 on GitHub.
 
-![System architecture](assets/architecture.png)
+![System architecture](assets/architecture.svg)
 
 ## 1. System overview
 
