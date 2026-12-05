@@ -61,6 +61,25 @@ evaluation protocol, and record which (if any) help.
 Phase B combines everything rated helpful or promising. Phase C re-tests the best result with
 doubled costs and in two sub-periods (1999-2012, 2013-2026).
 
+### Phase B and C, fixed after Phase A and before running them (2026-12-05)
+
+Phase A rated these helpful or promising: features E1a (volatility), E2a (macro), E2b
+(calendar), E5 (matrix profile); target E4b (triple barrier); sizing E1b (volatility
+targeting); models E6a/E6b/E6c (E6c, the tuned XGBoost, had the largest gain).
+
+| ID | Definition | Comparators |
+|---|---|---|
+| B1 | All promising features (11 + 6 + 5 + 3 + 4 = 29) + tuned XGBoost (E6c), direction target, long if P ≥ 0.5 | BH, E0 |
+| B2 | B1 with the triple-barrier target (E4b) | BH, E0 |
+| B3 | B1 positions × volatility-target weight (E1b) | BH, BH_voltarget |
+
+Because the E6 models beat E0 mainly by staying invested, **every candidate is also judged
+against buy-and-hold** in Phase C:
+
+| ID | Checks, each as Sharpe difference vs BH with a 90% interval |
+|---|---|
+| C | For E6a, E6b, E6c, B1, B2, B3, BH_voltarget, TR_voltarget and TR: full period; 1999-2012; 2013-2026; full period with doubled costs (0.22%). A result counts as a real improvement only if it is "helpful" vs BH in the full period **and** keeps a positive point estimate in both sub-periods and with doubled costs. |
+
 ## Status
 
 - [x] Framework: research modules, runner, tests, data snapshot

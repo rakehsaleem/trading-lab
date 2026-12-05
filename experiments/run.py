@@ -124,6 +124,8 @@ class Context:
                 self._bench[name] = self.returns(self.positions(1.0))
             elif name == "TR":
                 self._bench[name] = self.returns(self.positions(self.frame["trend"]))
+            elif name == "BH_vt":
+                self._bench[name] = self.returns(self.positions(self.frame["vt_weight"]))
             elif name == "E0":
                 saved = DAILY / "E0.csv.gz"
                 if saved.exists():
@@ -383,6 +385,99 @@ def exp_e6d(ctx: Context) -> dict[str, Any]:
     }
 
 
+# --------------------------------------------------------------------------- phase B / C
+
+ALL_FEATURES = FEATURE_COLUMNS + VOL + MACRO + CAL + MP
+
+
+def saved_positions(exp_id: str, strategy: str) -> pd.Series:
+    """Target positions of a finished experiment's strategy, from its daily file."""
+    d = pd.read_csv(DAILY / f"{exp_id}.csv.gz")
+    d = d[d["strategy"] == strategy].drop_duplicates("row").set_index("row")
+    return d["target_position"].rename(None)
+
+
+def _combined(ctx: Context, name: str, label: str) -> dict[str, Any]:
+    f = ctx.frame
+    p = model_predictions(ctx, ALL_FEATURES, label, lambda: M.TunedXGB(gap=HORIZON))
+    m = H.classification_metrics(p.values.loc[ctx.oos], f.loc[ctx.oos, label], p.folds, f)
+    pos = ctx.positions(p.values >= 0.5)
+    return {
+        "features": ALL_FEATURES,
+        "prediction_metrics": m,
+        "candidates": [candidate(ctx, name, pos, c, m["roc_auc"]) for c in ("BH", "E0")],
+        "fold_info": p.info,
+    }
+
+
+def exp_b1(ctx: Context) -> dict[str, Any]:
+    return {
+        "title": "Combination: all promising features + tuned XGBoost",
+        **_combined(ctx, "B1", "y_dir"),
+    }
+
+
+def exp_b2(ctx: Context) -> dict[str, Any]:
+    return {
+        "title": "Combination B1 with the triple-barrier target",
+        **_combined(ctx, "B2", "y_tb"),
+    }
+
+
+def exp_b3(ctx: Context) -> dict[str, Any]:
+    pos = saved_positions("B1", "B1") * ctx.frame.loc[ctx.oos, "vt_weight"]
+    if "BH_vt" not in ctx._bench:
+        ctx._bench["BH_vt"] = ctx.returns(ctx.positions(ctx.frame["vt_weight"]))
+    return {
+        "title": "Combination B1 sized by volatility targeting",
+        "candidates": [candidate(ctx, "B3", pos, "BH"), candidate(ctx, "B3", pos, "BH_vt")],
+    }
+
+
+ROBUSTNESS = [
+    ("E6a", "E6a"),
+    ("E6b", "E6b"),
+    ("E6c", "E6c"),
+    ("B1", "B1"),
+    ("B2", "B2"),
+    ("B3", "B3"),
+    ("E1b", "BH_voltarget"),
+    ("E1b", "TR_voltarget"),
+    ("BENCH", "TR"),
+]
+
+
+def exp_c(ctx: Context) -> dict[str, Any]:
+    """Robustness vs buy-and-hold: full period, two sub-periods, doubled costs."""
+    years = pd.DatetimeIndex(ctx.frame.loc[ctx.oos, "time"]).tz_convert("America/New_York").year
+    first = ctx.oos[(years <= 2012).to_numpy()]
+    second = ctx.oos[(years >= 2013).to_numpy()]
+    bh = ctx.bench("BH")
+    bh2 = H.returns_from_positions(ctx.frame, ctx.positions(1.0), cost=2 * H.COST)
+    rows = []
+    for exp_id, strat in ROBUSTNESS:
+        pos = saved_positions(exp_id, strat)
+        r1 = ctx.returns(pos)
+        r2 = H.returns_from_positions(ctx.frame, pos, cost=2 * H.COST)
+        full = H.bootstrap_sharpe_diff(r1["return"], bh["return"])
+        row = {
+            "experiment": exp_id,
+            "strategy": strat,
+            "full": full,
+            "1999_2012": H.bootstrap_sharpe_diff(r1.loc[first, "return"], bh.loc[first, "return"]),
+            "2013_2026": H.bootstrap_sharpe_diff(
+                r1.loc[second, "return"], bh.loc[second, "return"]
+            ),
+            "double_cost": H.bootstrap_sharpe_diff(r2["return"], bh2["return"]),
+        }
+        row["passes"] = bool(
+            full["lo"] > 0
+            and all(row[k]["point"] > 0 for k in ("1999_2012", "2013_2026", "double_cost"))
+        )
+        rows.append(row)
+    return {"title": "Robustness vs buy-and-hold", "diagnostics": {"vs_BH": rows}}
+
+
 EXPERIMENTS: dict[str, tuple[str, Callable[[Context], dict[str, Any]]]] = {
     "BENCH": ("benchmarks", exp_bench),
     "E0": ("baseline", exp_e0),
@@ -401,6 +496,10 @@ EXPERIMENTS: dict[str, tuple[str, Callable[[Context], dict[str, Any]]]] = {
     "E6b": ("6 models", exp_e6b),
     "E6c": ("6 models", exp_e6c),
     "E6d": ("6 models", exp_e6d),
+    "B1": ("B combination", exp_b1),
+    "B2": ("B combination", exp_b2),
+    "B3": ("B combination", exp_b3),
+    "C": ("C robustness", exp_c),
 }
 
 
