@@ -229,10 +229,14 @@ def exp_e1c(ctx: Context) -> dict[str, Any]:
     regime = pd.Series(
         np.where(vix > hi, "high", np.where(vix > lo, "mid", "low")), index=f.index
     ).where(lo.notna())
+    # Day t's return is earned by a position chosen at t-1, so it is grouped by the regime
+    # known at t-1. (Grouping by VIX at t would peek: VIX falls on days the market rises.)
+    regime_prev = regime.shift(1)
     p = model_predictions(ctx, FEATURE_COLUMNS, "y_dir", M.xgb_classifier)
     rows = []
     for name in ("low", "mid", "high"):
-        idx = ctx.oos[(regime.loc[ctx.oos] == name).to_numpy()]
+        idx = ctx.oos[(regime_prev.loc[ctx.oos] == name).to_numpy()]
+        pidx = ctx.oos[(regime.loc[ctx.oos] == name).to_numpy()]  # predictions made at t
         row = {
             "regime": name,
             "days": int(len(idx)),
@@ -242,7 +246,7 @@ def exp_e1c(ctx: Context) -> dict[str, Any]:
             r = ctx.bench(b).loc[idx, "return"]
             row[f"{b}_ann_return"] = float(r.mean() * 252)
             row[f"{b}_sharpe"] = float(r.mean() / r.std() * np.sqrt(252)) if r.std() else 0.0
-        y, prob = f.loc[idx, "y_dir"], p.values.loc[idx]
+        y, prob = f.loc[pidx, "y_dir"], p.values.loc[pidx]
         ok = y.notna()
         from sklearn.metrics import roc_auc_score
 
