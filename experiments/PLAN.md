@@ -66,8 +66,8 @@ doubled costs and in two sub-periods (1999-2012, 2013-2026).
 - [x] Framework: research modules, runner, tests, data snapshot
 - [x] E0 baseline + BH + TR
 - [x] E1a / E1b / E1c volatility regime
-- [ ] E2a / E2b cross-asset, macro, calendar
-- [ ] E3a / E3b meta-labeling
+- [x] E2a / E2b cross-asset, macro, calendar
+- [x] E3a / E3b meta-labeling
 - [ ] E4a / E4b / E4c alternative targets
 - [ ] E5 matrix profile
 - [ ] E6a / E6b / E6c / E6d models
