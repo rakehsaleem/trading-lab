@@ -71,7 +71,10 @@ the cost per side at which the strategy would earn nothing (break-even cost).
 
 ## Status
 
-- [ ] Framework: data download, loaders, strategies, tests
-- [ ] I1-I6 and benchmark
-- [ ] Robustness for anything meeting verdict 1
-- [ ] Report (`experiments/intraday/REPORT.md`)
+**Study complete (2026-12-05).** No intraday strategy beat buy and hold, even at zero cost.
+Conclusions: [REPORT.md](REPORT.md).
+
+- [x] Framework: data download, loaders, strategies, tests
+- [x] I1-I6 and benchmark
+- [x] Robustness (run for all; none met verdict 1)
+- [x] Report (`experiments/intraday/REPORT.md`)
