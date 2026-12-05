@@ -62,9 +62,10 @@ def simulate_portfolio(
     c = close.to_numpy(dtype=float)
     o = open_.to_numpy(dtype=float)
     prev_c = np.vstack([np.full(len(cols), np.nan), c[:-1]])
-    cc = c / prev_c - 1
-    on = o / prev_c - 1
-    intra = c / o - 1
+    with np.errstate(divide="ignore", invalid="ignore"):  # zero prices become bad ticks below
+        cc = c / prev_c - 1
+        on = o / prev_c - 1
+        intra = c / o - 1
     for arr in (cc, on, intra):
         arr[(arr > MAX_DAILY_MOVE) | (arr < MIN_DAILY_MOVE)] = np.nan
     # Missing open: the whole day's move counts as overnight.

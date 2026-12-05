@@ -1,0 +1,6 @@
+- 2026-12-05 08:55 BENCH: SPY Sharpe 0.83 CAGR 13.7%; EW 13.4%; RSP 12.4%; bias estimate +1.0%/yr
+- 2026-12-05 08:55 S1: Sharpe 0.67, CAGR 13.2% (bias-adj 12.2% vs SPY 13.7%); vs EW -0.12 [-0.36, +0.09] -> skill none; beats SPY no
+- 2026-12-05 08:55 S2: Sharpe 0.53, CAGR 10.4% (bias-adj 9.5% vs SPY 13.7%); vs EW -0.27 [-0.42, -0.12] -> skill none; beats SPY no
+- 2026-12-05 08:55 S3: Sharpe 0.86, CAGR 11.4% (bias-adj 10.5% vs SPY 13.7%); vs EW +0.07 [-0.17, +0.34] -> skill possible; beats SPY no
+- 2026-12-05 08:55 S4: Sharpe 0.79, CAGR 11.4% (bias-adj 10.4% vs SPY 13.7%); vs EW +0.00 [-0.21, +0.23] -> skill possible; beats SPY no
+- 2026-12-05 08:55 S5: Sharpe 0.44, CAGR 6.7% (bias-adj 5.7% vs SPY 13.7%); vs EW -0.35 [-0.69, -0.02] -> skill none; beats SPY no
