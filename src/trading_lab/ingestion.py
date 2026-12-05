@@ -16,13 +16,17 @@ MARKET_TZ = "America/New_York"
 MARKET_CLOSE_HOUR = 16
 
 
-def fetch_daily_bars(symbol: str, num_bars: int | None = None) -> pd.DataFrame:
+def fetch_daily_bars(
+    symbol: str, num_bars: int | None = None, require_positive: bool = True
+) -> pd.DataFrame:
     """
     Download daily OHLCV bars for ``symbol``.
 
     Args:
         symbol: Ticker, e.g. ``"SPY"``.
         num_bars: Keep only the most recent ``num_bars`` bars; None keeps all.
+        require_positive: Reject non-positive prices. Set False for interest-rate series
+            (e.g. ``^IRX``), which can legitimately be zero or negative.
 
     Returns:
         Validated DataFrame with columns ``OHLCV_COLUMNS``, oldest first, ``time`` in UTC.
@@ -35,10 +39,12 @@ def fetch_daily_bars(symbol: str, num_bars: int | None = None) -> pd.DataFrame:
     hist = yf.Ticker(symbol).history(period="max", interval="1d")
     if hist is None or hist.empty:
         raise RuntimeError(f"No data returned for {symbol} (check the ticker and network)")
-    return normalize_yfinance(hist, num_bars)
+    return normalize_yfinance(hist, num_bars, require_positive)
 
 
-def normalize_yfinance(hist: pd.DataFrame, num_bars: int | None = None) -> pd.DataFrame:
+def normalize_yfinance(
+    hist: pd.DataFrame, num_bars: int | None = None, require_positive: bool = True
+) -> pd.DataFrame:
     """Convert a ``yfinance`` history frame to the project's OHLCV format."""
     df = hist.reset_index()
     df = df.rename(columns={df.columns[0]: "time"})
@@ -48,7 +54,7 @@ def normalize_yfinance(hist: pd.DataFrame, num_bars: int | None = None) -> pd.Da
     df = df.sort_values("time").reset_index(drop=True)
     if num_bars is not None and len(df) > num_bars:
         df = df.tail(num_bars).reset_index(drop=True)
-    return validate_ohlcv(df)
+    return validate_ohlcv(df, require_positive=require_positive)
 
 
 def drop_incomplete_bar(df: pd.DataFrame, now: pd.Timestamp | None = None) -> pd.DataFrame:
