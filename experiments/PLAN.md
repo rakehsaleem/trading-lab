@@ -80,6 +80,30 @@ against buy-and-hold** in Phase C:
 |---|---|
 | C | For E6a, E6b, E6c, B1, B2, B3, BH_voltarget, TR_voltarget and TR: full period; 1999-2012; 2013-2026; full period with doubled costs (0.22%). A result counts as a real improvement only if it is "helpful" vs BH in the full period **and** keeps a positive point estimate in both sub-periods and with doubled costs. |
 
+### Phase D: large-drop risk overlay (fixed 2026-12-05, before running it)
+
+The study's one real signal was the large-drop model (E4a, AUC 0.626). Switching fully out
+on it cost more than it saved. Phase D tests the follow-up suggested in REPORT.md:
+**reduce exposure gradually** instead of switching off.
+
+The model and its predictions are exactly E4a's (same features, label "5-day return below
+-2%", same walk-forward folds). Its prediction p and the fold's training base rate b give a
+scale factor:
+
+`scale_t = min(1, b / p_t)`: fully invested while p is at or below the usual rate, 50% when
+p is twice the usual rate, 25% at four times.
+
+| ID | Position | Comparator |
+|---|---|---|
+| D1 | buy-and-hold × scale | BH |
+| D2 | volatility-target weight × scale | BH with vol targeting |
+| D3 | trend rule × volatility-target weight × scale (the agent's rule with the overlay) | TR with vol targeting |
+
+Verdicts: the usual rule vs each comparator. **D3 would be added to the agent** only if it
+is "helpful" vs its comparator and keeps a positive Sharpe difference in both sub-periods
+(1999-2012, 2013-2026) and with doubled costs. Each candidate is also compared with BH in
+the same way, for the record.
+
 ## Status
 
 **Study complete (2026-12-05).** Conclusions: [REPORT.md](REPORT.md).
@@ -95,3 +119,4 @@ against buy-and-hold** in Phase C:
 - [x] Phase B: combination
 - [x] Phase C: robustness
 - [x] Final report (`experiments/REPORT.md`)
+- [ ] Phase D: large-drop risk overlay (branch `exp/drop-overlay`)
