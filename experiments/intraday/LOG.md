@@ -1,0 +1,7 @@
+- 2026-12-05 09:17 I1: Sharpe 0.01, CAGR -0.6% (BH 14.3%); vs BH -0.84 [-1.22, -0.47] -> no edge
+- 2026-12-05 09:17 I2: Sharpe -0.39, CAGR -6.0% (BH 14.3%); vs BH -1.23 [-1.73, -0.79] -> no edge
+- 2026-12-05 09:17 I3: Sharpe -2.01, CAGR -6.2% (BH 14.3%); vs BH -2.86 [-4.06, -1.74] -> no edge
+- 2026-12-05 09:17 I4: Sharpe -0.35, CAGR -3.8% (BH 14.3%); vs BH -1.19 [-1.67, -0.73] -> no edge
+- 2026-12-05 09:17 I5: Sharpe 0.10, CAGR 0.5% (BH 14.3%); vs BH -0.74 [-1.36, -0.20] -> no edge
+- 2026-12-05 09:17 I6: Sharpe -0.52, CAGR -6.8% (BH 14.3%); vs BH -1.37 [-1.84, -0.98] -> no edge
+- 2026-12-05 09:17 C: robust = I1:False, I2:False, I3:False, I4:False, I5:False, I6:False

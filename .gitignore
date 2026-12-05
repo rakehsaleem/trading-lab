@@ -77,3 +77,4 @@ logs/
 # Paper/live agent runtime state (ledger, run logs)
 /state/
 /data/stocks/
+/data/intraday/

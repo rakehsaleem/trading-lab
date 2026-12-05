@@ -1,0 +1,121 @@
+{
+  "id": "C",
+  "description": "Robustness: doubled costs, sub-periods",
+  "finished": "2026-12-05T09:17:22",
+  "seconds": 4.0,
+  "git_commit": "d3146c6",
+  "data_hashes": {
+    "minute/*": "b0fba91ff4db0fc3",
+    "study/SPY.csv": "b57d5b00c738",
+    "calendar.csv": "bf188d24231e39d9"
+  },
+  "cost_per_side": 0.0002,
+  "I1": {
+    "passed_verdict_1": false,
+    "checks": {
+      "cost_x2": {
+        "sharpe_diff": -1.7126949026908194,
+        "cagr_diff": -0.24466596793868056
+      },
+      "period_2016-2020": {
+        "sharpe_diff": -0.7396339230826023,
+        "cagr_diff": -0.14780461286038382
+      },
+      "period_2021-2026": {
+        "sharpe_diff": -0.9434346727108812,
+        "cagr_diff": -0.1505714953128181
+      }
+    },
+    "robust": false
+  },
+  "I2": {
+    "passed_verdict_1": false,
+    "checks": {
+      "cost_x2": {
+        "sharpe_diff": -1.9831285154725848,
+        "cagr_diff": -0.2933726588796619
+      },
+      "period_2016-2020": {
+        "sharpe_diff": -1.2963865897593148,
+        "cagr_diff": -0.2170308340484226
+      },
+      "period_2021-2026": {
+        "sharpe_diff": -1.184868243436591,
+        "cagr_diff": -0.19154220030970948
+      }
+    },
+    "robust": false
+  },
+  "I3": {
+    "passed_verdict_1": false,
+    "checks": {
+      "cost_x2": {
+        "sharpe_diff": -4.578357821064042,
+        "cagr_diff": -0.2568585641033232
+      },
+      "period_2016-2020": {
+        "sharpe_diff": -2.5059695088348968,
+        "cagr_diff": -0.211557179676082
+      },
+      "period_2021-2026": {
+        "sharpe_diff": -3.2561122276605783,
+        "cagr_diff": -0.20038715243512484
+      }
+    },
+    "robust": false
+  },
+  "I4": {
+    "passed_verdict_1": false,
+    "checks": {
+      "cost_x2": {
+        "sharpe_diff": -1.9583984211762828,
+        "cagr_diff": -0.25210178127539185
+      },
+      "period_2016-2020": {
+        "sharpe_diff": -1.5865994165385016,
+        "cagr_diff": -0.22549041905570977
+      },
+      "period_2021-2026": {
+        "sharpe_diff": -0.873645660470894,
+        "cagr_diff": -0.1436065612051327
+      }
+    },
+    "robust": false
+  },
+  "I5": {
+    "passed_verdict_1": false,
+    "checks": {
+      "cost_x2": {
+        "sharpe_diff": -0.9171758898623215,
+        "cagr_diff": -0.15138380170097898
+      },
+      "period_2016-2020": {
+        "sharpe_diff": -0.8089498986413437,
+        "cagr_diff": -0.15346295810935895
+      },
+      "period_2021-2026": {
+        "sharpe_diff": -0.6877839511170317,
+        "cagr_diff": -0.1258177238652356
+      }
+    },
+    "robust": false
+  },
+  "I6": {
+    "passed_verdict_1": false,
+    "checks": {
+      "cost_x2": {
+        "sharpe_diff": -2.699665813415849,
+        "cagr_diff": -0.3466381047541641
+      },
+      "period_2016-2020": {
+        "sharpe_diff": -1.166584253704382,
+        "cagr_diff": -0.20526283494990727
+      },
+      "period_2021-2026": {
+        "sharpe_diff": -1.6060817538686787,
+        "cagr_diff": -0.21575898979376384
+      }
+    },
+    "robust": false
+  }
+}
