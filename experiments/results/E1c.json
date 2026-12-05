@@ -1,0 +1,73 @@
+{
+  "id": "E1c",
+  "group": "1 volatility regime",
+  "title": "Diagnostic: results by VIX regime",
+  "diagnostics": {
+    "by_regime": [
+      {
+        "regime": "low",
+        "days": 2399,
+        "share_up_5d": 0.590662776156732,
+        "BH_ann_return": 0.0800499532827089,
+        "BH_sharpe": 0.8541992841874426,
+        "TR_ann_return": 0.0736407918202611,
+        "TR_sharpe": 0.7939121136729844,
+        "E0_ann_return": 0.05636740348131475,
+        "E0_sharpe": 0.6166687748238718,
+        "E0_auc": 0.4845960528755424
+      },
+      {
+        "regime": "mid",
+        "days": 2356,
+        "share_up_5d": 0.589035274118147,
+        "BH_ann_return": 0.037794837789739126,
+        "BH_sharpe": 0.25798428992614575,
+        "TR_ann_return": 0.043366218368738635,
+        "TR_sharpe": 0.33669613405947746,
+        "E0_ann_return": 0.004202536414168164,
+        "E0_sharpe": 0.030256656097413293,
+        "E0_auc": 0.49140039447731754
+      },
+      {
+        "regime": "high",
+        "days": 2269,
+        "share_up_5d": 0.5540361711513013,
+        "BH_ann_return": 0.18420247225457473,
+        "BH_sharpe": 0.6398813905190558,
+        "TR_ann_return": 0.06237401379848316,
+        "TR_sharpe": 0.4770944694550745,
+        "E0_ann_return": 0.12207410722880745,
+        "E0_sharpe": 0.4559431851687705,
+        "E0_auc": 0.5006042000580536
+      }
+    ]
+  },
+  "protocol": {
+    "first_test_year": 1999,
+    "embargo": 5,
+    "min_train_rows": 1260,
+    "cost": 0.0011,
+    "execution": "next_open",
+    "bootstrap": [
+      20,
+      2000,
+      0,
+      0.9
+    ]
+  },
+  "data_hashes": {
+    "DX_Y_NYB.csv": "0b3ce0253cda",
+    "HYG.csv": "b715a478e2a6",
+    "IRX.csv": "ae3f3d9b57dd",
+    "LQD.csv": "955205856253",
+    "mp_features.csv": "bf476fc6ea22",
+    "RSP.csv": "c5eec450f661",
+    "SPY.csv": "b57d5b00c738",
+    "TNX.csv": "561070e4bcdc",
+    "VIX.csv": "0e7d62b8352b",
+    "VIX3M.csv": "83592806e5de"
+  },
+  "git_commit": "926531c",
+  "finished": "2026-12-05T04:06:07",
+  "runtime_seconds": 2.7
+}
