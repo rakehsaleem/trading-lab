@@ -1,5 +1,7 @@
 # Trading Lab
 
+[![CI](https://github.com/rakehsaleem/trading-lab/actions/workflows/ci.yml/badge.svg)](https://github.com/rakehsaleem/trading-lab/actions/workflows/ci.yml)
+
 A research pipeline for forecasting the direction of a stock index (default: SPY) from daily
 bars: fetch data, build features, train a gradient-boosted classifier, backtest it out of
 sample, and predict from the latest completed bar.
@@ -89,7 +91,13 @@ Run all checks:
 ```bash
 pytest
 ruff check src tests
+ruff format --check src tests
 ```
+
+GitHub Actions (`.github/workflows/ci.yml`) runs the same checks on every push and pull request:
+ruff lint and format, a check that notebooks have no committed outputs, and the test suite on
+Ubuntu (Python 3.10 and 3.13) and Windows (Python 3.13). Tests never touch the network, so CI
+results are deterministic.
 
 ## Current results
 
