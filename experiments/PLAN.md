@@ -119,4 +119,4 @@ the same way, for the record.
 - [x] Phase B: combination
 - [x] Phase C: robustness
 - [x] Final report (`experiments/REPORT.md`)
-- [ ] Phase D: large-drop risk overlay (branch `exp/drop-overlay`)
+- [x] Phase D: large-drop risk overlay (branch `exp/drop-overlay`): not helpful; see REPORT.md

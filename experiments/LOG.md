@@ -30,3 +30,4 @@ One line per finished experiment (written by `experiments/run.py`), plus notes.
 - 2026-12-05T04:19 **C** FAILED: AttributeError: 'numpy.ndarray' object has no attribute 'to_numpy'
 - 2026-12-05T04:19 **C** done: diagnostic saved
 - Note (Phases B-C): combining all promising pieces made things worse than E6c alone (B1 Sharpe 0.44, B2 0.50 vs E6c 0.56). Against buy-and-hold nothing passes Phase C; the closest are vol-targeted BH (+0.05, negative in 1999-2012) and E6c (+0.04, interval includes 0). Study complete; conclusions in REPORT.md.
+- 2026-12-05T09:11 **D** done: D1 vs BH: Sharpe 0.45 (-0.07 [-0.14, +0.02]) -> not helpful; D2 vs BH_vt: Sharpe 0.51 (-0.06 [-0.12, +0.01]) -> not helpful; D2 vs BH: Sharpe 0.51 (-0.01 [-0.17, +0.14]) -> not helpful; D3 vs TR_vt: Sharpe 0.48 (-0.06 [-0.11, -0.01]) -> not helpful; D3 vs BH: Sharpe 0.48 (-0.03 [-0.29, +0.21]) -> not helpful; AUC 0.626
