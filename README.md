@@ -1,6 +1,7 @@
 # Trading Lab
 
 [![CI](https://github.com/rakehsaleem/trading-lab/actions/workflows/ci.yml/badge.svg)](https://github.com/rakehsaleem/trading-lab/actions/workflows/ci.yml)
+[![License: PolyForm Noncommercial](https://img.shields.io/badge/license-PolyForm%20Noncommercial%201.0.0-blue.svg)](LICENSE)
 
 **A test-driven quantitative research lab and paper-trading agent for US equities.**
 
@@ -194,3 +195,13 @@ pre-commit install                           # ruff + notebook output stripping 
 
 GitHub Actions runs lint, a notebook-output check and the test suite on Ubuntu (Python 3.10
 and 3.13) and Windows (Python 3.13) for every push and pull request.
+
+## License
+
+Released under the [PolyForm Noncommercial License 1.0.0](LICENSE). You may use, copy, modify
+and share this code for any **non-commercial** purpose: personal study, research, hobby
+projects, teaching, or use by non-profit, educational and public-research organisations.
+**Commercial use is not permitted** without separate written permission from the author.
+Keep the `LICENSE` file, including its `Required Notice` line, with any copy you share.
+
+The software comes as is, without warranty. Nothing here is financial advice.
