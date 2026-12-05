@@ -76,6 +76,22 @@ Adding every promising piece together made results *worse* than tuned XGBoost on
 | E6b random forest | −0.01 [−0.07, +0.06] | +0.01 | −0.05 | −0.06 | no |
 | B1 / B2 / B3 | −0.08 / −0.02 / −0.08 | | | | no |
 
+### Phase D: large-drop model as a gradual risk overlay
+
+Added after the main study (pre-registered in PLAN.md). Exposure was scaled by
+`min(1, base rate / P(large drop))`. It was reduced on 39% of days and halved on 6%.
+
+| Strategy | Sharpe | CAGR | Max DD | Δ Sharpe vs comparator [90% CI] | Passes |
+|---|---|---|---|---|---|
+| D1: BH × overlay | 0.45 | 6.0% | −48% | −0.07 [−0.14, +0.02] vs BH | no |
+| D2: vol-targeted BH × overlay | 0.51 | 5.3% | −45% | −0.06 [−0.12, +0.01] vs BH with vol targeting | no |
+| D3: trend + vol target × overlay (the agent's rule) | 0.48 | 4.4% | −30% | **−0.06 [−0.11, −0.01]** vs TR with vol targeting | no |
+
+**The overlay hurts.** Large drops are partly predictable because they happen in volatile
+markets, and volatility targeting already cuts exposure there. Cutting further mostly misses
+the sharp rebounds that follow. D3 is significantly worse than the agent's current rule, so
+the agent stays as it is.
+
 ## What I would do next
 
 The direction of SPY over 5 days was not predictable from any of these inputs, and the method
@@ -85,9 +101,8 @@ itself is able to find an edge when one exists (`test_walk_forward_detects_a_rea
    explainable rule-based portfolio: buy-and-hold or the trend rule, sized by volatility
    targeting. It is not proven to raise Sharpe, but it reliably lowers drawdown
    (−28% to −46% vs −55%). This is what step 5 (position sizing and risk) should build on.
-2. **Use the one real signal as a risk input, not a switch.** The large-drop model (E4a,
-   AUC 0.626) could scale exposure down smoothly instead of exiting. That is a new hypothesis
-   and needs its own pre-registered test; it was not tried here.
+2. ~~Use the one real signal as a risk input, not a switch.~~ Tested in Phase D (above): the
+   gradual overlay also hurts, so it is not used.
 3. **If direction prediction is still the goal, change the data, not the model:** intraday
    data, options-implied information (skew, put/call ratios), positioning and flows, or
    earnings and news sentiment. Daily OHLCV-derived features have now been tested thoroughly.
