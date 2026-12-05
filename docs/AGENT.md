@@ -70,9 +70,25 @@ trading-lab agent run                # real run on the paper account
 trading-lab agent run --sim --dry-run  # no keys needed: in-memory broker
 trading-lab agent kill --reason "..."  # stop all trading until resumed
 trading-lab agent resume
+trading-lab agent notify-test      # send a test notification (finds your Telegram chat id)
 ```
 
 Keys go in `.env` (git-ignored; template in `.env.example`). They are never printed or logged.
+
+## Telegram notifications
+
+Every run sends a one-line summary (decision, order or reason for no order) to Telegram.
+
+1. In Telegram, open **@BotFather**, send `/newbot` and follow the prompts. It gives you a
+   **bot token** like `123456789:AA...`.
+2. Put it in `.env` as `TELEGRAM_BOT_TOKEN=...`.
+3. Open your new bot in Telegram and send it `/start`.
+4. Run `trading-lab agent notify-test`. It prints your **chat id**. Put it in `.env` as
+   `TELEGRAM_CHAT_ID=...`.
+5. Run `trading-lab agent notify-test` again. You should get a test message.
+
+The token is a secret: it stays in `.env` and is masked in every error message. A failed
+notification is printed as a warning and never stops a run.
 
 ## Safety rules
 
@@ -123,7 +139,7 @@ instead. That fills straight away at the current price, which differs from the b
    says should have happened on those days.
 2. Check that each failure path has been seen and handled: a missed run, stale data, a
    holiday, the kill switch.
-3. Start live with a small `agent.capital`, and turn on `NOTIFY_WEBHOOK_URL` so every run
+3. Start live with a small `agent.capital`, with Telegram notifications on so every run
    reaches you.
 
 ## Next

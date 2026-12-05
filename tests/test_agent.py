@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import datetime as dt
 import json
+import urllib.parse
 
 import numpy as np
 import pandas as pd
@@ -314,3 +315,60 @@ def test_cli_sim_dry_run_and_kill_switch(project_root, monkeypatch, capsys) -> N
 def test_plan_reports_already_at_target() -> None:
     p = plan_trade(0.0, 100.0, 100_000, 0, 100_000, band=0.05, allow_buys=True)
     assert p["side"] is None and p["reason"] == "already at target"
+
+
+# --- Telegram notifications -----------------------------------------------------------------
+
+
+class _FakeResponse:
+    def __init__(self, body: dict) -> None:
+        self.body = json.dumps(body).encode()
+
+    def read(self) -> bytes:
+        return self.body
+
+    def __enter__(self):
+        return self
+
+    def __exit__(self, *exc) -> None:
+        return None
+
+
+def test_telegram_message_is_sent_to_the_chat(monkeypatch) -> None:
+    sent = []
+
+    def fake_urlopen(req, timeout):
+        sent.append((req.full_url, dict(urllib.parse.parse_qsl(req.data.decode()))))
+        return _FakeResponse({"ok": True, "result": {}})
+
+    monkeypatch.setattr("urllib.request.urlopen", fake_urlopen)
+    n = Notifier.from_env({"TELEGRAM_BOT_TOKEN": "123:abc", "TELEGRAM_CHAT_ID": "42"})
+    assert n.channels == ["telegram"]
+    assert n.send("x" * 5000) is True
+    ((url, params),) = sent
+    assert url.endswith("/bot123:abc/sendMessage")
+    assert params["chat_id"] == "42" and len(params["text"]) == 4096
+
+
+def test_telegram_failure_hides_the_token(monkeypatch, capsys) -> None:
+    def failing(req, timeout):
+        raise OSError(f"cannot open {req.full_url}")
+
+    monkeypatch.setattr("urllib.request.urlopen", failing)
+    n = Notifier("", "999:SECRET", "42")
+    assert n.send("hello") is False
+    err = capsys.readouterr().err
+    assert "telegram notification failed" in err and "SECRET" not in err
+
+
+def test_notify_test_finds_chat_id_and_reports_missing_config(
+    project_root, monkeypatch, capsys
+) -> None:
+    assert main(["agent", "notify-test"]) == 1
+    assert "No notification channel" in capsys.readouterr().out
+
+    (project_root / ".env").write_text("TELEGRAM_BOT_TOKEN=1:t\n")
+    updates = [{"message": {"chat": {"id": 777, "username": "me", "type": "private"}}}]
+    monkeypatch.setattr(Notifier, "telegram_call", lambda self, method, params=None: updates)
+    assert main(["agent", "notify-test"]) == 0
+    assert "777" in capsys.readouterr().out
