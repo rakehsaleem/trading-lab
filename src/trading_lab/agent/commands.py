@@ -6,6 +6,7 @@
     trading-lab agent kill [--reason TEXT]
     trading-lab agent resume
     trading-lab agent notify-test
+    trading-lab agent report [--start YYYY-MM-DD] [--notify]
 """
 
 from __future__ import annotations
@@ -131,6 +132,25 @@ def cmd_agent_notify_test(args: argparse.Namespace) -> int:
     return 0 if ok else 1
 
 
+def cmd_agent_report(args: argparse.Namespace) -> int:
+    import datetime as dt
+
+    from .report import build_report, format_report
+    from .runner import default_bars_loader
+
+    cfg, env, ledger = _setup(args)
+    broker = make_broker(cfg, env, live=args.live, sim=False)
+    bars = default_bars_loader(cfg.symbol, cfg.bars_history + 400)
+    start = dt.date.fromisoformat(args.start) if args.start else None
+    rep = build_report(cfg, broker, ledger, bars, start)
+    text = format_report(rep)
+    if args.notify:
+        Notifier.from_env(env).send(text)
+    else:
+        print(text)
+    return 0
+
+
 def add_agent_parser(sub: Any) -> None:
     agent = sub.add_parser("agent", help="paper/live trading agent (Alpaca)")
     asub = agent.add_subparsers(dest="agent_command", required=True)
@@ -152,6 +172,12 @@ def add_agent_parser(sub: Any) -> None:
 
     p = asub.add_parser("resume", help="remove the kill switch")
     p.set_defaults(func=cmd_agent_resume)
+
+    p = asub.add_parser("report", help="actual vs backtest-expected results, fills, missed runs")
+    p.add_argument("--start", help="first session to include (default: first paper run)")
+    p.add_argument("--notify", action="store_true", help="also send the report to Telegram")
+    p.add_argument("--live", action="store_true", help="required for live (non-paper) keys")
+    p.set_defaults(func=cmd_agent_report)
 
     p = asub.add_parser("notify-test", help="send a test notification (finds the Telegram chat id)")
     p.set_defaults(func=cmd_agent_notify_test)

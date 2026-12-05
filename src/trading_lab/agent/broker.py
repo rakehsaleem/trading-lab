@@ -58,6 +58,8 @@ class Broker(Protocol):
     def submit_market_order(
         self, symbol: str, qty: int, side: str, time_in_force: str, client_order_id: str
     ) -> OrderResult: ...
+    def equity_history(self, start: dt.date) -> pd.Series: ...
+    def closed_orders(self, symbol: str, start: dt.date) -> list[dict[str, Any]]: ...
 
 
 def _ts(value: Any) -> pd.Timestamp:
@@ -156,6 +158,47 @@ class AlpacaBroker:
             status=str(getattr(order.status, "value", order.status)),
         )
 
+    def equity_history(self, start: dt.date) -> pd.Series:
+        """Daily closing equity from ``start`` (dates in New York time)."""
+        from alpaca.trading.requests import GetPortfolioHistoryRequest
+
+        h = self._client.get_portfolio_history(
+            GetPortfolioHistoryRequest(
+                start=dt.datetime.combine(start, dt.time()),
+                end=dt.datetime.now(dt.timezone.utc).replace(tzinfo=None),  # else a default window
+                timeframe="1D",
+            )
+        )
+        idx = pd.to_datetime(h.timestamp, unit="s", utc=True).tz_convert(MARKET_TZ)
+        return pd.Series(
+            [float(e or 0.0) for e in h.equity], index=idx.tz_localize(None).normalize()
+        )
+
+    def closed_orders(self, symbol: str, start: dt.date) -> list[dict[str, Any]]:
+        from alpaca.trading.enums import QueryOrderStatus
+        from alpaca.trading.requests import GetOrdersRequest
+
+        orders = self._client.get_orders(
+            GetOrdersRequest(
+                status=QueryOrderStatus.CLOSED,
+                symbols=[symbol],
+                after=dt.datetime.combine(start, dt.time()),
+                limit=500,
+            )
+        )
+        return [
+            {
+                "client_order_id": str(o.client_order_id),
+                "side": str(o.side.value),
+                "qty": float(o.qty or 0),
+                "filled_qty": float(o.filled_qty or 0),
+                "filled_avg_price": float(o.filled_avg_price) if o.filled_avg_price else None,
+                "filled_at": o.filled_at.isoformat() if o.filled_at else None,
+                "status": str(getattr(o.status, "value", o.status)),
+            }
+            for o in orders
+        ]
+
 
 @dataclass
 class SimBroker:
@@ -169,6 +212,8 @@ class SimBroker:
     positions: dict[str, float] = field(default_factory=dict)
     pending: list[dict[str, Any]] = field(default_factory=list)
     submitted: list[OrderResult] = field(default_factory=list)
+    history: pd.Series = field(default_factory=lambda: pd.Series(dtype=float))
+    closed: list[dict[str, Any]] = field(default_factory=list)
     status: str = "ACTIVE"
     trading_blocked: bool = False
     name: str = "sim"
@@ -227,3 +272,9 @@ class SimBroker:
         )
         self.submitted.append(result)
         return result
+
+    def equity_history(self, start: dt.date) -> pd.Series:
+        return self.history[self.history.index >= pd.Timestamp(start)]
+
+    def closed_orders(self, symbol: str, start: dt.date) -> list[dict[str, Any]]:
+        return list(self.closed)
