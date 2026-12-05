@@ -68,3 +68,11 @@ logs/
 # Generated evaluation reports
 /reports/
 /data/study/
+
+# Secrets: broker API keys live in .env and must never be committed
+.env
+.env.*
+!.env.example
+
+# Paper/live agent runtime state (ledger, run logs)
+/state/

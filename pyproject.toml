@@ -26,6 +26,9 @@ notebooks = [
     "matplotlib>=3.7",
     "seaborn>=0.12",
 ]
+agent = [
+    "alpaca-py>=0.45",  # broker: Alpaca Trading API (paper and live)
+]
 research = [
     "stumpy>=1.12",  # matrix profile (experiments/ E5)
 ]
