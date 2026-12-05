@@ -29,9 +29,9 @@ jobs:
       - name: Install tools
         run: pip install "ruff==0.17.6" "nbstripout==0.9.2"
       - name: Ruff lint
-        run: ruff check src tests
+        run: ruff check src tests experiments
       - name: Ruff format
-        run: ruff format --check src tests
+        run: ruff format --check src tests experiments
       - name: Notebooks have no committed outputs
         run: nbstripout --verify notebooks/*.ipynb
 
@@ -53,7 +53,7 @@ jobs:
           cache: pip
           cache-dependency-path: pyproject.toml
       - name: Install package
-        run: pip install -e ".[dev]"
+        run: pip install -e ".[dev,research]"
       - name: Run tests (offline; no network calls)
         run: pytest -v
       - name: CLI smoke test
