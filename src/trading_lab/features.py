@@ -22,14 +22,12 @@ Design rules
 
 from __future__ import annotations
 
-from typing import List
-
 import numpy as np
 import pandas as pd
 import ta
 
 # Order matters: models are trained and served with exactly this column order.
-FEATURE_COLUMNS: List[str] = [
+FEATURE_COLUMNS: list[str] = [
     "ret_1",
     "ret_5",
     "ret_20",
@@ -48,7 +46,7 @@ FEATURE_COLUMNS: List[str] = [
 # happened to start. After ~100 bars the seed's weight in EMA(50) is < 2%.
 WARMUP_BARS: int = 100
 
-REQUIRED_OHLCV: List[str] = ["open", "high", "low", "close", "volume"]
+REQUIRED_OHLCV: list[str] = ["open", "high", "low", "close", "volume"]
 
 
 def compute_features(ohlcv: pd.DataFrame) -> pd.DataFrame:

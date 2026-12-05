@@ -36,9 +36,13 @@ wheels/
 # Stray data folders created when code ran with the wrong working directory
 src/**/data/
 
+# Tool caches
+.pytest_cache/
+.ruff_cache/
+
 # Model files (can be large)
-models/*
-!models/.gitkeep
+/models/*
+!/models/.gitkeep
 
 # Configuration (may contain sensitive info)
 config/*.yaml

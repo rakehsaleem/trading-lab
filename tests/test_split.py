@@ -3,7 +3,7 @@
 import pandas as pd
 import pytest
 
-from src.models.split import chronological_split
+from trading_lab.split import chronological_split
 
 
 def test_split_is_ordered_and_embargoed() -> None:
