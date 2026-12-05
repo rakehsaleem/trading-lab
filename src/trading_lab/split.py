@@ -7,14 +7,12 @@ which rows are out-of-sample.
 
 from __future__ import annotations
 
-from typing import Tuple
-
 import pandas as pd
 
 
 def chronological_split(
     df: pd.DataFrame, train_ratio: float, embargo: int
-) -> Tuple[pd.DataFrame, pd.DataFrame]:
+) -> tuple[pd.DataFrame, pd.DataFrame]:
     """
     Split rows in time order and drop an embargo gap from the end of training.
 
