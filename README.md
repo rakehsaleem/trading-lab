@@ -36,11 +36,11 @@ passes may reach the trading agent.
 
 The project has three parts:
 
-| | Part | What it does |
-|---|---|---|
-| 🧪 | **ML pipeline** | Leakage-safe SPY pipeline: causal features, a gradient-boosted model, realistic next-open backtests and 28 years of yearly walk-forward testing. |
-| 📊 | **Research studies** | Four pre-registered studies on SPY timing, stock selection, intraday trading and company fundamentals. Data, rules and pass/fail criteria are fixed before any result is seen. |
-| 🤖 | **Trading agent** | Runs the validated rule daily against an [Alpaca](https://alpaca.markets) account. Paper trading by default, with a kill switch, risk limits, an audit ledger, Telegram alerts and a live-vs-backtest report. |
+| Part | What it does |
+|---|---|
+| **ML pipeline** | Leakage-safe SPY pipeline: causal features, a gradient-boosted model, realistic next-open backtests and 28 years of yearly walk-forward testing. |
+| **Research studies** | Four pre-registered studies on SPY timing, stock selection, intraday trading and company fundamentals. Data, rules and pass/fail criteria are fixed before any result is seen. |
+| **Trading agent** | Runs the validated rule daily against an [Alpaca](https://alpaca.markets) account. Paper trading by default, with a kill switch, risk limits, an audit ledger, Telegram alerts and a live-vs-backtest report. |
 
 > [!NOTE]
 > **The headline result is negative, and that is the point.** Across dozens of strategy
@@ -145,14 +145,14 @@ drawdown.
 
 **Safety rules**
 
-- 🔒 **Live trading is locked behind three switches.** It needs `ALPACA_PAPER=false`,
+- **Live trading is locked behind three switches.** It needs `ALPACA_PAPER=false`,
   `agent.allow_live: true` in the config, and the `--live` flag.
-- 💵 **No leverage and no shorting.** It buys with cash only, even in a margin account.
-- 🛑 **Kill switch and limits.** A kill switch stops all orders. Daily-loss and drawdown limits
+- **No leverage and no shorting.** It buys with cash only, even in a margin account.
+- **Kill switch and limits.** A kill switch stops all orders. Daily-loss and drawdown limits
   block new buys but always allow selling.
-- 🔁 **Each session is traded once.** Order ids are unique per session, and a run stops if data
+- **Each session is traded once.** Order ids are unique per session, and a run stops if data
   is stale or orders are still open.
-- 📒 **Everything is recorded.** Every run is appended to a ledger, and a report compares live
+- **Everything is recorded.** Every run is appended to a ledger, and a report compares live
   fills and returns with what the backtest expects.
 
 Full documentation: [docs/AGENT.md](docs/AGENT.md).
