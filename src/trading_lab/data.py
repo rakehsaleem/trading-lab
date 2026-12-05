@@ -19,7 +19,7 @@ class DataValidationError(ValueError):
     """Raised when OHLCV data breaks a hard rule."""
 
 
-def validate_ohlcv(df: pd.DataFrame) -> pd.DataFrame:
+def validate_ohlcv(df: pd.DataFrame, require_positive: bool = True) -> pd.DataFrame:
     """
     Check an OHLCV frame before it enters the pipeline.
 
@@ -27,7 +27,7 @@ def validate_ohlcv(df: pd.DataFrame) -> pd.DataFrame:
     - all columns in ``OHLCV_COLUMNS`` present
     - timestamps strictly increasing (sorted, no duplicates)
     - no missing open/high/low/close
-    - all prices > 0, volume >= 0
+    - all prices > 0 (skipped when ``require_positive`` is False, e.g. for yields), volume >= 0
 
     Soft rule (warn): ``low <= open, close <= high`` within 0.1%. Adjusted
     Yahoo data occasionally breaks this by rounding.
@@ -45,7 +45,7 @@ def validate_ohlcv(df: pd.DataFrame) -> pd.DataFrame:
     prices = df[["open", "high", "low", "close"]]
     if prices.isna().any().any():
         raise DataValidationError("Missing price values")
-    if (prices <= 0).any().any():
+    if require_positive and (prices <= 0).any().any():
         raise DataValidationError("Non-positive prices")
     if (df["volume"] < 0).any():
         raise DataValidationError("Negative volume")
