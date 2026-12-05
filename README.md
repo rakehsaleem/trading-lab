@@ -1,6 +1,6 @@
 # Trading Lab
 
-A robust, modular stock forecasting system using Python, MetaTrader 5, and machine learning.
+A modular stock forecasting research system using Python, yfinance, and machine learning.
 
 ## Project Structure
 
@@ -43,52 +43,31 @@ pip install -r requirements.txt
 2. **Feature Engineering**: Run `src/features/build_features.ipynb` to calculate technical indicators
 3. **Model Training**: Run `src/models/train_xgboost.ipynb` to train the prediction model
 4. **Backtesting**: Run `src/backtest/simple_backtest.ipynb` to evaluate strategy performance
-5. **Inference**: Run `src/models/predict_tomorrow.ipynb` to predict next day's price direction
+5. **Inference**: Run `src/models/predict_tomorrow.ipynb` for the model's probability that SPY closes higher `horizon_days` trading days (default 5) after the latest completed bar
 
-### Making Predictions (Inference)
+All parameters (symbol, horizon, train ratio, model and cost settings) come from
+`config/config.yaml` if it exists, otherwise `config/config.example.yaml`.
 
-To predict whether SPY price will go **UP** or **DOWN** tomorrow:
+### Correctness guarantees
 
-1. **Run the prediction notebook**:
-   ```bash
-   jupyter notebook src/models/predict_tomorrow.ipynb
-   ```
+- Features (`src/features/feature_engineering.py`) are causal and scale-free, and
+  training and prediction share the same code.
+- The target is NaN (and dropped) when its future close is unknown.
+- Train and test are split chronologically with an embargo of `horizon_days` rows
+  (`src/models/split.py`).
+- The backtest trades on the **previous** bar's signal: `position_t = prediction_{t-1}`.
 
-2. **Execute all cells** - The notebook will:
-   - Fetch the latest 100 bars of SPY data from yfinance
-   - Calculate technical indicators (RSI, EMA, ATR) for the most recent bar
-   - Load the trained model from `models/xgboost_spy_v1.pkl` (or `.json`)
-   - Generate a prediction with confidence score
+Run the checks with:
 
-3. **Expected Output**:
-   ```
-   ============================================================
-   TOMORROW'S PREDICTION
-   ============================================================
-   Symbol: SPY
-   Current Close: $690.31
-   Prediction Date: 2025-12-26
-   
-   Tomorrow's Prediction: UP
-   Confidence: 68.3%
-   
-   Probability Breakdown:
-     UP:   68.3%
-     DOWN: 31.7%
-   ```
+```bash
+pytest -q tests
+```
 
-   The output includes:
-   - **Symbol**: Trading symbol (default: SPY)
-   - **Current Close**: Today's closing price
-   - **Prediction Date**: Date of the prediction
-   - **Tomorrow's Prediction**: UP or DOWN (price direction for tomorrow)
-   - **Confidence**: Probability score (0-100%) for the predicted direction
-   - **Probability Breakdown**: Full probability distribution (UP/DOWN percentages)
+### Current results (honest baseline)
 
-**Prerequisites**:
-- A trained model must exist in `models/xgboost_spy_v1.pkl` (or `.json`)
-- Internet connection for fetching latest market data
-- All dependencies installed (`pip install -r requirements.txt`)
+On the 2023-2026 out-of-sample period the model does **not** beat simple baselines:
+accuracy is below "always predict up" and ROC AUC is about 0.52. Treat predictions as a
+research output, not a trading signal.
 
 ## Coding Standards
 
