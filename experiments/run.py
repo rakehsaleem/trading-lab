@@ -450,8 +450,8 @@ ROBUSTNESS = [
 def exp_c(ctx: Context) -> dict[str, Any]:
     """Robustness vs buy-and-hold: full period, two sub-periods, doubled costs."""
     years = pd.DatetimeIndex(ctx.frame.loc[ctx.oos, "time"]).tz_convert("America/New_York").year
-    first = ctx.oos[(years <= 2012).to_numpy()]
-    second = ctx.oos[(years >= 2013).to_numpy()]
+    first = ctx.oos[np.asarray(years <= 2012)]
+    second = ctx.oos[np.asarray(years >= 2013)]
     bh = ctx.bench("BH")
     bh2 = H.returns_from_positions(ctx.frame, ctx.positions(1.0), cost=2 * H.COST)
     rows = []
