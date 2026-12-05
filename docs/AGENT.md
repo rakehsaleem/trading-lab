@@ -71,6 +71,7 @@ trading-lab agent run --sim --dry-run  # no keys needed: in-memory broker
 trading-lab agent kill --reason "..."  # stop all trading until resumed
 trading-lab agent resume
 trading-lab agent notify-test      # send a test notification (finds your Telegram chat id)
+trading-lab agent report           # actual vs backtest-expected results (add --notify for Telegram)
 ```
 
 Keys go in `.env` (git-ignored; template in `.env.example`). They are never printed or logged.
@@ -133,10 +134,33 @@ use a small always-on cloud machine later.
 If the scheduled run is missed and the agent runs after 09:28, it uses a `day` market order
 instead. That fills straight away at the current price, which differs from the backtest.
 
+## Paper-trading report
+
+`trading-lab agent report` checks that the agent behaves as the backtest assumes, over the period
+since its first paper run (or `--start YYYY-MM-DD`):
+
+- **Return:** the account's actual return, the return the backtest of the same rule expects
+  over the same days, and holding SPY. The **tracking gap** (actual minus expected) should stay
+  near zero; a growing gap means fills, timing or sizing differ from the backtest.
+- **Fills:** each fill price against that day's open. The backtest assumes the open, so the
+  average should be close to 0%.
+- **Plumbing:** runs by status, **missed sessions** (trading days with no completed run, for
+  example because the PC was off) and recent problems.
+- **Position:** shares held, their weight in the account and the last target weight.
+
+`scripts/agent_weekly_report.cmd` sends it to Telegram. Schedule it like the daily run, for
+example on Fridays at 17:00:
+
+```powershell
+$action  = New-ScheduledTaskAction -Execute "E:\Projects	rading-lab\scriptsgent_weekly_report.cmd"
+$trigger = New-ScheduledTaskTrigger -Weekly -DaysOfWeek Friday -At 17:00
+Register-ScheduledTask -TaskName "trading-lab weekly report" -Action $action -Trigger $trigger
+```
+
 ## Before going live
 
-1. Paper-trade for at least 2-3 months. Each week, compare the ledger with what the backtest
-   says should have happened on those days.
+1. Paper-trade for at least 2-3 months. Each week, read the report: the tracking gap, the
+   fill slippage and the missed sessions should all stay small.
 2. Check that each failure path has been seen and handled: a missed run, stale data, a
    holiday, the kill switch.
 3. Start live with a small `agent.capital`, with Telegram notifications on so every run
