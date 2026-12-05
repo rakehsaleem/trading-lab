@@ -52,3 +52,65 @@ def test_metrics() -> None:
     assert sharpe_ratio(pd.Series([0.01] * 10)) == 0.0  # zero variance
     r = pd.Series([0.01, -0.005, 0.02, 0.0])
     assert sharpe_ratio(r) == pytest.approx(r.mean() / r.std() * np.sqrt(252))
+
+
+# --- next-open execution and extra metrics ---------------------------------
+
+from trading_lab.backtest import performance, sortino_ratio, strategy_returns  # noqa: E402
+
+
+def test_next_open_splits_overnight_and_intraday_moves() -> None:
+    open_ = pd.Series([100.0, 105.0, 99.0, 100.0])
+    close = pd.Series([100.0, 110.0, 100.0, 101.0])
+    signal = pd.Series([1, 0, 1, 1])  # long from open of bar 1, flat from open of bar 2, ...
+    r = strategy_returns(close, signal, 0.0, open_, execution="next_open")
+    assert r["position"].tolist() == [0, 1, 0, 1]
+    # bar 1: enter at open 105, close 110 -> intraday only
+    assert r["return"].iloc[1] == pytest.approx(110 / 105 - 1)
+    # bar 2: held overnight 110 -> 99, exit at open
+    assert r["return"].iloc[2] == pytest.approx(99 / 110 - 1)
+    # bar 3: enter at open 100, close 101
+    assert r["return"].iloc[3] == pytest.approx(101 / 100 - 1)
+
+
+def test_next_open_cannot_capture_the_overnight_gap_it_reacts_to() -> None:
+    """A signal at close t cannot earn the gap into open t+1 if it was flat before."""
+    open_ = pd.Series([100.0, 120.0, 120.0])
+    close = pd.Series([100.0, 120.0, 120.0])
+    r = strategy_returns(close, pd.Series([1, 1, 1]), 0.0, open_, execution="next_open")
+    # Signal at close 0 enters at open 1 (=120), so the 100 -> 120 gap is missed
+    assert (1 + r["return"]).prod() == pytest.approx(1.0)
+    c = strategy_returns(close, pd.Series([1, 1, 1]), 0.0, execution="close")
+    assert (1 + c["return"]).prod() == pytest.approx(1.2)  # optimistic close execution gets it
+
+
+def test_next_open_equals_close_execution_when_position_is_unchanged() -> None:
+    rng = np.random.default_rng(3)
+    close = pd.Series(100 * np.exp(np.cumsum(rng.normal(0, 0.01, 50))))
+    open_ = close.shift(1).fillna(close.iloc[0]) * (1 + rng.normal(0, 0.003, 50))
+    always = pd.Series(1, index=close.index)
+    a = strategy_returns(close, always, 0.0, open_, "next_open")["return"].iloc[2:]
+    b = strategy_returns(close, always, 0.0, open_, "close")["return"].iloc[2:]
+    pd.testing.assert_series_equal(a, b)
+
+
+def test_next_open_requires_open_prices() -> None:
+    with pytest.raises(ValueError):
+        strategy_returns(pd.Series([1.0, 2.0]), pd.Series([1, 1]), 0.0, None, "next_open")
+    with pytest.raises(ValueError):
+        strategy_returns(pd.Series([1.0, 2.0]), pd.Series([1, 1]), 0.0, None, "at_noon")
+
+
+def test_sortino_and_calmar() -> None:
+    r = pd.Series([0.02, -0.01, 0.01, -0.02])
+    downside = np.sqrt((0.01**2 + 0.02**2) / 4)
+    assert sortino_ratio(r) == pytest.approx(r.mean() / downside * np.sqrt(252))
+    assert sortino_ratio(pd.Series([0.01, 0.02])) == 0.0  # no losses
+    m = performance(r, pd.Series([1, 1, 0, 1]))
+    assert m["calmar"] == pytest.approx(m["cagr"] / abs(m["max_drawdown"]))
+    assert m["exposure"] == pytest.approx(0.75)
+    assert m["turnover"] == pytest.approx(3 / (4 / 252))  # 3 changes (incl. entry) per year
+
+
+def test_max_drawdown_counts_loss_on_first_day() -> None:
+    assert max_drawdown(pd.Series([0.9, 1.0])) == pytest.approx(-0.1)

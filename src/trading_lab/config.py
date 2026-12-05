@@ -20,7 +20,7 @@ DEFAULT_CONFIG: dict[str, Any] = {
     "trading": {
         "symbol": "SPY",
         "timeframe": "D1",
-        "lookback_days": 5000,
+        "lookback_days": 10000,  # more than SPY has (1993-): keep all history
     },
     "features": {
         "horizon_days": 5,
@@ -30,11 +30,18 @@ DEFAULT_CONFIG: dict[str, Any] = {
         "learning_rate": 0.05,
         "train_ratio": 0.8,
         "random_state": 42,
+        "max_depth": 3,
     },
     "backtest": {
         "initial_capital": 100.0,
         "commission_rate": 0.001,  # 0.1% per position change
         "slippage": 0.0001,  # 0.01% per position change
+        "execution": "next_open",  # or "close"
+    },
+    "evaluation": {
+        "min_train_years": 5,  # history required before the first walk-forward test year
+        "first_test_year": None,  # None = earliest year with enough training history
+        "trend_window": 200,  # moving-average window of the trend baseline
     },
 }
 
@@ -96,15 +103,31 @@ class Settings:
             return get_config_value(config, key, default)
 
         self.symbol: str = str(g("trading.symbol", "SPY"))
-        self.lookback: int = int(g("trading.lookback_days", 5000))
+        self.lookback: int = int(g("trading.lookback_days", 10000))
         self.horizon: int = int(g("features.horizon_days", 5))
         self.train_ratio: float = float(g("model.train_ratio", 0.8))
         self.n_estimators: int = int(g("model.n_estimators", 100))
         self.learning_rate: float = float(g("model.learning_rate", 0.05))
         self.random_state: int = int(g("model.random_state", 42))
+        self.max_depth: int = int(g("model.max_depth", 3))
         self.cost: float = float(g("backtest.commission_rate", 0.001)) + float(
             g("backtest.slippage", 0.0001)
         )
+        self.execution: str = str(g("backtest.execution", "next_open"))
+        self.min_train_years: float = float(g("evaluation.min_train_years", 5))
+        first = g("evaluation.first_test_year", None)
+        self.first_test_year: int | None = int(first) if first is not None else None
+        self.trend_window: int = int(g("evaluation.trend_window", 200))
+
+    @property
+    def model_params(self) -> dict[str, Any]:
+        """Keyword arguments for ``model.make_model``."""
+        return {
+            "n_estimators": self.n_estimators,
+            "learning_rate": self.learning_rate,
+            "random_state": self.random_state,
+            "max_depth": self.max_depth,
+        }
 
     @property
     def model_name(self) -> str:

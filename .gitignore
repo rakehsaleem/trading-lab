@@ -64,3 +64,6 @@ Thumbs.db
 # Logs
 *.log
 logs/
+
+# Generated evaluation reports
+/reports/
