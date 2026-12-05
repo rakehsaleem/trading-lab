@@ -15,3 +15,12 @@ One line per finished experiment (written by `experiments/run.py`), plus notes.
 - 2026-12-05T04:06 **E3a** done: E3a vs TR: Sharpe 0.38 (-0.12 [-0.20, -0.04]) -> not helpful; AUC 0.478
 - 2026-12-05T04:06 **E3b** done: E3b vs TR: Sharpe 0.37 (-0.13 [-0.18, -0.08]) -> not helpful; AUC 0.478
 - Note (ideas 2-3): calendar features (E2b) are the strongest model change so far (+0.06 Sharpe, interval just touches 0). Macro features (E2a) add nothing (+0.01). Meta-labeling the trend rule (E3a/E3b) reliably hurts it (-0.12/-0.13, intervals below 0): the model cannot tell good trend days from bad ones (AUC 0.478 on trend-on days) and filtering just removes good days.
+- 2026-12-05T04:07 **E4a** done: E4a vs BH: Sharpe 0.39 (-0.13 [-0.25, -0.02]) -> not helpful; AUC 0.626
+- 2026-12-05T04:07 **E4b** done: E4b vs E0: Sharpe 0.38 (+0.04 [-0.04, +0.13]) -> promising; AUC 0.490
+- 2026-12-05T04:07 **E4c** done: E4c vs E0: Sharpe 0.26 (-0.07 [-0.20, +0.06]) -> not helpful
+- 2026-12-05T04:07 **E5** done: E5 vs E0: Sharpe 0.34 (+0.01 [-0.10, +0.12]) -> promising; AUC 0.499
+- 2026-12-05T04:07 **E6a** done: E6a vs E0: Sharpe 0.51 (+0.18 [+0.05, +0.30]) -> helpful; AUC 0.500
+- 2026-12-05T04:07 **E6b** done: E6b vs E0: Sharpe 0.51 (+0.17 [+0.09, +0.27]) -> helpful; AUC 0.498
+- 2026-12-05T04:10 **E6c** done: E6c vs E0: Sharpe 0.56 (+0.22 [+0.13, +0.32]) -> helpful; AUC 0.491
+- 2026-12-05T04:10 **E6d** done: diagnostic saved
+- Note (ideas 4-6): E6a/E6b/E6c are "helpful" vs E0 by the pre-registered rule, but their AUC is about 0.50 and they are long 94-97% of the time: they beat E0 by drifting towards buy-and-hold (Sharpe 0.51-0.56 vs BH 0.52), not by predicting. They must be judged against BH in Phase C. E4a is the only model with real skill (AUC 0.626, Brier skill +2.2% for "drop > 2% in 5 days"), but using it as an on/off switch costs Sharpe (-0.13 vs BH) because it also sits out rebounds. E4c (regression) and E5 (matrix profile) add nothing; E6d: feature-importance rankings are stable year to year (0.84) but drift over decades (0.18 first vs last).

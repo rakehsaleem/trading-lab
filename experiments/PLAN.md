@@ -68,9 +68,9 @@ doubled costs and in two sub-periods (1999-2012, 2013-2026).
 - [x] E1a / E1b / E1c volatility regime
 - [x] E2a / E2b cross-asset, macro, calendar
 - [x] E3a / E3b meta-labeling
-- [ ] E4a / E4b / E4c alternative targets
-- [ ] E5 matrix profile
-- [ ] E6a / E6b / E6c / E6d models
+- [x] E4a / E4b / E4c alternative targets
+- [x] E5 matrix profile
+- [x] E6a / E6b / E6c / E6d models
 - [ ] Phase B: combination
 - [ ] Phase C: robustness
 - [ ] Final report (`experiments/REPORT.md`)
