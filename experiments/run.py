@@ -478,6 +478,72 @@ def exp_c(ctx: Context) -> dict[str, Any]:
     return {"title": "Robustness vs buy-and-hold", "diagnostics": {"vs_BH": rows}}
 
 
+def exp_d(ctx: Context) -> dict[str, Any]:
+    """Phase D: scale exposure by min(1, base rate / P(large drop)) (see PLAN.md)."""
+    f = ctx.frame
+    p = model_predictions(ctx, FEATURE_COLUMNS, "y_drop", M.xgb_classifier)
+    m = H.classification_metrics(p.values.loc[ctx.oos], f.loc[ctx.oos, "y_drop"], p.folds, f)
+    year = pd.DatetimeIndex(f.loc[ctx.oos, "time"]).tz_convert("America/New_York").year
+    base = pd.Series(p.folds["train_base_rate"].reindex(year).to_numpy(), index=ctx.oos)
+    prob = p.values.loc[ctx.oos].clip(lower=1e-6)
+    scale = (base / prob).clip(upper=1.0)
+    vt, trend = f.loc[ctx.oos, "vt_weight"], f.loc[ctx.oos, "trend"]
+    ctx.bench("BH_vt")
+    if "TR_vt" not in ctx._bench:
+        ctx._bench["TR_vt"] = ctx.returns(ctx.positions(f["trend"] * f["vt_weight"]))
+    specs = [
+        ("D1", scale, "BH"),
+        ("D2", vt * scale, "BH_vt"),
+        ("D3", trend * vt * scale, "TR_vt"),
+    ]
+    years = year
+    first, second = ctx.oos[np.asarray(years <= 2012)], ctx.oos[np.asarray(years >= 2013)]
+    cands, checks = [], []
+    for name, pos, comp in specs:
+        pos = ctx.positions(pos)
+        comparators = [comp] if comp == "BH" else [comp, "BH"]
+        cands.extend(candidate(ctx, name, pos, c, m["roc_auc"]) for c in comparators)
+        r1 = ctx.returns(pos)
+        r2 = H.returns_from_positions(f, pos, cost=2 * H.COST)
+        for cname in comparators:
+            c1 = ctx.bench(cname)
+            cpos = {
+                "BH": ctx.positions(1.0),
+                "BH_vt": ctx.positions(f["vt_weight"]),
+                "TR_vt": ctx.positions(f["trend"] * f["vt_weight"]),
+            }[cname]
+            c2 = H.returns_from_positions(f, cpos, cost=2 * H.COST)
+            full = H.bootstrap_sharpe_diff(r1["return"], c1["return"])
+            row = {
+                "strategy": name,
+                "comparator": cname,
+                "full": full,
+                "1999_2012": H.bootstrap_sharpe_diff(
+                    r1.loc[first, "return"], c1.loc[first, "return"]
+                ),
+                "2013_2026": H.bootstrap_sharpe_diff(
+                    r1.loc[second, "return"], c1.loc[second, "return"]
+                ),
+                "double_cost": H.bootstrap_sharpe_diff(r2["return"], c2["return"]),
+            }
+            row["passes"] = bool(
+                full["lo"] > 0
+                and all(row[k]["point"] > 0 for k in ("1999_2012", "2013_2026", "double_cost"))
+            )
+            checks.append(row)
+    return {
+        "title": "Phase D: large-drop risk overlay (gradual exposure)",
+        "prediction_metrics": m,
+        "candidates": cands,
+        "diagnostics": {
+            "robustness": checks,
+            "mean_scale": float(scale.mean()),
+            "share_days_scaled_down": float((scale < 1).mean()),
+            "share_days_below_half": float((scale < 0.5).mean()),
+        },
+    }
+
+
 EXPERIMENTS: dict[str, tuple[str, Callable[[Context], dict[str, Any]]]] = {
     "BENCH": ("benchmarks", exp_bench),
     "E0": ("baseline", exp_e0),
@@ -500,6 +566,7 @@ EXPERIMENTS: dict[str, tuple[str, Callable[[Context], dict[str, Any]]]] = {
     "B2": ("B combination", exp_b2),
     "B3": ("B combination", exp_b3),
     "C": ("C robustness", exp_c),
+    "D": ("D risk overlay", exp_d),
 }
 
 
